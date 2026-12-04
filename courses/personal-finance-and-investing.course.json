@@ -1,0 +1,1577 @@
+{
+  "format": "learning-with-ai-course",
+  "version": 1,
+  "exportedAt": "2026-12-04T00:40:00.000Z",
+  "meta": {
+    "id": "personal-finance-and-investing",
+    "category": "Personal Finance & Investing",
+    "level": "Beginner to Intermediate",
+    "hours": 12,
+    "featured": true,
+    "tags": [
+      "investing",
+      "stocks",
+      "index-funds",
+      "compounding",
+      "personal-finance",
+      "retirement"
+    ],
+    "summary": "Build an evidence-based financial system: cash flow, emergency funds, index funds, stock valuation, asset allocation, tax-advantaged accounts, and behavioral discipline."
+  },
+  "course": {
+    "topic": "Personal Finance & Long-Term Investing",
+    "title": "Personal Finance & Long-Term Wealth Building",
+    "chatPersona": "A clear, evidence-based financial educator focused on fundamentals, compounding math, risk management, and avoiding costly behavioral traps.",
+    "preferences": {
+      "level": "new",
+      "minutes": "20",
+      "goal": "Build a durable, low-fee, long-term investing plan"
+    },
+    "useSources": false,
+    "autoWrite": false,
+    "modules": [
+      {
+        "title": "Cash Flow, Net Worth & Emergency Buffers",
+        "description": "Master the foundational mechanics of personal finance: controlling cash flow, measuring net worth, eliminating high-interest debt, and sizing a resilient emergency reserve before taking market risk.",
+        "lessons": [
+          {
+            "title": "The Personal Income Statement & Savings Rate",
+            "description": "Learn how personal cash flow works like a corporate income statement and why your savings rate—not investment picking—is the dominant lever of early wealth building.",
+            "concepts": [
+              "Net Cash Flow",
+              "Savings Rate",
+              "Fixed vs. Variable Expenses",
+              "Zero-Based Budgeting",
+              "Pay Yourself First"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Why Cash Flow Comes Before Investing",
+                "content": "Every durable investing plan starts with a surplus. Before you buy a single index fund or analyze a stock, you need a reliable gap between what enters your bank account and what leaves it. Think of your monthly finances as a **Personal Income Statement**:\n\n- **Gross Income**: Your salary, wages, bonuses, or business revenue before taxes.\n- **Net (Take-Home) Income**: What remains after federal, state, and payroll taxes.\n- **Fixed Expenses**: Recurring commitments that rarely change month to month—housing, insurance, minimum debt payments, childcare.\n- **Variable Expenses**: Discretionary or fluctuating spending—groceries, dining, travel, entertainment.\n- **Free Cash Flow (Savings)**: `Net Income - (Fixed Expenses + Variable Expenses)`.\n\nIn the first five to ten years of your financial life, your **savings rate** (`Annual Savings / Annual Net Income`) overwhelms your investment return. If you have $10,000 invested, earning an extra 2% return adds $200 per year; increasing your monthly savings by $250 adds $3,000 per year—fifteen times the impact, with zero market risk."
+              },
+              {
+                "type": "explanation",
+                "header": "Structuring Your Cash Flow System",
+                "content": "Most budgets fail because they rely on daily willpower instead of automated structure. Two evidence-backed frameworks solve this:\n\n1. **The 50 / 30 / 20 Baseline**: Allocate roughly 50% of net income to needs (housing, utilities, groceries, minimum debt), 30% to wants, and at least 20% to savings and extra debt payoff. Treat 20% as a floor, not a ceiling—raising it to 30%–40% compresses the timeline to financial independence by decades.\n2. **Pay Yourself First (Reverse Budgeting)**: On payday, automatically route your target savings percentage into investment and reserve accounts *before* money hits your spending checking account. Whatever remains can be spent guilt-free without tracking every coffee.\n\nFocus your optimization on the **Big Three** expenses—housing, transportation, and food—which typically account for 60%–70% of household spending. Keeping housing under 28% of gross income and avoiding high-payment auto loans creates effortless, permanent monthly surplus."
+              },
+              {
+                "type": "diagram",
+                "caption": "Automated Cash Flow Waterfall: Pay Yourself First",
+                "content": "flowchart TD\n    A[\"Gross Paycheck\"] --> B[\"Taxes & Pre-Tax Retirement 401k\"]\n    B --> C[\"Net Take-Home Pay\"]\n    C --> D[\"Automated Savings Transfer (20%+)\"]\n    C --> E[\"Fixed Needs (Housing, Utilities, Insurance)\"]\n    C --> F[\"Guilt-Free Variable Spending\"]\n    D --> G[\"Emergency Fund until Full\"]\n    D --> H[\"Long-Term Index Investments\"]"
+              },
+              {
+                "type": "code",
+                "header": "Interactive Cash Flow & Savings Rate Calculator",
+                "language": "python",
+                "content": "def analyze_cash_flow(net_monthly_income, fixed_expenses, variable_expenses):\n    total_expenses = fixed_expenses + variable_expenses\n    monthly_savings = net_monthly_income - total_expenses\n    savings_rate = (monthly_savings / net_monthly_income) * 100 if net_monthly_income > 0 else 0.0\n    fixed_ratio = (fixed_expenses / net_monthly_income) * 100\n    variable_ratio = (variable_expenses / net_monthly_income) * 100\n    \n    print(f'Net Monthly Income:  ${net_monthly_income:,.2f}')\n    print(f'Fixed Expenses:      ${fixed_expenses:,.2f} ({fixed_ratio:.1f}%)')\n    print(f'Variable Expenses:   ${variable_expenses:,.2f} ({variable_ratio:.1f}%)')\n    print(f'Monthly Surplus:     ${monthly_savings:,.2f} ({savings_rate:.1f}% savings rate)')\n    print(f'Annual Investable:   ${monthly_savings * 12:,.2f}')\n    if savings_rate < 15:\n        print('Status: Vulnerable — audit fixed housing/transport costs first.')\n    elif savings_rate < 25:\n        print('Status: Solid baseline — automate increases with every raise.')\n    else:\n        print('Status: Accelerated wealth building — strong compounding fuel.')\n\nanalyze_cash_flow(net_monthly_income=5500, fixed_expenses=2650, variable_expenses=1350)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "A household earns $6,000/month net, spends $3,200 on fixed expenses, and $1,600 on variable expenses. Calculate their savings rate. If they cut $300/month from a car payment and redirect it to savings, what is their new savings rate and annual investable surplus?"
+              },
+              {
+                "type": "exercise",
+                "question": "Explain why two people with identical $80,000 incomes can end up with drastically different wealth after 10 years, even if they invest in the exact same S&P 500 index fund. Which variable matters more in years 1–5?"
+              }
+            ]
+          },
+          {
+            "title": "Personal Balance Sheet & Tracking Net Worth",
+            "description": "Distinguish between high income and real wealth by constructing a personal balance sheet that tracks assets, liabilities, and true net worth over time.",
+            "concepts": [
+              "Net Worth",
+              "Liquid vs. Illiquid Assets",
+              "Liabilities",
+              "Investable Net Worth",
+              "Depreciating Assets"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Income Is a Flow; Net Worth Is a Stock",
+                "content": "A high salary does not guarantee wealth. Plenty of six-figure earners live paycheck to paycheck with negative net worth because every dollar of income funds depreciating consumption and debt service. The true scoreboard of financial progress is your **Personal Balance Sheet**, governed by one accounting identity:\n\n$$\\text{Net Worth} = \\text{Total Assets} - \\text{Total Liabilities}$$\n\n- **Assets** are items of economic value you own: cash in checking/savings, brokerage and retirement accounts, real estate equity, and business ownership.\n- **Liabilities** are financial obligations you owe: credit card balances, student loans, auto loans, mortgages, and unpaid taxes.\n\nCrucially, separate **Total Net Worth** from **Investable Net Worth** (cash + investment portfolios minus non-mortgage debt). You cannot buy groceries with the drywall of your primary residence, so retirement planning relies primarily on investable assets that generate cash flow."
+              },
+              {
+                "type": "explanation",
+                "header": "Avoiding Balance Sheet Illusions",
+                "content": "When building your balance sheet, apply conservative valuation principles:\n\n- **Exclude or discount depreciating assets**: Cars, furniture, and electronics lose value rapidly. Many disciplined investors omit household items entirely and value vehicles at conservative resale value (or zero).\n- **Account for embedded taxes**: $100,000 in a Roth IRA is worth more in future spending power than $100,000 in a pre-tax Traditional 401(k), because Traditional withdrawals will be taxed as ordinary income.\n- **Track quarterly, not daily**: Checking net worth once a quarter smooths out short-term market noise while keeping you accountable for debt reduction and savings growth."
+              },
+              {
+                "type": "diagram",
+                "caption": "Anatomy of a Personal Balance Sheet",
+                "content": "flowchart LR\n    subgraph Assets[\"Assets (What You Own)\"]\n        A1[\"Liquid Cash (Checking, HYSA)\"]\n        A2[\"Invested Assets (401k, IRA, Brokerage)\"]\n        A3[\"Illiquid Assets (Home, Business)\"]\n    end\n    subgraph Liabilities[\"Liabilities (What You Owe)\"]\n        L1[\"High-Interest Debt (Credit Cards)\"]\n        L2[\"Installment Debt (Auto, Student)\"]\n        L3[\"Mortgage Balance\"]\n    end\n    Assets --> NW[\"Net Worth = Assets - Liabilities\"]\n    Liabilities --> NW"
+              },
+              {
+                "type": "code",
+                "header": "Personal Balance Sheet & Investable Net Worth Calculator",
+                "language": "python",
+                "content": "assets = {\n    'checking_and_hysa': 18000,\n    'retirement_401k_ira': 64000,\n    'taxable_brokerage': 15000,\n    'home_market_value': 320000,\n}\nliabilities = {\n    'credit_cards': 1500,\n    'student_loans': 14000,\n    'mortgage': 245000,\n}\n\ntotal_assets = sum(assets.values())\ntotal_liabilities = sum(liabilities.values())\nnet_worth = total_assets - total_liabilities\ninvestable_assets = assets['checking_and_hysa'] + assets['retirement_401k_ira'] + assets['taxable_brokerage']\nnon_mortgage_debt = liabilities['credit_cards'] + liabilities['student_loans']\ninvestable_net_worth = investable_assets - non_mortgage_debt\ndebt_to_asset = (total_liabilities / total_assets) * 100\n\nprint(f'Total Assets:          ${total_assets:,.2f}')\nprint(f'Total Liabilities:     ${total_liabilities:,.2f}')\nprint(f'Total Net Worth:       ${net_worth:,.2f}')\nprint(f'Investable Net Worth:  ${investable_net_worth:,.2f}')\nprint(f'Debt-to-Asset Ratio:   {debt_to_asset:.1f}%')\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "If you buy a $30,000 car using $5,000 cash and a $25,000 auto loan, and the car immediately depreciates by 15% when driven off the lot, what is the exact immediate change to your net worth?"
+              },
+              {
+                "type": "exercise",
+                "question": "Why should a homeowner track both Total Net Worth and Investable Net Worth when planning for retirement?"
+              }
+            ]
+          },
+          {
+            "title": "High-Interest Debt Elimination Strategies",
+            "description": "Understand why high-APR debt is a guaranteed negative return and compare the Debt Avalanche and Debt Snowball methods mathematically and behaviorally.",
+            "concepts": [
+              "APR vs. APY",
+              "Debt Avalanche",
+              "Debt Snowball",
+              "Guaranteed Risk-Free Return",
+              "Credit Utilization"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Paying Off Debt Is a Risk-Free Return",
+                "content": "When you carry a credit card balance at 22% APR, every extra dollar you put toward paying down that principal earns you a **guaranteed, tax-free 22% annual return**. No stock market index, hedge fund, or real estate deal can reliably promise 22% risk-free. That is why eliminating high-interest debt (generally anything above 7%–8% APR) is one of the highest-return investments available.\n\nBe careful with **APR vs. APY**:\n- **APR (Annual Percentage Rate)** is the stated annual borrowing rate without intra-year compounding.\n- **APY (Annual Percentage Yield)** includes compounding. A credit card at 24% APR compounded daily has an effective annual cost of `(1 + 0.24/365)^365 - 1 ≈ 27.1%`."
+              },
+              {
+                "type": "explanation",
+                "header": "Avalanche vs. Snowball: Math Meets Psychology",
+                "content": "Always pay the minimum due on every debt to avoid late fees and credit score damage. Then direct 100% of your extra monthly surplus to one target debt using either:\n\n1. **Debt Avalanche (Mathematically Optimal)**: Target the debt with the **highest interest rate** first. Once eliminated, roll its entire payment into the next-highest-rate debt. This minimizes total interest paid and total time to debt freedom.\n2. **Debt Snowball (Behaviorally Optimal)**: Target the debt with the **smallest balance** first, regardless of interest rate. Quickly crossing an entire account off your list creates a psychological win that helps some borrowers stay consistent.\n\nWhen interest rates are close (e.g., 19% vs. 21%), Snowball and Avalanche cost nearly the same. When one debt is at 24% and another is at 5%, Avalanche saves thousands of dollars."
+              },
+              {
+                "type": "diagram",
+                "caption": "Debt Payoff Decision Framework",
+                "content": "flowchart TD\n    A[\"List All Debts: Balance, APR, Minimum\"] --> B{\"Any APR > 8%?\"}\n    B -- \"Yes\" --> C[\"Aggressive Payoff Priority\"]\n    B -- \"No (e.g. 3-5% Mortgage)\" --> D[\"Pay Minimums & Invest Surplus\"]\n    C --> E{\"Need Quick Momentum?\"}\n    E -- \"Minimize Total Interest\" --> F[\"Debt Avalanche: Highest APR First\"]\n    E -- \"Need Fast Wins\" --> G[\"Debt Snowball: Lowest Balance First\"]\n    F --> H[\"Roll Freed Payment to Next Debt\"]\n    G --> H"
+              },
+              {
+                "type": "code",
+                "header": "Debt Avalanche vs. Debt Snowball Simulator",
+                "language": "python",
+                "content": "def simulate_payoff(debts, extra_monthly, strategy='avalanche'):\n    # debts: list of dicts with name, balance, apr, min_pay\n    items = [dict(d) for d in debts]\n    months = 0\n    total_interest = 0.0\n    while any(d['balance'] > 0.01 for d in items) and months < 600:\n        months += 1\n        # Accrue monthly interest\n        for d in items:\n            if d['balance'] > 0:\n                interest = d['balance'] * (d['apr'] / 12.0)\n                d['balance'] += interest\n                total_interest += interest\n        # Pay minimums\n        pool = extra_monthly\n        for d in items:\n            if d['balance'] > 0:\n                pay = min(d['balance'], d['min_pay'])\n                d['balance'] -= pay\n                pool += (d['min_pay'] - pay)  # freed minimum rolls over\n            else:\n                pool += d['min_pay']\n        # Direct extra pool by strategy\n        active = [d for d in items if d['balance'] > 0.01]\n        if strategy == 'avalanche':\n            active.sort(key=lambda x: -x['apr'])\n        else:\n            active.sort(key=lambda x: x['balance'])\n        for d in active:\n            if pool <= 0:\n                break\n            pay = min(d['balance'], pool)\n            d['balance'] -= pay\n            pool -= pay\n    return months, total_interest\n\nsample_debts = [\n    {'name': 'Store Card', 'balance': 1800, 'apr': 0.16, 'min_pay': 55},\n    {'name': 'Credit Card', 'balance': 6500, 'apr': 0.24, 'min_pay': 195},\n    {'name': 'Auto Loan', 'balance': 11000, 'apr': 0.075, 'min_pay': 260},\n]\n\nfor strat in ('avalanche', 'snowball'):\n    m, interest = simulate_payoff(sample_debts, extra_monthly=400, strategy=strat)\n    print(f'{strat.title():10s}: {m} months | Total Interest Paid: ${interest:,.2f}')\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Suppose you have $500 extra each month and two options: pay down a 21% APR credit card or invest in a stock index fund with an expected 8%–10% volatile return. Explain which choice dominates and why."
+              },
+              {
+                "type": "exercise",
+                "question": "When might it be mathematically reasonable to NOT aggressively pay off a 3.5% fixed-rate mortgage early? What role does personal risk tolerance play in that decision?"
+              }
+            ]
+          },
+          {
+            "title": "Sizing & Positioning Your Emergency Fund",
+            "description": "Design a liquid, low-risk emergency buffer that prevents you from selling long-term investments at market bottoms or taking on high-interest debt during life shocks.",
+            "concepts": [
+              "Emergency Buffer",
+              "Essential Monthly Burn",
+              "Income Volatility",
+              "High-Yield Savings Account (HYSA)",
+              "Liquidity vs. Yield"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "The Real Purpose of an Emergency Fund",
+                "content": "An emergency fund is **insurance, not an investment**. Its job is not to beat inflation by 5%; its job is to be 100% intact and immediately accessible on the exact day your car transmission fails, a medical bill arrives, or you lose your job during a recession.\n\nNotice the hidden link between recessions and stock markets: layoffs cluster during economic downturns—the very moments when stocks are down 25%–40%. Without a cash buffer, a job loss forces you to liquidate equities at depressed prices, locking in permanent losses. A properly sized emergency fund protects both your household and your compounding engine."
+              },
+              {
+                "type": "explanation",
+                "header": "How Many Months Do You Actually Need?",
+                "content": "Size your fund using **essential monthly expenses** (housing, utilities, groceries, insurance, minimum debt, healthcare)—not your full lifestyle spending:\n\n- **3 Months**: Dual-income household in stable industries, low fixed obligations, strong job mobility.\n- **6 Months**: Single-income household, dependents, mortgage, or typical corporate employment.\n- **9–12 Months**: Self-employed, commission-based income, specialized executive roles with long hiring cycles, or chronic health risks.\n\nWhere should it live? Keep it in **FDIC-insured High-Yield Savings Accounts (HYSA)**, **government money market funds**, or short-term **Treasury bills (T-bills)**. Never hold your emergency fund in stocks, crypto, or illiquid long-term CDs with steep penalties."
+              },
+              {
+                "type": "diagram",
+                "caption": "Two-Tier Emergency Buffer Architecture",
+                "content": "flowchart LR\n    E[\"Emergency Reserve Target\"] --> T1[\"Tier 1: Checking Buffer (1 Month)\"]\n    E --> T2[\"Tier 2: HYSA / Money Market / T-Bills (2-11 Months)\"]\n    T1 --> U1[\"Instant Liquidity: Prevents Overdrafts\"]\n    T2 --> U2[\"1-2 Day Liquidity + Competitive Yield\"]"
+              },
+              {
+                "type": "code",
+                "header": "Emergency Fund Sizer & Funding Timeline Calculator",
+                "language": "python",
+                "content": "def size_emergency_fund(essential_monthly, income_streams, self_employed, dependents, current_cash, monthly_save):\n    months_needed = 3\n    if income_streams == 1:\n        months_needed += 2\n    if self_employed:\n        months_needed += 3\n    if dependents > 0:\n        months_needed += 1\n    months_needed = min(months_needed, 12)\n    \n    target = essential_monthly * months_needed\n    gap = max(0, target - current_cash)\n    months_to_fund = (gap / monthly_save) if (gap > 0 and monthly_save > 0) else 0\n    \n    print(f'Recommended Buffer: {months_needed} months of essential expenses')\n    print(f'Target Amount:      ${target:,.2f}')\n    print(f'Current Reserve:    ${current_cash:,.2f}')\n    print(f'Remaining Gap:      ${gap:,.2f}')\n    if gap > 0:\n        print(f'Time to Full Fund:  {months_to_fund:.1f} months at ${monthly_save:,.0f}/mo')\n    else:\n        print('Fully funded! Redirect surplus cash to long-term investments.')\n\nsize_emergency_fund(\n    essential_monthly=3200, income_streams=1, self_employed=False,\n    dependents=1, current_cash=7000, monthly_save=900\n)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why is holding your emergency fund in an S&P 500 index fund a structural mistake even though stocks have higher long-term returns than a High-Yield Savings Account?"
+              },
+              {
+                "type": "exercise",
+                "question": "Calculate the target emergency fund for a freelance designer with $2,800/month in essential expenses and $1,200/month in discretionary spending. Justify the number of months you choose."
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "During the first five years of building wealth from zero, which factor typically has the largest impact on your total portfolio balance?",
+            "options": [
+              "Beating the stock market by 1%–2% per year",
+              "Your savings rate and consistent monthly contributions",
+              "Timing short-term interest rate cuts",
+              "Switching between dividend stocks and growth stocks"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "When your starting capital is small, new contributions dwarf percentage returns. A high savings rate builds the principal base that compounding later multiplies."
+          },
+          {
+            "question": "Which formula accurately defines your Investable Net Worth?",
+            "options": [
+              "Annual Gross Income minus Annual Taxes",
+              "Total Assets including home and cars minus Mortgage",
+              "Liquid Cash and Investment Accounts minus Non-Mortgage Debt",
+              "Home Equity plus Credit Card Limits"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Investable Net Worth measures liquid and invested assets available to fund future spending, excluding illiquid personal-use property like your primary residence."
+          },
+          {
+            "question": "How does the Debt Avalanche method prioritize extra monthly payments?",
+            "options": [
+              "Lowest balance first to maximize quick wins",
+              "Highest interest rate (APR) first to minimize total interest paid",
+              "Oldest loan first to improve credit history length",
+              "Split equally across every active loan"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "The Debt Avalanche directs all extra cash to the highest-APR debt first while paying minimums on others, mathematically minimizing total interest expense."
+          },
+          {
+            "question": "Why is paying off a 22% APR credit card balance superior to investing that same dollar in a diversified stock index fund?",
+            "options": [
+              "Credit card payoff provides a guaranteed, tax-free 22% return with zero volatility",
+              "Stock index funds cannot be held while carrying debt",
+              "Credit card interest is compounded annually while stocks compound monthly",
+              "Index funds historically return less than 3% per year"
+            ],
+            "correctOptionIndex": 0,
+            "explanation": "Every dollar used to extinguish 22% APR debt permanently saves 22% in after-tax interest—far exceeding the ~8%–10% uncertain long-term return of equities."
+          },
+          {
+            "question": "Which account is MOST appropriate for storing a 6-month emergency fund?",
+            "options": [
+              "A leveraged technology ETF",
+              "A 5-year illiquid real estate syndication",
+              "An FDIC-insured High-Yield Savings Account or government money market fund",
+              "Individual blue-chip dividend stocks"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Emergency reserves prioritize principal preservation and immediate liquidity over high returns, making HYSAs, government money market funds, and short-term T-bills ideal."
+          }
+        ],
+        "project": {
+          "title": "Build Your Complete Personal Financial Foundation Blueprint",
+          "brief": "Construct a clean, actionable personal financial baseline—combining a cash flow statement, a balance sheet, a debt payoff plan (if applicable), and a right-sized emergency buffer target.",
+          "steps": [
+            "Audit your last 90 days of bank and credit card statements to categorize Net Income, Fixed Expenses, and Variable Expenses.",
+            "Compute your current Savings Rate and design an automated 'Pay Yourself First' transfer schedule for payday.",
+            "Build a Personal Balance Sheet separating Liquid Cash, Invested Assets, Illiquid Assets, and all Liabilities (with APRs).",
+            "Run the Debt Avalanche vs. Snowball comparison on any debt above 7% APR and set a concrete payoff date.",
+            "Calculate your essential monthly burn rate, choose a 3–12 month emergency fund target, and select an insured liquid account to hold it."
+          ],
+          "deliverable": "A one-page Personal Financial Foundation Dashboard (spreadsheet or markdown report) containing your cash flow breakdown, balance sheet, savings rate target, debt payoff timeline, and emergency fund specification.",
+          "criteria": [
+            "Accurately distinguishes between gross income, net income, fixed needs, variable wants, and free cash flow.",
+            "Correctly computes both Total Net Worth and Investable Net Worth without inflating depreciating assets.",
+            "Applies sound math to prioritize any high-APR debt (>8%) ahead of speculative investing.",
+            "Sizes the emergency fund based on essential expenses and income stability, placed in a liquid, principal-safe vehicle."
+          ]
+        }
+      },
+      {
+        "title": "Compounding, Inflation & Time Value of Money",
+        "description": "Internalize the mathematical laws that govern wealth over decades: exponential compounding, inflation erosion, discounting future cash flows, and the devastating long-term drag of high investment fees.",
+        "lessons": [
+          {
+            "title": "Exponential Growth & The Math of Compounding",
+            "description": "Explore how compounding transforms modest, consistent contributions into substantial wealth—and why starting 10 years earlier beats doubling your contributions later.",
+            "concepts": [
+              "Compound Interest",
+              "Exponential Growth",
+              "Rule of 72",
+              "Time Horizon",
+              "Compound Annual Growth Rate (CAGR)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Why Human Intuition Underestimates Compounding",
+                "content": "Human brains evolved to think linearly (`1 + 1 + 1 = 3`), whereas invested capital grows exponentially (`1.08^30 = 10.06`). With **compound growth**, your investment returns generate their own returns, creating a snowball that accelerates dramatically in the final third of your time horizon.\n\nFor a single lump sum $P$ growing at annual rate $r$ compounded $n$ times per year over $t$ years:\n\n$$A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$$\n\nFor quick mental math, use the **Rule of 72**: divide 72 by your annual return percentage to estimate how many years it takes your money to double. At 8% annual return, money doubles roughly every **9 years** (`72 / 8 = 9`). Over 36 years, that is four doublings: `$10,000 -> $20,000 -> $40,000 -> $80,000 -> $160,000`."
+              },
+              {
+                "type": "explanation",
+                "header": "The Cost of Waiting 10 Years",
+                "content": "Consider two investors who both earn an 8% annual return until age 65:\n\n- **Early Investor (Age 25–35)**: Invests $500/month for only 10 years ($60,000 total contributed), then stops contributing completely and lets it compound for 30 more years. Final balance at 65: **~$914,000**.\n- **Late Investor (Age 35–65)**: Waits until age 35, then invests $500/month for 30 straight years ($180,000 total contributed—triple the cash). Final balance at 65: **~$745,000**.\n\nThe early investor contributed one-third as much money yet ended up with nearly $170,000 more. In compounding, **time in the market** is the exponent—and exponents dominate everything else."
+              },
+              {
+                "type": "diagram",
+                "caption": "The Compounding Flywheel",
+                "content": "flowchart LR\n    A[\"Consistent Contributions\"] --> B[\"Invested Principal\"]\n    B --> C[\"Dividends & Capital Gains\"]\n    C --> D[\"Automatic Reinvestment\"]\n    D --> B\n    B -. \"Years 1-10: Linear Feel\" .-> E[\"Slow Early Growth\"]\n    B -. \"Years 20-35: Exponential Curve\" .-> F[\"Returns Exceed Contributions\"]"
+              },
+              {
+                "type": "code",
+                "header": "Interactive Compound Interest & Early-vs-Late Calculator",
+                "language": "python",
+                "content": "def compound_growth(principal, monthly_contrib, annual_rate, years):\n    r_monthly = annual_rate / 12.0\n    balance = principal\n    total_contributed = principal\n    for month in range(1, years * 12 + 1):\n        balance = balance * (1 + r_monthly) + monthly_contrib\n        total_contributed += monthly_contrib\n    total_growth = balance - total_contributed\n    return balance, total_contributed, total_growth\n\nprint('=== Compounding Over Time ($500/mo at 8% Annual Return) ===')\nfor yrs in (10, 20, 30, 40):\n    bal, contrib, growth = compound_growth(0, 500, 0.08, yrs)\n    pct_growth = (growth / bal) * 100\n    print(f'{yrs:2d} yrs | Contributed: ${contrib:9,.0f} | Growth: ${growth:10,.0f} | Total: ${bal:10,.0f} ({pct_growth:.1f}% from growth)')\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Using the Rule of 72, estimate how many years it takes for $25,000 to grow to $100,000 at a 6% annual return versus a 9% annual return."
+              },
+              {
+                "type": "exercise",
+                "question": "Modify the compound growth logic mentally or in Python: if you invest $800/month at 7% annual return for 30 years, roughly what percentage of your final balance comes from investment growth rather than your own deposits?"
+              }
+            ]
+          },
+          {
+            "title": "Inflation, Purchasing Power & Real Returns",
+            "description": "Distinguish nominal dollars from real purchasing power using the Fisher equation and understand why 'safe' cash silently loses value over decades.",
+            "concepts": [
+              "Inflation",
+              "Consumer Price Index (CPI)",
+              "Nominal vs. Real Return",
+              "Fisher Equation",
+              "Purchasing Power Risk"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "The Invisible Tax on Idle Cash",
+                "content": "Inflation is the sustained rise in the general price level of goods and services—which means each dollar buys less over time. At a modest 3% annual inflation rate, prices double every 24 years (`72 / 3 = 24`). A $100,000 cash pile left in a 0.1% checking account for 24 years still reads $100,000 on your screen, but it only buys **$50,000 worth of today's groceries, housing, and healthcare**.\n\nThis is why avoiding the stock market to stay 'safe' in cash is not actually risk-free—it merely trades **short-term volatility risk** for **guaranteed long-term purchasing power risk**."
+              },
+              {
+                "type": "explanation",
+                "header": "Nominal vs. Real Returns (The Fisher Equation)",
+                "content": "Always evaluate investments in **real (inflation-adjusted) terms**. The exact relationship between nominal return $r_{\\text{nom}}$, inflation $i$, and real return $r_{\\text{real}}$ is the **Fisher Equation**:\n\n$$1 + r_{\\text{real}} = \\frac{1 + r_{\\text{nom}}}{1 + i} \\implies r_{\\text{real}} = \\frac{1 + r_{\\text{nom}}}{1 + i} - 1$$\n\nFor example, if an equity index earns a **10% nominal return** while inflation runs at **3%**, your exact real return is `(1.10 / 1.03) - 1 = 6.80%` (close to the quick approximation `10% - 3% = 7%`). Using real returns (typically 5%–7% for diversified stocks) when projecting retirement lets you see your future portfolio in **today's familiar dollars**."
+              },
+              {
+                "type": "diagram",
+                "caption": "From Nominal Return to Real Purchasing Power",
+                "content": "flowchart LR\n    A[\"Nominal Investment Return (e.g. 9.5%)\"] --> B[\"Adjust for Inflation (e.g. 3.0%)\"]\n    B --> C[\"Exact Real Return: 6.31%\"]\n    C --> D[\"Future Portfolio in Today's Dollars\"]"
+              },
+              {
+                "type": "code",
+                "header": "Real Inflation-Adjusted Return & Purchasing Power Calculator",
+                "language": "python",
+                "content": "def real_return_projection(initial_amount, monthly_contrib, nominal_rate, inflation_rate, years):\n    real_rate = (1 + nominal_rate) / (1 + inflation_rate) - 1\n    \n    # Nominal balance\n    nom_bal = initial_amount\n    for _ in range(years * 12):\n        nom_bal = nom_bal * (1 + nominal_rate / 12) + monthly_contrib\n    \n    # Deflate nominal balance to today's purchasing power\n    inflation_factor = (1 + inflation_rate) ** years\n    todays_dollars = nom_bal / inflation_factor\n    \n    print(f'Nominal Rate: {nominal_rate*100:.2f}% | Inflation: {inflation_rate*100:.2f}% | Exact Real Rate: {real_rate*100:.2f}%')\n    print(f'After {years} years:')\n    print(f'  Nominal Account Balance:   ${nom_bal:,.2f}')\n    print(f'  In Today\\'s Purchasing Power: ${todays_dollars:,.2f}')\n    print(f'  Purchasing Power of $1:    ${1/inflation_factor:.2f}')\n\nreal_return_projection(initial_amount=10000, monthly_contrib=600, nominal_rate=0.09, inflation_rate=0.03, years=30)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "A bond pays a 4.5% nominal yield while inflation is 3.2%. Use the exact Fisher Equation to calculate the real return before taxes."
+              },
+              {
+                "type": "exercise",
+                "question": "If you need $60,000/year in today's dollars to live comfortably, how many nominal dollars per year will you need 25 years from now assuming 3% annual inflation?"
+              }
+            ]
+          },
+          {
+            "title": "Present Value, Discounting & Opportunity Cost",
+            "description": "Apply Time Value of Money (TVM) principles to compare money across different dates, evaluate lump sums vs. payment streams, and measure true opportunity cost.",
+            "concepts": [
+              "Time Value of Money (TVM)",
+              "Present Value (PV)",
+              "Discount Rate",
+              "Opportunity Cost",
+              "Net Present Value (NPV)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Why a Dollar Today Is Worth More Than a Dollar Tomorrow",
+                "content": "The **Time Value of Money (TVM)** states that a dollar available today is worth more than a dollar promised in the future for three reasons: 1) you can invest today's dollar to earn a return, 2) inflation erodes future dollars, and 3) future promises carry uncertainty.\n\nCompounding moves money *forward* in time (Present → Future). **Discounting** moves money *backward* in time (Future → Present) to find its **Present Value (PV)**:\n\n$$PV = \\frac{FV}{(1 + r)^t}$$\n\nHere $r$ is your **discount rate**—the return you could earn on your next-best alternative of similar risk (your **opportunity cost**). At an 8% discount rate, a guaranteed promise of $10,000 ten years from now is worth only `10,000 / 1.08^10 = $4,631.93` today."
+              },
+              {
+                "type": "explanation",
+                "header": "Opportunity Cost in Everyday Financial Decisions",
+                "content": "Thinking in Present Value and Opportunity Cost upgrades every major life choice:\n\n- **Lump Sum vs. Annuity**: If a pension or lottery offers $500,000 today or $35,000/year for 25 years, discounting the stream at a realistic return tells you which is mathematically superior.\n- **Recurring Subscriptions & Lifestyle Costs**: Spending $200/month on an unused membership or an upgraded car trim doesn't just cost $2,400/year; invested at 7% real return over 30 years, its opportunity cost is **~$244,000** in lost future wealth.\n- **Education & Career ROI**: Paying $40,000 for a credential that raises after-tax income by $10,000/year for 20 years has a massive positive Net Present Value (NPV)."
+              },
+              {
+                "type": "diagram",
+                "caption": "Compounding Forward vs. Discounting Backward",
+                "content": "flowchart LR\n    PV[\"Present Value (Today)\"] -- \"Multiply by (1 + r)^t [Compounding]\" --> FV[\"Future Value (Year t)\"]\n    FV -- \"Divide by (1 + r)^t [Discounting]\" --> PV"
+              },
+              {
+                "type": "code",
+                "header": "Present Value & Lump-Sum vs. Payment Stream Evaluator",
+                "language": "python",
+                "content": "def pv_of_annuity(annual_payment, discount_rate, years):\n    return sum(annual_payment / ((1 + discount_rate) ** t) for t in range(1, years + 1))\n\nlump_sum = 500000\nannual_payout = 35000\nyears = 25\n\nprint(f'Comparing ${lump_sum:,.0f} Lump Sum vs. ${annual_payout:,.0f}/yr for {years} years:')\nfor r in (0.04, 0.06, 0.08):\n    pv = pv_of_annuity(annual_payout, r, years)\n    winner = 'Annuity' if pv > lump_sum else 'Lump Sum'\n    print(f'  At {r*100:.0f}% discount rate -> PV of Annuity = ${pv:,.2f} (Better: {winner})')\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "If someone offers you $12,000 in 5 years or $8,500 today, and your realistic alternative investment earns 7% annually, which option has the higher Present Value?"
+              },
+              {
+                "type": "exercise",
+                "question": "Why does raising the discount rate reduce the Present Value of future cash flows, and why do long-dated cash flows (e.g., Year 20) drop more sharply than near-term cash flows (Year 2)?"
+              }
+            ]
+          },
+          {
+            "title": "The Silent Killer: Fees, Expense Ratios & Tax Drag",
+            "description": "Quantify how seemingly tiny annual percentage fees (1%–2%) compound against you over decades and consume a shocking share of your lifetime wealth.",
+            "concepts": [
+              "Expense Ratio",
+              "Basis Points (bps)",
+              "AUM Advisory Fee",
+              "Front-End Load",
+              "Compounding Fee Drag"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "In Investing, You Get What You DON'T Pay For",
+                "content": "In most parts of life, paying more buys higher quality. In investing, the exact opposite holds: **every dollar paid in fees is a dollar permanently removed from your compounding base**.\n\nFund fees are quoted as an **Expense Ratio**—an annual percentage deducted automatically from fund assets, often expressed in **basis points** (`100 bps = 1.00%`):\n- **Low-cost broad index fund**: `0.03%` (3 bps) — $3 per year per $10,000 invested.\n- **Typical active mutual fund**: `0.75%–1.25%` (75–125 bps) — $75 to $125 per year per $10,000.\n- **High-fee advisor + active funds**: `1.00% AUM + 0.80% fund ER = 1.80%` — $180 per year per $10,000.\n\nBecause fees are deducted every single year *whether the market goes up or down*, a 1% annual fee does not cost you 1% of your final wealth—over 35 years, it consumes **over 25% of your ending portfolio**."
+              },
+              {
+                "type": "explanation",
+                "header": "Spotting Hidden Fee Traps",
+                "content": "Before buying any fund or hiring any advisor, inspect four fee layers:\n\n1. **Expense Ratio (ER)**: Aim for `< 0.10%` for core stock and bond index funds.\n2. **Sales Loads**: Front-end loads (e.g., 5.75% deducted the moment you invest) or back-end surrender charges. Avoid loaded funds completely—no-load index funds are universally available.\n3. **Advisory Structure**: If you ever want financial advice, prefer **fee-only fiduciary** advisors (hourly or flat retainer) over commission-based salespeople or high percentage-of-AUM managers.\n4. **Turnover & Tax Drag**: High-turnover active funds distribute taxable capital gains every year in brokerage accounts, adding another 0.5%–1.0% annual drag."
+              },
+              {
+                "type": "diagram",
+                "caption": "How Annual Fees Compound Against Your Portfolio",
+                "content": "flowchart TD\n    A[\"Gross Market Return: 8.00%\"] --> B[\"Low-Cost Index (0.03% ER): 7.97% Net\"]\n    A --> C[\"Active Fund (1.00% ER): 7.00% Net\"]\n    A --> D[\"Advisor + Active (1.80% Total): 6.20% Net\"]\n    B --> E[\"35-Yr Wealth: 100% Kept\"]\n    C --> F[\"35-Yr Wealth: ~22% Lost to Fees\"]\n    D --> G[\"35-Yr Wealth: ~36% Lost to Fees\"]"
+              },
+              {
+                "type": "code",
+                "header": "Expense Ratio & AUM Fee Drag Calculator",
+                "language": "python",
+                "content": "def portfolio_after_fees(initial, monthly, gross_return, fee_rate, years):\n    net_rate = gross_return - fee_rate\n    bal = initial\n    for _ in range(years * 12):\n        bal = bal * (1 + net_rate / 12.0) + monthly\n    return bal\n\nyears = 35\ngross = 0.08\nbaseline = portfolio_after_fees(10000, 750, gross, 0.0003, years)\nprint(f'35-Year Portfolio ($10k start + $750/mo, {gross*100:.0f}% gross return):')\nfor label, fee in [\n    ('Index Fund (0.03%)', 0.0003),\n    ('Moderate Fund (0.50%)', 0.0050),\n    ('Active Fund (1.00%)', 0.0100),\n    ('Advisor + Active (1.80%)', 0.0180),\n]:\n    val = portfolio_after_fees(10000, 750, gross, fee, years)\n    lost = baseline - val\n    pct_lost = (lost / baseline) * 100\n    print(f'  {label:26s} -> ${val:11,.2f} | Fee Drag vs Index: -${lost:10,.2f} ({pct_lost:4.1f}%)')\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Convert an expense ratio of 0.04% and an expense ratio of 1.15% into basis points, and calculate the annual dollar fee each charges on a $250,000 portfolio in Year 1."
+              },
+              {
+                "type": "exercise",
+                "question": "Why does a 1% annual fee cost far more than 1% of your ending retirement balance over a 30-year horizon?"
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "Using the Rule of 72, approximately how many years will it take for an investment to double at a 6% annual return?",
+            "options": [
+              "6 years",
+              "9 years",
+              "12 years",
+              "18 years"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "72 divided by 6 equals 12 years to double."
+          },
+          {
+            "question": "If an investment earns an 8% nominal return during a year with 3% inflation, what is its approximate real return?",
+            "options": [
+              "11.0%",
+              "4.85% (roughly 5%)",
+              "2.67%",
+              "8.0%"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "By the Fisher Equation, (1.08 / 1.03) - 1 = 4.85%, which is closely approximated by 8% - 3% = 5%."
+          },
+          {
+            "question": "What happens to the Present Value of a $100,000 payment due in 15 years if the discount rate increases from 5% to 9%?",
+            "options": [
+              "It increases significantly",
+              "It stays the same because the $100,000 payout is fixed",
+              "It decreases significantly",
+              "It becomes negative"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Higher discount rates mean a higher opportunity cost of waiting, which reduces the Present Value of future cash flows: PV = FV / (1 + r)^t."
+          },
+          {
+            "question": "How many basis points (bps) is an expense ratio of 0.03%?",
+            "options": [
+              "0.3 bps",
+              "3 bps",
+              "30 bps",
+              "300 bps"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "One basis point equals 0.01% (1/100th of a percent), so 0.03% equals 3 basis points."
+          },
+          {
+            "question": "Why does holding long-term retirement savings exclusively in a 0.1% checking account carry serious financial risk?",
+            "options": [
+              "Checking accounts are not FDIC insured",
+              "Inflation steadily erodes real purchasing power over decades",
+              "Checking accounts charge a 1% expense ratio",
+              "Banks confiscate idle balances after 10 years"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Even at 3% annual inflation, cash loses half its purchasing power roughly every 24 years—guaranteeing a real loss if held for multi-decade goals."
+          }
+        ],
+        "project": {
+          "title": "Personal Compounding & Fee-Audit Simulation Report",
+          "brief": "Use the Time Value of Money calculators from this module to model your real (inflation-adjusted) long-term wealth trajectory and audit any existing funds or accounts for hidden fee drag.",
+          "steps": [
+            "Define your current investable starting balance, realistic monthly contribution, and target time horizon (e.g., 20–35 years).",
+            "Run three scenarios—Conservative (5% real), Base (6.5% real), and Optimistic (8% real)—to see a realistic range of future purchasing power in today's dollars.",
+            "List every investment fund or advisory account you currently hold (or plan to open) along with its exact expense ratio in basis points.",
+            "Calculate the 30-year dollar fee drag of a 1.00% active fund versus a 0.03% broad index fund using your own contribution numbers.",
+            "Summarize three concrete actions (e.g., increasing savings by $150/month, replacing high-ER funds) and quantify their 30-year real impact."
+          ],
+          "deliverable": "A structured Wealth Trajectory & Fee Audit Report showing real-dollar projections across three return scenarios and a side-by-side fee-drag comparison.",
+          "criteria": [
+            "Correctly applies inflation adjustment (real returns) rather than misleading unadjusted nominal figures.",
+            "Demonstrates understanding of time horizon sensitivity by comparing starting now vs. delaying 5–10 years.",
+            "Accurately calculates basis points and multi-decade compounding fee drag.",
+            "Translates the math into specific, realistic monthly contribution and low-fee fund choices."
+          ]
+        }
+      },
+      {
+        "title": "Stocks, Bonds & Low-Cost Index Funds",
+        "description": "Understand the two core engines of modern portfolios—equities and fixed income—why low-cost broad index funds beat most active managers, and how to deploy cash systematically.",
+        "lessons": [
+          {
+            "title": "Equities: Ownership, Earnings Growth & Risk Premium",
+            "description": "See stocks for what they truly are—fractional ownership in real businesses—and learn how earnings growth, dividends, and valuation multiples drive long-term stock returns.",
+            "concepts": [
+              "Common Stock",
+              "Equity Risk Premium",
+              "Total Return (Price + Dividends)",
+              "Volatility vs. Permanent Loss",
+              "Market Capitalization"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "A Stock Is a Slice of a Real Business",
+                "content": "A stock is not a lottery ticket or a squiggly line on a screen—it is **fractional ownership of a real operating business** with employees, products, revenue, and profits. When you own shares of a company, you have a residual claim on its future earnings and cash flows.\n\nOver long periods, stock returns come from three sources (Jack Bogle's Fundamental Return Equation):\n\n$$\\text{Total Stock Return} \\approx \\text{Dividend Yield} + \\text{Earnings Growth Rate} + \\text{Change in Valuation (P/E)}$$\n\nIn any single year, changes in investor sentiment (valuation multiples) dominate headlines. Over 20–30 years, valuation swings average out, and **fundamental business earnings growth plus reinvested dividends** drive virtually 100% of your wealth."
+              },
+              {
+                "type": "explanation",
+                "header": "The Equity Risk Premium & Volatility",
+                "content": "Historically, diversified global and U.S. equities have returned roughly **9%–10% nominal (~6%–7% real)** per year over century-long horizons, outperforming government bonds by roughly **4%–5% per year**. That extra return is the **Equity Risk Premium (ERP)**—the compensation investors demand for enduring unpredictable short-term swings.\n\nA critical distinction:\n- **Volatility**: Temporary price fluctuations in a diversified basket of profitable businesses (normal and unavoidable).\n- **Permanent Loss of Capital**: Buying a single failing company that goes bankrupt, or panic-selling a diversified index at the bottom of a crash.\n\nDividends reinvested automatically (**DRIP**) quietly account for **30%–40% of long-term historical stock market total return** because they buy more shares during downturns when prices are low."
+              },
+              {
+                "type": "diagram",
+                "caption": "How Equity Total Return Compounds Over Decades",
+                "content": "flowchart LR\n    A[\"Business Revenue & Profit Growth\"] --> B[\"Share Price Appreciation\"]\n    A --> C[\"Cash Dividends Paid\"]\n    C --> D[\"Reinvested to Buy More Shares\"]\n    D --> C\n    B --> E[\"Compounded Total Return\"]\n    D --> E"
+              },
+              {
+                "type": "code",
+                "header": "Price-Only vs. Dividend-Reinvested Total Return Calculator",
+                "language": "python",
+                "content": "def compare_dividend_reinvestment(initial, price_growth, div_yield, years):\n    # Price only (spending dividends)\n    price_only_val = initial * ((1 + price_growth) ** years)\n    # Reinvesting dividends (DRIP)\n    total_return_rate = price_growth + div_yield\n    drip_val = initial * ((1 + total_return_rate) ** years)\n    \n    print(f'Initial Investment: ${initial:,.0f} | Price Growth: {price_growth*100:.1f}% | Dividend Yield: {div_yield*100:.1f}% | {years} yrs')\n    print(f'  Price Appreciation Only:      ${price_only_val:,.2f}')\n    print(f'  With Reinvested Dividends:    ${drip_val:,.2f}')\n    print(f'  Extra Wealth from Dividends:  ${drip_val - price_only_val:,.2f} ({((drip_val/price_only_val)-1)*100:.1f}% more)')\n\ncompare_dividend_reinvestment(initial=25000, price_growth=0.065, div_yield=0.02, years=30)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "If a broad stock index has a 1.8% dividend yield, 6.2% annual earnings growth, and no change in its P/E valuation multiple over the next decade, what is its expected nominal annualized return?"
+              },
+              {
+                "type": "exercise",
+                "question": "Explain the difference between short-term volatility in a total-market index fund and permanent loss of capital in a single speculative stock."
+              }
+            ]
+          },
+          {
+            "title": "Fixed Income: Bonds, Yields & Interest Rate Sensitivity",
+            "description": "Learn how government and corporate bonds work as portfolio ballast, why bond prices move opposite to interest rates, and how duration measures rate risk.",
+            "concepts": [
+              "Fixed Income (Bonds)",
+              "Coupon vs. Yield to Maturity (YTM)",
+              "Interest Rate Risk & Duration",
+              "Credit Risk",
+              "Portfolio Ballast"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Bonds: Being the Lender Instead of the Owner",
+                "content": "When you buy a stock, you become a part-owner. When you buy a **bond**, you become a **lender** to a government (e.g., U.S. Treasuries), municipality, or corporation. In exchange for your loan (the **Par/Face Value**, typically $1,000), the borrower promises to:\n\n1. Pay you regular fixed interest payments (**Coupons**), usually every six months.\n2. Return your principal at a set future date (**Maturity**).\n\nBonds play a distinct role in a portfolio: they are **shock absorbers (ballast)**. While stocks drive long-term growth, high-quality government and investment-grade bonds dampen portfolio crashes and provide reliable liquidity for rebalancing or near-term spending."
+              },
+              {
+                "type": "explanation",
+                "header": "The Bond Seesaw: Prices, Yields & Duration",
+                "content": "The single most important rule in fixed income: **bond prices and market interest rates move in opposite directions**.\n\nImagine you own a 10-year bond paying a 3% coupon. Suddenly, new 10-year bonds are issued paying 5%. Nobody will pay full price for your 3% bond when they can buy a 5% bond instead—so your bond's market price drops until its effective return (**Yield to Maturity, YTM**) matches 5%.\n\nHow sensitive is a bond to rate changes? That is measured by **Duration** (in years):\n\n$$\\Delta \\text{Bond Price} \\approx -\\text{Duration} \\times \\Delta \\text{Interest Rate}$$\n\nA short-term bond fund with a duration of **2 years** drops only ~2% if rates jump +1%. A long-term Treasury fund with a duration of **17 years** drops ~17% for the same +1% rate jump! That is why short-to-intermediate high-grade bond funds (duration 2–7 years) are the standard core fixed-income anchor."
+              },
+              {
+                "type": "diagram",
+                "caption": "The Interest Rate vs. Bond Price Seesaw",
+                "content": "flowchart LR\n    R1[\"Market Interest Rates RISE (+1%)\"] --> P1[\"Existing Bond Prices FALL (-Duration %)\"]\n    R2[\"Market Interest Rates FALL (-1%)\"] --> P2[\"Existing Bond Prices RISE (+Duration %)\"]\n    P1 --> Y1[\"Future Reinvested Yields Are HIGHER\"]\n    P2 --> Y2[\"Future Reinvested Yields Are LOWER\"]"
+              },
+              {
+                "type": "code",
+                "header": "Bond Price & Duration Rate-Shock Simulator",
+                "language": "python",
+                "content": "def bond_price(face_value, coupon_rate, market_yield, years):\n    coupon = face_value * coupon_rate\n    pv_coupons = sum(coupon / ((1 + market_yield) ** t) for t in range(1, years + 1))\n    pv_face = face_value / ((1 + market_yield) ** years)\n    return pv_coupons + pv_face\n\nprint('=== $1,000 Bond with 4% Coupon Across Rate Shocks ===')\nfor maturity in (2, 10, 30):\n    p_base = bond_price(1000, 0.04, 0.04, maturity)\n    p_up = bond_price(1000, 0.04, 0.06, maturity)    # +2% rate shock\n    p_down = bond_price(1000, 0.04, 0.02, maturity)  # -2% rate drop\n    print(f'{maturity:2d}-Year Bond | At 4%: ${p_base:7.2f} | Rates +2% (6%): ${p_up:7.2f} ({(p_up/p_base-1)*100:+5.1f}%) | Rates -2% (2%): ${p_down:7.2f} ({(p_down/p_base-1)*100:+5.1f}%)')\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "A bond fund has an average duration of 6.5 years. If prevailing interest rates rise quickly by 1.5 percentage points, approximately what percentage price change should you expect in the fund?"
+              },
+              {
+                "type": "exercise",
+                "question": "Why are U.S. Treasury bonds generally better 'crash protection' alongside stocks than high-yield ('junk') corporate bonds?"
+              }
+            ]
+          },
+          {
+            "title": "Index Funds, ETFs & The Arithmetic of Active Management",
+            "description": "Discover why owning the entire market via low-cost index funds outperforms 85%–90% of professional active stock pickers over 15+ year horizons.",
+            "concepts": [
+              "Index Fund",
+              "ETF vs. Mutual Fund",
+              "Market-Cap Weighting",
+              "Sharpe's Arithmetic of Active Management",
+              "SPIVA Scorecard"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Why Most Active Managers Lose: Simple Arithmetic",
+                "content": "Instead of trying to pick the few winning stocks out of thousands, a **broad-market index fund** buys virtually *every* publicly traded company in a market (such as the S&P 500 or the entire U.S./Global stock market) in proportion to each company's market value (**market-cap weighting**).\n\nNobel laureate William Sharpe proved why indexing wins using elementary math (**The Arithmetic of Active Management**):\n1. Before costs, the return of the average actively managed dollar *must* equal the return of the average passively indexed dollar—because together they *are* the market.\n2. After costs (management fees, trading commissions, bid-ask spreads, cash drag, and taxes), the average active dollar **must underperform** the average low-cost index dollar.\n\nEmpirical data confirms this decisively: according to the **S&P SPIVA Scorecard**, over any 15-year period, **85% to 92% of professional active U.S. equity fund managers underperform their benchmark index**—and the tiny minority that win in one decade rarely repeat in the next."
+              },
+              {
+                "type": "explanation",
+                "header": "ETFs vs. Index Mutual Funds",
+                "content": "You can own the exact same underlying index (e.g., Total U.S. Stock Market) as either an **Index Mutual Fund** or an **Exchange-Traded Fund (ETF)**:\n\n- **Index Mutual Funds**: Priced once per day at market close (NAV). Easy to automate exact dollar purchases (e.g., $500 every Friday). Common in 401(k) plans.\n- **Index ETFs**: Trade intraday on stock exchanges like a stock, have no minimum investment beyond 1 share (or fractional shares at modern brokerages), and are slightly more tax-efficient in taxable brokerage accounts due to in-kind share creation/redemption.\n\nFor most investors, **the difference between an equivalent 0.03% ETF and 0.03% index mutual fund is tiny**—choose whichever makes automatic, disciplined investing easiest at your brokerage."
+              },
+              {
+                "type": "diagram",
+                "caption": "Inside a Total Market Index Fund",
+                "content": "flowchart TD\n    I[\"Your Single Index Purchase (0.03% ER)\"] --> M[\"Market-Cap Weighted Basket (3,500+ Companies)\"]\n    M --> L[\"Large-Cap Leaders (~70%)\"]\n    M --> MD[\"Mid-Cap Growers (~20%)\"]\n    M --> S[\"Small-Cap Innovators (~10%)\"]\n    M -. \"Self-Cleansing\" .-> W[\"Winners Automatically Grow in Weight; Losers Shrink\"]"
+              },
+              {
+                "type": "code",
+                "header": "Active Fund vs. Low-Cost Index Fund Net-of-Fees Simulator",
+                "language": "python",
+                "content": "import random\n\ndef simulate_active_vs_index(num_managers=1000, years=20, market_return=0.09, active_fee=0.011, index_fee=0.0003, skill_std=0.018):\n    random.seed(42)\n    index_final = (1 + market_return - index_fee) ** years\n    beaters = 0\n    active_finals = []\n    for _ in range(num_managers):\n        val = 1.0\n        for _ in range(years):\n            # Zero-sum pre-fee alpha around market return\n            alpha = random.gauss(0, skill_std)\n            val *= (1 + market_return + alpha - active_fee)\n        active_finals.append(val)\n        if val > index_final:\n            beaters += 1\n    avg_active = sum(active_finals) / len(active_finals)\n    print(f'Over {years} years ({num_managers} active funds vs. 0.03% Index):')\n    print(f'  $10,000 in Index Fund:         ${10000 * index_final:,.2f}')\n    print(f'  $10,000 in Avg Active Fund:    ${10000 * avg_active:,.2f}')\n    print(f'  % of Active Funds Beating Index: {(beaters / num_managers) * 100:.1f}%')\n\nsimulate_active_vs_index()\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Explain in your own words why market-cap weighted index funds are naturally 'self-cleansing' without requiring a fund manager to predict future winners."
+              },
+              {
+                "type": "exercise",
+                "question": "An actively managed fund advertises that it beat the S&P 500 over the last 3 years and charges a 1.10% expense ratio. What evidence-based questions should you ask before investing?"
+              }
+            ]
+          },
+          {
+            "title": "Dollar-Cost Averaging vs. Lump-Sum Investing",
+            "description": "Compare investing a fixed amount on a regular schedule (DCA) against investing a windfall all at once, balancing mathematical expectation with emotional comfort.",
+            "concepts": [
+              "Dollar-Cost Averaging (DCA)",
+              "Lump-Sum Investing (LSI)",
+              "Average Cost Basis",
+              "Cash Drag",
+              "Behavioral Regret Minimization"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "How Dollar-Cost Averaging Works",
+                "content": "**Dollar-Cost Averaging (DCA)** means investing a fixed dollar amount at regular intervals (e.g., $500 on the 1st of every month) regardless of whether the market is up, down, or sideways.\n\nDCA has an elegant built-in mechanical advantage: when share prices drop, your fixed $500 automatically buys **more shares**; when share prices rise, your $500 buys **fewer shares**. As a result, your **average cost per share** is always lower than the simple average share price during volatile periods.\n\nEvery worker contributing to a 401(k) out of each paycheck is already practicing DCA automatically—it removes market-timing paralysis and turns volatility into an ally."
+              },
+              {
+                "type": "explanation",
+                "header": "What If You Receive a Lump Sum Windfall?",
+                "content": "Suppose you inherit $100,000 or receive a large bonus. Should you invest it all today (**Lump-Sum Investing, LSI**) or drip it in over 12 months (**DCA**)?\n\nHistorical studies across global markets (including Vanguard's landmark research) show:\n- **Mathematically, Lump-Sum beats DCA roughly 68% of the time** over 10-year horizons. Why? Because stock markets trend upward roughly 3 out of every 4 years, so holding uninvested cash while waiting to drip it in creates **cash drag**.\n- **Behaviorally, short-window DCA (e.g., 3–6 months)** can be a smart compromise if investing all at once would cause you to panic-sell during an unlucky immediate drop.\n\nThe worst option of all is sitting in cash indefinitely waiting for a 'crash' that may not happen until prices are 30% higher."
+              },
+              {
+                "type": "diagram",
+                "caption": "Automated Dollar-Cost Averaging Loop",
+                "content": "flowchart LR\n    P[\"Fixed Monthly Contribution ($500)\"] --> Q{\"Market Price This Month?\"}\n    Q -- \"Market Down ($50/sh)\" --> B1[\"Buys MORE Shares (10.0 sh)\"]\n    Q -- \"Market Up ($100/sh)\" --> B2[\"Buys FEWER Shares (5.0 sh)\"]\n    B1 --> A[\"Lower Average Cost Per Share\"]\n    B2 --> A"
+              },
+              {
+                "type": "code",
+                "header": "Interactive Dollar-Cost Averaging (DCA) Simulator",
+                "language": "python",
+                "content": "def simulate_dca(monthly_amount, monthly_prices):\n    total_invested = 0.0\n    total_shares = 0.0\n    for i, price in enumerate(monthly_prices, 1):\n        shares_bought = monthly_amount / price\n        total_invested += monthly_amount\n        total_shares += shares_bought\n        print(f'Month {i:2d} | Price: ${price:6.2f} | Bought: {shares_bought:6.2f} sh | Total Shares: {total_shares:7.2f}')\n    \n    avg_price = sum(monthly_prices) / len(monthly_prices)\n    avg_cost_basis = total_invested / total_shares\n    ending_value = total_shares * monthly_prices[-1]\n    gain_pct = ((ending_value / total_invested) - 1) * 100\n    \n    print('\\n--- DCA Summary ---')\n    print(f'Total Invested:      ${total_invested:,.2f}')\n    print(f'Average Market Price:${avg_price:,.2f}')\n    print(f'Your Avg Cost Basis: ${avg_cost_basis:,.2f} (lower than avg price!)')\n    print(f'Ending Value:        ${ending_value:,.2f} ({gain_pct:+.1f}%)')\n\n# Volatile year where market drops 30% then recovers to starting price\nprices = [100, 92, 85, 75, 70, 72, 78, 84, 90, 95, 98, 100]\nsimulate_dca(monthly_amount=500, monthly_prices=prices)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Notice in the Python DCA simulation that the market started at $100 and ended at $100 (0% price change), yet the DCA investor made a strong positive profit. Explain mathematically why that happened."
+              },
+              {
+                "type": "exercise",
+                "question": "You receive a $60,000 bonus. Explain the trade-off between investing all $60,000 today versus investing $10,000/month over 6 months."
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "According to Jack Bogle's Fundamental Return Equation, what drives the vast majority of stock market returns over a 25-year period?",
+            "options": [
+              "Daily trading volume and technical chart patterns",
+              "Dividend yield plus corporate earnings growth",
+              "Short-term Federal Reserve press conferences",
+              "Currency exchange fluctuations alone"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Over multi-decade horizons, temporary valuation swings average out, leaving dividend yield and earnings growth as the primary engines of equity returns."
+          },
+          {
+            "question": "If prevailing market interest rates rise sharply, what happens to the market price of existing long-term fixed-rate bonds?",
+            "options": [
+              "Their prices rise sharply",
+              "Their prices remain fixed at $1,000 par",
+              "Their prices fall, with longer-duration bonds falling more",
+              "Their coupon payments automatically double"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Existing bonds with lower coupons become less attractive when new bonds offer higher yields, so their prices must drop—and longer duration magnifies this price drop."
+          },
+          {
+            "question": "Why does William Sharpe's 'Arithmetic of Active Management' guarantee that the average active dollar underperforms the average low-cost index dollar?",
+            "options": [
+              "Active managers are legally barred from owning profitable companies",
+              "Before costs, active and passive together equal the market; after higher fees and trading costs, active averages less",
+              "Index funds use 3x leverage to amplify returns",
+              "Active funds only hold government bonds"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Because all investors collectively own the market, pre-fee active performance equals the market average; subtracting higher fees guarantees lower net-of-fee average returns."
+          },
+          {
+            "question": "In historical global studies, how often does Lump-Sum Investing (LSI) outperform Dollar-Cost Averaging (DCA) for an existing cash windfall?",
+            "options": [
+              "About 15% of the time",
+              "About 50% of the time",
+              "About 68% of the time",
+              "100% of the time"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Because financial markets rise more often than they fall, deploying capital immediately beats holding cash on the sidelines roughly two-thirds (~68%) of the time."
+          },
+          {
+            "question": "Which characteristic makes a broad-market index ETF slightly more tax-efficient than a traditional actively managed mutual fund in a taxable brokerage account?",
+            "options": [
+              "ETFs are completely exempt from dividend taxes",
+              "Low portfolio turnover and the in-kind creation/redemption mechanism minimize taxable capital gain distributions",
+              "ETFs cannot lose value during recessions",
+              "ETFs are taxed at 0% regardless of income"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Broad index ETFs rarely sell holdings and use in-kind redemption baskets to shed low-basis shares without triggering capital gains distributions to shareholders."
+          }
+        ],
+        "project": {
+          "title": "Design a Simple, Low-Cost Core Index Portfolio",
+          "brief": "Construct a clean 2-to-3-fund core index portfolio using real-world asset classes (U.S. Total Market, International Total Market, and Intermediate Investment-Grade Bonds) and document its fee, duration, and deployment plan.",
+          "steps": [
+            "Select three broad, low-cost index fund categories (Domestic Equity, International Equity, Core Bonds) and record typical expense ratios (< 0.08%).",
+            "Choose a target percentage split between stocks and bonds appropriate for your time horizon and risk tolerance.",
+            "Calculate your portfolio's weighted-average expense ratio in basis points and annual dollar cost per $100,000 invested.",
+            "Stress-test the bond sleeve's interest rate sensitivity using a +2% rate shock and the equity sleeve using a -35% bear market shock.",
+            "Define your monthly automated Dollar-Cost Averaging schedule (payday date, amount, and automatic dividend reinvestment)."
+          ],
+          "deliverable": "A concise Core Index Portfolio Specification Sheet with fund weights, weighted expense ratio, stress-test outcomes, and automated DCA contribution rules.",
+          "criteria": [
+            "Achieves broad diversification across thousands of domestic and international securities with a weighted ER under 0.10%.",
+            "Accurately calculates weighted-average expense ratio and demonstrates understanding of bond duration.",
+            "Clearly explains why low-cost indexing was chosen over active stock-picking funds.",
+            "Includes a concrete, automated monthly DCA plan with DRIP enabled."
+          ]
+        }
+      },
+      {
+        "title": "Reading Financial Statements & Valuation Basics",
+        "description": "Learn to read the language of business—Income Statements, Balance Sheets, Cash Flow Statements, valuation multiples, and Discounted Cash Flow—so you can evaluate any company rationally.",
+        "lessons": [
+          {
+            "title": "The Income Statement: Revenue to Net Income",
+            "description": "Trace how a dollar of sales flows through cost of goods, operating expenses, interest, and taxes to become profit, and spot margin strength vs. accounting gimmicks.",
+            "concepts": [
+              "Revenue (Top Line)",
+              "Gross, Operating & Net Margins",
+              "Earnings Per Share (EPS)",
+              "Share Dilution",
+              "GAAP vs. Non-GAAP Earnings"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "The Profit Waterfall: From Sales to Bottom Line",
+                "content": "The **Income Statement** measures a company's operating performance over a period (a quarter or a fiscal year). Read it from top to bottom as a waterfall of margins:\n\n1. **Revenue (Top Line)**: Total sales of goods and services.\n2. **Gross Profit** (`Revenue - Cost of Goods Sold`): Reveals pricing power and direct production efficiency. Software companies often have 75%–85% gross margins; grocery chains operate at 20%–25%.\n3. **Operating Income (EBIT)** (`Gross Profit - R&D, Sales & Admin`): Measures core business profitability before financing and taxes.\n4. **Net Income (Bottom Line)**: What remains for shareholders after interest expense and corporate taxes.\n5. **Diluted EPS**: `Net Income / Diluted Share Count`.\n\nAlways watch **share count over time**: if a company grows Net Income by 10% while issuing 10% more shares (e.g., via heavy stock-based compensation), **EPS grows 0%**—existing owners were diluted."
+              },
+              {
+                "type": "explanation",
+                "header": "GAAP vs. Non-GAAP & Earnings Quality",
+                "content": "Public companies report **GAAP** (Generally Accepted Accounting Principles) numbers alongside management-adjusted **Non-GAAP** figures. While stripping out a truly one-time factory fire can be informative, be skeptical when companies repeatedly exclude real, recurring expenses—especially **stock-based compensation (SBC)**—to make an unprofitable business look profitable.\n\nHigh-quality businesses exhibit **stable or expanding operating margins** alongside steady revenue growth, signaling genuine customer value rather than unsustainable discounting."
+              },
+              {
+                "type": "diagram",
+                "caption": "Income Statement Margin Cascade",
+                "content": "flowchart TD\n    R[\"Revenue ($100M)\"] --> GP[\"Gross Profit ($65M | 65% Margin)\"]\n    R -. \"- COGS ($35M)\" .-> GP\n    GP --> OP[\"Operating Income / EBIT ($25M | 25% Margin)\"]\n    GP -. \"- R&D & SG&A ($40M)\" .-> OP\n    OP --> NI[\"Net Income ($18M | 18% Margin)\"]\n    OP -. \"- Interest & Taxes ($7M)\" .-> NI"
+              },
+              {
+                "type": "code",
+                "header": "Income Statement Margin & Dilution Analyzer",
+                "language": "python",
+                "content": "def analyze_income_statement(name, revenue, cogs, opex, interest_tax, shares_m, prev_shares_m):\n    gross_profit = revenue - cogs\n    op_income = gross_profit - opex\n    net_income = op_income - interest_tax\n    \n    gross_margin = (gross_profit / revenue) * 100\n    op_margin = (op_income / revenue) * 100\n    net_margin = (net_income / revenue) * 100\n    eps = net_income / shares_m\n    dilution_pct = ((shares_m - prev_shares_m) / prev_shares_m) * 100\n    \n    print(f'=== {name} Income Statement Analysis ===')\n    print(f'Gross Margin:     {gross_margin:.1f}% (${gross_profit:,.1f}M)')\n    print(f'Operating Margin: {op_margin:.1f}% (${op_income:,.1f}M)')\n    print(f'Net Margin:       {net_margin:.1f}% (${net_income:,.1f}M)')\n    print(f'Diluted EPS:      ${eps:.2f} | Share Count Change: {dilution_pct:+.1f}%')\n\nanalyze_income_statement('CloudCo', revenue=500, cogs=110, opex=260, interest_tax=30, shares_m=52, prev_shares_m=50)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Company A has a 70% gross margin and a 12% operating margin. Company B has a 35% gross margin and a 20% operating margin. What does this tell you about their cost structures?"
+              },
+              {
+                "type": "exercise",
+                "question": "Why should an investor track Diluted Share Count alongside Net Income over a 5-year period?"
+              }
+            ]
+          },
+          {
+            "title": "The Balance Sheet & Cash Flow Statement",
+            "description": "Assess corporate financial fortress strength using the Balance Sheet and uncover true economic profit via Free Cash Flow (FCF).",
+            "concepts": [
+              "Current Ratio",
+              "Debt-to-Equity & Net Debt",
+              "Operating Cash Flow (OCF)",
+              "Capital Expenditures (CapEx)",
+              "Free Cash Flow (FCF)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Balance Sheet Health: Can This Business Survive a Recession?",
+                "content": "While the Income Statement is a video of a year's performance, the **Balance Sheet** is a snapshot on a single day showing `Assets = Liabilities + Shareholders' Equity`. Before worrying about upside, check downside survival:\n\n- **Current Ratio** (`Current Assets / Current Liabilities`): Values above `1.5x` indicate comfortable short-term liquidity to pay near-term bills.\n- **Net Debt** (`Total Debt - Cash & Short-Term Investments`): A company with $10B in debt and $15B in cash actually has **-$5B Net Debt** (a net cash fortress!).\n- **Interest Coverage** (`Operating Income / Interest Expense`): Ratios above `5x` mean earnings easily cover debt service even if profits dip."
+              },
+              {
+                "type": "explanation",
+                "header": "Cash Is Fact; Profit Is an Opinion",
+                "content": "Accrual accounting allows a company to report glowing Net Income while burning real cash (for instance, booking revenue from customers who haven't paid yet). The **Cash Flow Statement** reveals the truth across three sections: Operating, Investing, and Financing.\n\nThe single most important metric for long-term owners is **Free Cash Flow (FCF)**:\n\n$$\\text{Free Cash Flow} = \\text{Operating Cash Flow} - \\text{Capital Expenditures (CapEx)}$$\n\nFCF is the actual surplus cash left over after maintaining and expanding factories, servers, or stores—the cash available to pay dividends, buy back shares, reduce debt, or acquire competitors. Over time, healthy businesses convert **80%–100%+ of Net Income into Free Cash Flow**."
+              },
+              {
+                "type": "diagram",
+                "caption": "How the Three Financial Statements Connect",
+                "content": "flowchart LR\n    IS[\"Income Statement (Net Income)\"] --> CF[\"Cash Flow Statement (+ Non-Cash Items - CapEx = FCF)\"]\n    CF --> BS[\"Balance Sheet (Cash & Retained Earnings Grow)\"]\n    BS -. \"Assets Generate Next Year's Sales\" .-> IS"
+              },
+              {
+                "type": "code",
+                "header": "Free Cash Flow & Balance Sheet Health Checker",
+                "language": "python",
+                "content": "def check_financial_health(net_income, ocf, capex, cash, total_debt, current_assets, current_liabilities, ebit, interest_exp):\n    fcf = ocf - capex\n    fcf_conversion = (fcf / net_income) * 100 if net_income > 0 else 0\n    net_debt = total_debt - cash\n    current_ratio = current_assets / current_liabilities\n    interest_cov = ebit / interest_exp if interest_exp > 0 else float('inf')\n    \n    print(f'Free Cash Flow (FCF):  ${fcf:,.1f}M (Conversion: {fcf_conversion:.1f}% of Net Income)')\n    print(f'Net Debt:              ${net_debt:,.1f}M' + (' (Net Cash Fortress!)' if net_debt < 0 else ''))\n    print(f'Current Ratio:         {current_ratio:.2f}x')\n    print(f'Interest Coverage:     {interest_cov:.1f}x')\n\ncheck_financial_health(\n    net_income=120, ocf=155, capex=30, cash=400, total_debt=220,\n    current_assets=620, current_liabilities=280, ebit=160, interest_exp=12\n)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "A retailer reports $200M in Net Income, $90M in Operating Cash Flow, and $110M in Capital Expenditures. Calculate its Free Cash Flow and explain why its accounting profit looks so much better than its cash flow."
+              },
+              {
+                "type": "exercise",
+                "question": "Why is Net Debt often more informative than Total Debt when comparing two companies in the same industry?"
+              }
+            ]
+          },
+          {
+            "title": "Valuation Multiples: P/E, P/FCF, EV/EBITDA & PEG",
+            "description": "Learn how to judge whether a business is cheap, fair, or priced for perfection by connecting stock price to earnings, cash flow, debt, and growth.",
+            "concepts": [
+              "Price-to-Earnings (P/E)",
+              "Earnings Yield (E/P)",
+              "Price-to-Free-Cash-Flow (P/FCF)",
+              "Enterprise Value (EV)",
+              "Value Trap vs. Quality Compounder"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Price Is What You Pay; Value Is What You Get",
+                "content": "A great company can be a terrible investment if you overpay for it. **Valuation multiples** normalize a company's share price against its underlying fundamentals:\n\n- **P/E Ratio** (`Share Price / EPS`, or `Market Cap / Net Income`): Tells you how many dollars you are paying for $1 of annual profit. Flipping it gives the **Earnings Yield** (`1 / P/E`): a P/E of 20 equals a 5% earnings yield; a P/E of 50 equals just a 2% yield.\n- **P/FCF** (`Market Cap / Free Cash Flow`): Cleaner than P/E when accounting earnings and cash flow diverge.\n- **EV / EBITDA** (`Enterprise Value / Operating Cash Proxy`): Because `EV = Market Cap + Total Debt - Cash`, EV multiples allow fair apples-to-apples comparisons between debt-free and heavily indebted companies.\n- **PEG Ratio** (`P/E / Annual EPS Growth %`): Contextualizes a multiple against growth. A 25x P/E company growing 25%/yr (`PEG = 1.0`) may be cheaper than a 15x P/E company growing 3%/yr (`PEG = 5.0`)."
+              },
+              {
+                "type": "explanation",
+                "header": "Avoiding Value Traps",
+                "content": "A low P/E ratio (e.g., 6x) is not automatically a bargain. Sometimes a stock trades at 6x earnings because its core product is becoming obsolete and next year's earnings will fall 60%—making it a **Value Trap**. Always pair valuation multiples with **business trajectory**: check 5-year revenue growth, return on invested capital (ROIC), and balance sheet debt before concluding a stock is cheap."
+              },
+              {
+                "type": "diagram",
+                "caption": "Choosing the Right Valuation Multiple",
+                "content": "flowchart TD\n    A[\"Evaluating a Public Company\"] --> B{\"Profitable & Steady Cash Flow?\"}\n    B -- \"Yes, Low Debt\" --> C[\"Use P/E and P/FCF\"]\n    B -- \"Yes, Heavy Debt / Capital-Intensive\" --> D[\"Use EV / EBITDA & EV / FCF\"]\n    B -- \"High Growth, Reinvesting\" --> E[\"Compare PEG & Forward P/FCF\"]"
+              },
+              {
+                "type": "code",
+                "header": "Valuation Multiple & Earnings Yield Comparator",
+                "language": "python",
+                "content": "companies = [\n    {'name': 'SteadyTech', 'mcap': 40000, 'debt': 2000, 'cash': 6000, 'net_inc': 1600, 'fcf': 1800, 'growth': 14},\n    {'name': 'LegacyRetail', 'mcap': 8000, 'debt': 5000, 'cash': 500, 'net_inc': 1000, 'fcf': 650, 'growth': 2},\n    {'name': 'HyperCloud', 'mcap': 25000, 'debt': 500, 'cash': 2500, 'net_inc': 400, 'fcf': 500, 'growth': 28},\n]\n\nprint(f\"{'Company':14s} | {'P/E':>6s} | {'Earn Yld':>8s} | {'P/FCF':>6s} | {'EV ($M)':>9s} | {'PEG':>5s}\")\nprint('-' * 62)\nfor c in companies:\n    pe = c['mcap'] / c['net_inc']\n    ey = (1 / pe) * 100\n    pfcf = c['mcap'] / c['fcf']\n    ev = c['mcap'] + c['debt'] - c['cash']\n    peg = pe / c['growth']\n    print(f\"{c['name']:14s} | {pe:5.1f}x | {ey:7.2f}% | {pfcf:5.1f}x | {ev:9,.0f} | {peg:5.2f}\")\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "A stock trades at a P/E of 40 while 10-year Treasury bonds yield 4.5%. Calculate the stock's current Earnings Yield and explain what the market must be expecting about its future earnings growth."
+              },
+              {
+                "type": "exercise",
+                "question": "Why does Enterprise Value add Total Debt and subtract Cash when calculating the true takeover price of a business?"
+              }
+            ]
+          },
+          {
+            "title": "Intrinsic Value, Moats & Margin of Safety",
+            "description": "Grasp the intuition of Discounted Cash Flow (DCF) valuation, economic moats, and Margin of Safety—and understand why even skilled analysts anchor their portfolios in index funds.",
+            "concepts": [
+              "Intrinsic Value",
+              "Discounted Cash Flow (DCF)",
+              "Economic Moat",
+              "Return on Invested Capital (ROIC)",
+              "Margin of Safety"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Intrinsic Value & Discounted Cash Flow (DCF)",
+                "content": "In finance theory, the **Intrinsic Value** of any productive asset—a stock, a rental house, a bond—is the **Present Value of all future Free Cash Flows it will generate over its lifetime**, discounted back to today at a rate reflecting its risk:\n\n$$\\text{Intrinsic Value} = \\sum_{t=1}^{N} \\frac{\\text{FCF}_t}{(1 + r)^t} + \\frac{\\text{Terminal Value}}{(1 + r)^N}$$\n\nNotice how DCF connects Module 2 (Time Value of Money) to Module 4 (Cash Flow Statements). Yet DCF has a crucial catch: **small changes in assumptions** (e.g., changing the discount rate from 9% to 10%, or long-term growth from 3% to 4%) can swing estimated value by 25%–40%. That is why Benjamin Graham insisted on a **Margin of Safety**: never buy an individual stock unless its market price sits comfortably below a conservative range of intrinsic value."
+              },
+              {
+                "type": "explanation",
+                "header": "Economic Moats & Why Index Funds Remain the Core",
+                "content": "For a company to compound value at high **Return on Invested Capital (ROIC)** for decades without competitors eroding its profits, it needs an **Economic Moat**—a durable structural advantage such as:\n- **Network Effects** (payment rails, marketplaces)\n- **High Switching Costs** (enterprise software, mission-critical cloud)\n- **Cost Advantage & Scale** (logistics networks, massive distribution)\n- **Intangible Assets** (patents, regulatory licenses, iconic brands)\n\nEven with strong valuation skills, individual companies face unpredictable disruption. That is why most evidence-based investors put **90%–100% of their equity portfolio in low-cost broad index funds** and—only if they enjoy fundamental research—limit individual stock picks to a capped **5%–10% 'satellite' sleeve**."
+              },
+              {
+                "type": "diagram",
+                "caption": "The Discounted Cash Flow (DCF) Valuation Engine",
+                "content": "flowchart LR\n    A[\"Project 5-10 Yrs Free Cash Flow\"] --> C[\"Discount Each Year by (1 + r)^t\"]\n    B[\"Estimate Terminal Value\"] --> C\n    C --> D[\"Total Intrinsic Value\"]\n    D --> E[\"Apply 20-30% Margin of Safety\"]\n    E --> F[\"Compare Against Market Cap\"]"
+              },
+              {
+                "type": "code",
+                "header": "Simplified 5-Year DCF Intrinsic Value Calculator",
+                "language": "python",
+                "content": "def simple_dcf(current_fcf, growth_5yr, discount_rate, terminal_growth, shares_m):\n    pv_fcf = 0.0\n    fcf = current_fcf\n    for yr in range(1, 6):\n        fcf *= (1 + growth_5yr)\n        pv_fcf += fcf / ((1 + discount_rate) ** yr)\n    # Gordon Growth Terminal Value at Year 5\n    terminal_val = (fcf * (1 + terminal_growth)) / (discount_rate - terminal_growth)\n    pv_terminal = terminal_val / ((1 + discount_rate) ** 5)\n    \n    intrinsic_total = pv_fcf + pv_terminal\n    intrinsic_per_share = intrinsic_total / shares_m\n    mos_price = intrinsic_per_share * 0.75  # 25% Margin of Safety\n    \n    print(f'Discount Rate: {discount_rate*100:.1f}% | 5-Yr FCF Growth: {growth_5yr*100:.1f}%')\n    print(f'  Intrinsic Value / Share:        ${intrinsic_per_share:,.2f}')\n    print(f'  Buy Price (25% Margin Safety):  ${mos_price:,.2f}')\n\nprint('=== Sensitivity to Discount Rate ===')\nfor r in (0.08, 0.10, 0.12):\n    simple_dcf(current_fcf=500, growth_5yr=0.10, discount_rate=r, terminal_growth=0.03, shares_m=100)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "In the DCF sensitivity output, why does increasing the discount rate from 8% to 12% cut the estimated intrinsic value nearly in half even though the company's cash flows didn't change?"
+              },
+              {
+                "type": "exercise",
+                "question": "Name two real-world businesses you interact with and identify what type of Economic Moat (if any) protects their profit margins from competitors."
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "Which formula accurately calculates Free Cash Flow (FCF)?",
+            "options": [
+              "Revenue minus Cost of Goods Sold",
+              "Operating Cash Flow minus Capital Expenditures (CapEx)",
+              "Total Assets minus Total Liabilities",
+              "Net Income plus Total Debt"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Free Cash Flow equals Operating Cash Flow minus Capital Expenditures—representing the true surplus cash available to shareholders."
+          },
+          {
+            "question": "If a company's Net Income grows 8% in a year, but its diluted share count increases by 10% due to heavy stock issuance, what happens to Earnings Per Share (EPS)?",
+            "options": [
+              "EPS grows by 18%",
+              "EPS stays exactly flat",
+              "EPS actually declines because share dilution outpaced profit growth",
+              "EPS doubles automatically"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "EPS = Net Income / Diluted Shares. When shares grow faster than Net Income (1.08 / 1.10 = 0.982), per-share earnings shrink."
+          },
+          {
+            "question": "A stock trades at a P/E ratio of 25. What is its Earnings Yield?",
+            "options": [
+              "2.5%",
+              "4.0%",
+              "25.0%",
+              "0.25%"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Earnings Yield is the inverse of P/E: 1 / 25 = 0.04, or 4.0%."
+          },
+          {
+            "question": "Why is a stock trading at a very low P/E of 5x sometimes a 'Value Trap' rather than a bargain?",
+            "options": [
+              "Stocks with P/E under 10 are not allowed in index funds",
+              "Its historical earnings may be collapsing due to structural decline or excessive debt",
+              "A low P/E means the company has no revenue",
+              "Low P/E stocks are taxed at double the normal rate"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "P/E uses trailing or current earnings; if the business is shrinking or facing disruption, future earnings can drop sharply, making the cheap multiple illusory."
+          },
+          {
+            "question": "What is the primary purpose of requiring a 'Margin of Safety' in Discounted Cash Flow (DCF) valuation?",
+            "options": [
+              "To guarantee a stock can never drop in price",
+              "To protect against inevitable forecasting errors in future growth and discount rates",
+              "To avoid paying brokerage commissions",
+              "To maximize short-term trading frequency"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Because DCF estimates are highly sensitive to uncertain future assumptions, buying well below estimated intrinsic value creates a buffer against analytical mistakes."
+          }
+        ],
+        "project": {
+          "title": "One-Page Fundamental Business Teardown",
+          "brief": "Select one publicly traded company you know well, pull its latest annual report (10-K) numbers, and produce a disciplined one-page fundamental and valuation memo.",
+          "steps": [
+            "Record 3 years of Revenue, Gross Margin, Operating Margin, Net Income, and Diluted Share Count from the company's Income Statement.",
+            "Compute Free Cash Flow (OCF - CapEx), FCF conversion rate, Net Debt, and Current Ratio from the Cash Flow Statement and Balance Sheet.",
+            "Calculate current P/E, Earnings Yield, P/FCF, and Enterprise Value, comparing them to one direct industry competitor.",
+            "Run a conservative 5-year DCF sensitivity table across two discount rates (e.g., 9% and 11%) and apply a 25% Margin of Safety.",
+            "Write a candid 3-sentence verdict: does this business have a durable moat, is it priced attractively, and would you still keep 90%+ of your portfolio in broad index funds?"
+          ],
+          "deliverable": "A structured One-Page Equity Research Memo combining financial ratios, a 2-scenario DCF sensitivity table, moat assessment, and investment verdict.",
+          "criteria": [
+            "Accurately extracts and calculates profitability margins, share dilution, FCF, and Net Debt.",
+            "Correctly computes and interprets P/E, Earnings Yield, P/FCF, and Enterprise Value.",
+            "Demonstrates awareness of DCF sensitivity rather than treating a single point estimate as exact truth.",
+            "Maintains disciplined risk perspective by contrasting single-stock risk with diversified index core holdings."
+          ]
+        }
+      },
+      {
+        "title": "Asset Allocation, Tax-Advantaged Accounts & Rebalancing",
+        "description": "Assemble a tax-efficient, resilient portfolio: balance growth and stability through asset allocation, maximize tax-advantaged accounts, place assets smartly, and master rebalancing and the 4% withdrawal rule.",
+        "lessons": [
+          {
+            "title": "Modern Portfolio Theory, Correlation & Asset Allocation",
+            "description": "Understand why your mix of stocks, bonds, and international equities—not individual stock picks—drives over 90% of your portfolio's risk and return behavior.",
+            "concepts": [
+              "Asset Allocation",
+              "Correlation Coefficient",
+              "Diversification",
+              "Risk-Adjusted Return",
+              "Domestic vs. International Equities"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "The Only Free Lunch in Finance",
+                "content": "Nobel laureate Harry Markowitz famously called diversification **the only free lunch in finance**. When you combine two assets that do not move in perfect lockstep—meaning their **correlation coefficient** ($\\rho$) is less than `+1.0`—the combined portfolio's volatility is **lower than the weighted average of its parts**.\n\nFor example, U.S. stocks and high-grade U.S. Treasury bonds historically exhibit low or slightly negative correlation during recessions. Adding a 20% bond allocation to an all-stock portfolio historically cuts worst-case crash depth meaningfully while giving up only a modest slice of long-term return.\n\nEqually important is **geographic diversification**: the U.S. represents roughly 60% of global stock market value, while international developed and emerging markets represent ~40%. Holding both protects you against single-country 'lost decades' (such as Japan after 1989 or the U.S. from 2000–2010)."
+              },
+              {
+                "type": "explanation",
+                "header": "Matching Allocation to Time Horizon & Risk Capacity",
+                "content": "Your stock/bond split should reflect both your **Risk Capacity** (how long until you need the money) and your **Risk Tolerance** (how much drawdown you can stomach without panic-selling):\n\n- **90/10 or 100/0 (Stocks/Bonds)**: 20+ year horizon, strong job stability, emotionally steady during -40% drops.\n- **80/20 (Growth Balanced)**: Classic long-term wealth builder; captures most equity upside while softening severe crashes.\n- **60/40 (Classic Balanced)**: Ideal 5–10 years before retirement or during early retirement; dampens sequence-of-returns risk.\n- **Money needed within 1–5 years**: Belongs in cash, HYSA, or short-term Treasuries—never in stocks."
+              },
+              {
+                "type": "diagram",
+                "caption": "How Uncorrelated Assets Smooth the Portfolio Ride",
+                "content": "flowchart LR\n    S[\"Global Equities (High Return, High Volatility)\"] --> P[\"Diversified Portfolio\"]\n    B[\"High-Grade Bonds (Moderate Return, Low/Neg Correlation)\"] --> P\n    P --> R[\"Higher Risk-Adjusted Return & Smaller Drawdowns\"]"
+              },
+              {
+                "type": "code",
+                "header": "Two-Asset Portfolio Return & Volatility (MPT) Calculator",
+                "language": "python",
+                "content": "import math\n\ndef portfolio_stats(w_stock, r_stock=0.09, sd_stock=0.16, r_bond=0.045, sd_bond=0.05, corr=0.10):\n    w_bond = 1.0 - w_stock\n    exp_ret = w_stock * r_stock + w_bond * r_bond\n    var = (w_stock**2 * sd_stock**2) + (w_bond**2 * sd_bond**2) + (2 * w_stock * w_bond * corr * sd_stock * sd_bond)\n    sd = math.sqrt(var)\n    sharpe_proxy = (exp_ret - 0.03) / sd\n    return exp_ret, sd, sharpe_proxy\n\nprint(f\"{'Allocation':12s} | {'Exp Return':>10s} | {'Volatility':>10s} | {'Sharpe Ratio':>12s}\")\nprint('-' * 54)\nfor ws in (1.0, 0.8, 0.6, 0.4, 0.2, 0.0):\n    er, sd, sh = portfolio_stats(ws)\n    label = f'{int(ws*100)}/{int((1-ws)*100)}'\n    print(f'{label:12s} | {er*100:9.2f}% | {sd*100:9.2f}% | {sh:12.2f}')\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "In the MPT table, notice that an 80/20 portfolio often has a higher Sharpe Ratio (return per unit of risk) than 100/0. Explain why combining a lower-return asset (bonds) with stocks can improve risk-adjusted efficiency."
+              },
+              {
+                "type": "exercise",
+                "question": "A 32-year-old is saving for a home down payment in 3 years AND for retirement in 33 years. Why should these two goals have completely different asset allocations?"
+              }
+            ]
+          },
+          {
+            "title": "Tax-Advantaged Accounts: 401(k), IRA, Roth & HSA",
+            "description": "Use the tax code as a legal compounding turbocharger by prioritizing employer matches, Traditional vs. Roth shelters, and the triple-tax-advantaged HSA.",
+            "concepts": [
+              "Employer 401(k) Match",
+              "Traditional (Pre-Tax) vs. Roth (Post-Tax)",
+              "Health Savings Account (HSA)",
+              "Marginal vs. Effective Tax Rate",
+              "Contribution Order of Operations"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Traditional vs. Roth: It's All About Tax Rates Now vs. Later",
+                "content": "Tax-advantaged retirement accounts shield your investments from annual dividend and capital gains taxes while they compound. Two tax treatments dominate:\n\n- **Traditional (401(k) / IRA)**: You deduct contributions *today* (saving at your current **marginal** tax rate), investments grow tax-deferred, and withdrawals in retirement are taxed as ordinary income.\n- **Roth (Roth 401(k) / Roth IRA)**: You contribute *after-tax* dollars today, investments grow tax-free, and qualified withdrawals in retirement are **100% tax-free**.\n\nBecause multiplication is commutative (`(P * (1 - t)) * (1 + r)^n = (P * (1 + r)^n) * (1 - t)`), if your tax rate today equals your tax rate in retirement, Traditional and Roth produce **identical** after-tax wealth! Therefore:\n- Favor **Roth** when you are in a lower tax bracket today (early career) or expect higher future tax rates.\n- Favor **Traditional** in peak earning years when your current marginal rate (e.g., 24%–35%) exceeds your expected effective tax rate in retirement."
+              },
+              {
+                "type": "explanation",
+                "header": "The Evidence-Based Contribution Waterfall",
+                "content": "When deciding where to put your next investable dollar (after emergency fund and high-APR debt payoff), follow this widely validated priority order:\n\n1. **401(k) up to the full Employer Match**: An instant 50%–100% guaranteed risk-free return. Never leave this on the table.\n2. **HSA (if eligible via High-Deductible Health Plan)**: The only **triple-tax-advantaged** account—tax-deductible going in, tax-free growth, and tax-free withdrawals for qualified medical expenses (and acts like a Traditional IRA after age 65 for any expense).\n3. **Roth IRA (or Backdoor Roth IRA)** & **Max remaining 401(k) space**: Shelters decades of compounding from taxes.\n4. **Taxable Brokerage Account**: Unlimited contributions, complete flexibility for early retirement, and favorable long-term capital gains rates."
+              },
+              {
+                "type": "diagram",
+                "caption": "Tax-Advantaged Investing Order of Operations",
+                "content": "flowchart TD\n    S1[\"1. 401k up to Full Employer Match (Instant 100% ROI)\"] --> S2[\"2. Max HSA if Eligible (Triple Tax-Free)\"]\n    S2 --> S3[\"3. Max Roth IRA / Traditional IRA\"]\n    S3 --> S4[\"4. Max Remaining 401k Contribution Limit\"]\n    S4 --> S5[\"5. Taxable Brokerage (Low-Cost Index ETFs)\"]"
+              },
+              {
+                "type": "code",
+                "header": "Traditional vs. Roth After-Tax Wealth Comparator",
+                "language": "python",
+                "content": "def compare_trad_vs_roth(pretax_dollars, tax_now, tax_retire, annual_return, years):\n    growth_factor = (1 + annual_return) ** years\n    # Traditional: invest full pretax amount, pay tax_retire at the end\n    trad_gross = pretax_dollars * growth_factor\n    trad_after_tax = trad_gross * (1 - tax_retire)\n    # Roth: pay tax_now upfront, withdraw 100% tax-free\n    roth_contrib = pretax_dollars * (1 - tax_now)\n    roth_after_tax = roth_contrib * growth_factor\n    \n    winner = 'Traditional' if trad_after_tax > roth_after_tax else ('Roth' if roth_after_tax > trad_after_tax else 'Tie')\n    print(f'Tax Now: {tax_now*100:2.0f}% | Tax Retire: {tax_retire*100:2.0f}% -> Trad: ${trad_after_tax:10,.2f} | Roth: ${roth_after_tax:10,.2f} | Winner: {winner}')\n\nprint('=== $10,000 Pre-Tax Earnings Compounded at 8% for 30 Years ===')\ncompare_trad_vs_roth(10000, tax_now=0.12, tax_retire=0.22, annual_return=0.08, years=30)\ncompare_trad_vs_roth(10000, tax_now=0.22, tax_retire=0.22, annual_return=0.08, years=30)\ncompare_trad_vs_roth(10000, tax_now=0.32, tax_retire=0.18, annual_return=0.08, years=30)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "If an employer matches 100% of your 401(k) contributions up to 4% of your $75,000 salary, how much 'free money' do you forfeit each year if you contribute only 2%?"
+              },
+              {
+                "type": "exercise",
+                "question": "Explain why a 24-year-old in the 12% marginal tax bracket usually favors Roth contributions, while a 48-year-old in the 32% marginal bracket usually favors Traditional pre-tax contributions."
+              }
+            ]
+          },
+          {
+            "title": "Asset Location, Capital Gains & Tax-Loss Harvesting",
+            "description": "Keep more of what you earn in taxable accounts by placing tax-inefficient assets in tax shelters, holding for long-term capital gains, and harvesting losses responsibly.",
+            "concepts": [
+              "Asset Location",
+              "Short-Term vs. Long-Term Capital Gains",
+              "Qualified Dividends",
+              "Tax-Loss Harvesting (TLH)",
+              "Wash-Sale Rule"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Asset Allocation vs. Asset Location",
+                "content": "**Asset Allocation** decides *what* you own (e.g., 80% stocks / 20% bonds). **Asset Location** decides *which account* holds each piece to minimize lifetime taxes:\n\n- **Taxable Brokerage**: Best for **tax-efficient broad stock index ETFs** (low turnover, qualified dividends taxed at preferential 0%–20% rates, and you control when to realize capital gains) and municipal bonds for high earners.\n- **Traditional 401(k) / IRA**: Ideal home for **tax-inefficient income generators** like corporate bond funds, total bond market funds, and REITs—whose interest/distributions are otherwise taxed every year at high ordinary income rates.\n- **Roth IRA / HSA**: Ideal home for your **highest expected long-term growth equities**, so maximum decades-long compounding escapes taxes forever."
+              },
+              {
+                "type": "explanation",
+                "header": "Capital Gains Timing & Tax-Loss Harvesting",
+                "content": "In a taxable brokerage account, holding an investment for **more than 365 days** qualifies your profits for **Long-Term Capital Gains** rates (0%, 15%, or 20% in the U.S.) instead of ordinary income rates (up to 37% for **Short-Term Capital Gains**). Patience literally lowers your tax bill.\n\nDuring market downturns, you can also use **Tax-Loss Harvesting (TLH)**:\n1. Sell a taxable index fund trading at a temporary loss to realize a capital loss (offsetting capital gains, plus up to $3,000/year of ordinary income, with unused losses carrying forward indefinitely).\n2. Immediately reinvest the proceeds into a *similar but not substantially identical* index fund (e.g., S&P 500 ETF → Total U.S. Stock Market ETF) so you stay fully invested.\n3. Respect the **30-Day Wash-Sale Rule**: do not buy back the exact same (or substantially identical) security within 30 days before or after the sale, or the tax loss is disallowed."
+              },
+              {
+                "type": "diagram",
+                "caption": "Tax-Smart Asset Location Map",
+                "content": "flowchart LR\n    R[\"Roth IRA / HSA\"] --> R1[\"Highest-Growth Broad Stock Index\"]\n    T[\"Traditional 401k / IRA\"] --> T1[\"Tax-Inefficient Bonds & REITs\"]\n    B[\"Taxable Brokerage\"] --> B1[\"Tax-Efficient Broad Equity ETFs\"]"
+              },
+              {
+                "type": "code",
+                "header": "Tax-Sheltered vs. Taxable Account Drag Calculator",
+                "language": "python",
+                "content": "def compare_tax_drag(initial, years, price_growth=0.065, div_yield=0.02, div_tax=0.15, ltcg_tax=0.15):\n    # 1. Roth IRA (0% dividend tax, 0% exit tax)\n    roth_val = initial * ((1 + price_growth + div_yield) ** years)\n    \n    # 2. Taxable Brokerage (dividends taxed annually, gains taxed at exit)\n    basis = initial\n    val = initial\n    for _ in range(years):\n        div = val * div_yield\n        after_tax_div = div * (1 - div_tax)\n        val = val * (1 + price_growth) + after_tax_div\n        basis += after_tax_div  # reinvested after-tax dividends raise cost basis\n    tax_at_sale = max(0, val - basis) * ltcg_tax\n    taxable_net = val - tax_at_sale\n    \n    print(f'After {years} years on ${initial:,.0f} initial investment:')\n    print(f'  Roth Tax-Free Ending Value:   ${roth_val:,.2f}')\n    print(f'  Taxable Net After-Tax Value:  ${taxable_net:,.2f}')\n    print(f'  Tax Shelter Advantage:       +${roth_val - taxable_net:,.2f}')\n\ncompare_tax_drag(initial=50000, years=30)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why is holding a high-yield bond fund inside a Traditional 401(k) generally more tax-efficient than holding it in a taxable brokerage account?"
+              },
+              {
+                "type": "exercise",
+                "question": "You sell an S&P 500 ETF at a $4,000 loss on May 1 and buy back the exact same S&P 500 ETF on May 15. What rule did you violate, and what happens to your $4,000 tax deduction?"
+              }
+            ]
+          },
+          {
+            "title": "Rebalancing Bands, Glide Paths & The 4% Rule",
+            "description": "Keep risk on target via disciplined rebalancing, transition smoothly toward retirement with glide paths, and stress-test retirement withdrawals using the 4% Rule.",
+            "concepts": [
+              "Portfolio Rebalancing",
+              "Threshold (Band) Rebalancing",
+              "Target-Date Glide Path",
+              "The 4% Rule (Safe Withdrawal Rate)",
+              "Sequence-of-Returns Risk"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Rebalancing: Systematically Buying Low and Selling High",
+                "content": "Over time, stocks grow faster than bonds, causing a target **80/20** portfolio to drift to **88/12**—exposing you to more crash risk than you planned. **Rebalancing** restores your target weights using two clean approaches:\n\n- **Calendar Rebalancing**: Check once per year (e.g., your birthday) and reset weights.\n- **Threshold / Band Rebalancing (e.g., 5% bands)**: Rebalance only when an asset drifts more than ±5 percentage points from target (e.g., 80% stocks hits 85% or 75%).\n\nPro tip: During accumulation years, **rebalance with new contributions** first—directing incoming paychecks into whichever asset is underweight—so you avoid triggering taxable sales."
+              },
+              {
+                "type": "explanation",
+                "header": "The 4% Rule & Sequence-of-Returns Risk",
+                "content": "How much portfolio do you need to retire? Based on William Bengen's research and the **Trinity Study** of historical U.S. market cycles, the **4% Rule** states:\n\n> Withdraw **4% of your initial retirement portfolio** in Year 1, then adjust that dollar amount for inflation each subsequent year. Historically, a 50/50 to 75/25 stock/bond portfolio survived **30-year retirements ~95%+ of the time**.\n\nFlipping 4% (`1 / 0.04 = 25`) gives the famous **25x Rule**: to generate $60,000/year in retirement spending, target **$1,500,000** invested. For early retirees planning 40–50 year horizons, a slightly more conservative **3.25%–3.5% rate** (or flexible guardrails that trim spending slightly during bear markets) protects against **Sequence-of-Returns Risk**—the danger of suffering a major stock crash during the *first five years* of retirement."
+              },
+              {
+                "type": "diagram",
+                "caption": "Automated Rebalancing Control Loop",
+                "content": "flowchart TD\n    A[\"Annual Review or ±5% Drift Check\"] --> B{\"Any Asset > 5% Off Target?\"}\n    B -- \"No\" --> C[\"Do Nothing: Let Compounding Run\"]\n    B -- \"Yes\" --> D[\"Direct New Cash to Underweight Asset\"]\n    D --> E{\"Still Off Target?\"}\n    E -- \"Yes\" --> F[\"Trim Overweight Asset inside Tax-Advantaged Account\"]\n    E -- \"No\" --> C"
+              },
+              {
+                "type": "code",
+                "header": "Interactive 4% Rule Retirement Withdrawal & Sequence-Risk Simulator",
+                "language": "python",
+                "content": "def simulate_withdrawal(start_balance, withdrawal_rate, annual_returns, inflation=0.03):\n    balance = start_balance\n    withdrawal = start_balance * withdrawal_rate\n    for yr, ret in enumerate(annual_returns, 1):\n        balance -= withdrawal\n        if balance <= 0:\n            return False, yr, 0.0\n        balance *= (1 + ret)\n        withdrawal *= (1 + inflation)\n    return True, len(annual_returns), balance\n\n# Two 30-year sequences with IDENTICAL ~7.5% average return, different early order!\ngood_early = [0.15, 0.14, 0.12, 0.10, 0.12] + [0.075]*20 + [-0.15, -0.10, 0.05, 0.08, 0.07]\nbad_early  = [-0.15, -0.10, 0.05, 0.08, 0.07] + [0.075]*20 + [0.15, 0.14, 0.12, 0.10, 0.12]\n\nprint('=== $1,000,000 Portfolio | Sequence-of-Returns Stress Test ===')\nfor rate in (0.035, 0.04, 0.05):\n    ok_g, yrs_g, end_g = simulate_withdrawal(1_000_000, rate, good_early)\n    ok_b, yrs_b, end_b = simulate_withdrawal(1_000_000, rate, bad_early)\n    print(f'Rate {rate*100:.1f}% | Good Early: {\"SURVIVED\" if ok_g else f\"DEPLETED yr {yrs_g}\"} (${end_g:10,.0f}) | Bad Early: {\"SURVIVED\" if ok_b else f\"DEPLETED yr {yrs_b}\"} (${end_b:10,.0f})')\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Using the 25x Rule (4% Safe Withdrawal Rate), how much invested capital is needed to support $80,000/year in retirement spending? How much if you choose a more conservative 3.5% withdrawal rate?"
+              },
+              {
+                "type": "exercise",
+                "question": "Explain why two retirees experiencing the exact same 30-year average return can end up with vastly different outcomes depending on whether a bear market occurs in Year 2 versus Year 25."
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "What makes combining two assets with low or negative correlation valuable in Modern Portfolio Theory?",
+            "options": [
+              "It eliminates all taxes permanently",
+              "It reduces overall portfolio volatility below the weighted average of the individual assets",
+              "It guarantees positive returns every single month",
+              "It doubles the dividend yield of both assets"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "When assets do not move in lockstep, declines in one are partially offset by stability or gains in the other, improving risk-adjusted return."
+          },
+          {
+            "question": "If your marginal tax rate today is 22% and your expected effective tax rate on withdrawals in retirement is also 22%, how do Traditional and Roth contributions compare mathematically?",
+            "options": [
+              "Roth produces double the wealth",
+              "Traditional produces double the wealth",
+              "They produce identical after-tax ending wealth",
+              "Neither allows investing in index funds"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Because multiplication is commutative, paying 22% upfront (Roth) or 22% at withdrawal (Traditional) yields the exact same after-tax dollar result."
+          },
+          {
+            "question": "Why is the Health Savings Account (HSA) described as 'triple-tax-advantaged'?",
+            "options": [
+              "Contributions are deductible, growth is tax-free, and withdrawals for qualified medical expenses are tax-free",
+              "It can be opened three times per year",
+              "It earns triple the S&P 500 return",
+              "Employers must match 300% of every dollar"
+            ],
+            "correctOptionIndex": 0,
+            "explanation": "HSAs combine the upfront deduction of a Traditional IRA with the tax-free compounding and tax-free qualified withdrawals of a Roth IRA."
+          },
+          {
+            "question": "What does the IRS 30-Day Wash-Sale Rule prohibit when tax-loss harvesting?",
+            "options": [
+              "Selling any stock during the month of December",
+              "Buying back the same or a 'substantially identical' security within 30 days before or after selling at a loss",
+              "Reinvesting dividends automatically in a 401(k)",
+              "Holding an index ETF for more than 365 days"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Buying a substantially identical security within the 61-day window (30 days before through 30 days after) disallows claiming the loss on that year's tax return."
+          },
+          {
+            "question": "What is 'Sequence-of-Returns Risk' for a new retiree?",
+            "options": [
+              "The risk of forgetting the order of your brokerage passwords",
+              "The risk that severe market losses early in retirement permanently deplete a portfolio while withdrawals are being taken",
+              "The risk that inflation drops to 0%",
+              "The risk that bonds pay interest twice a year instead of monthly"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Withdrawing living expenses from a depressed portfolio early in retirement forces selling more shares, leaving too few shares to recover when markets rebound."
+          }
+        ],
+        "project": {
+          "title": "Complete Tax-Smart Portfolio & Retirement Blueprint",
+          "brief": "Map your target asset allocation across your actual (or planned) accounts—401(k), IRA/Roth, HSA, and taxable brokerage—with clear tax-location, rebalancing, and retirement FI targets.",
+          "steps": [
+            "Choose your target stock/bond allocation (and U.S./International split) justified by your time horizon and risk capacity.",
+            "Map out your annual Contribution Waterfall (401k match -> HSA -> IRA -> Remaining 401k -> Taxable) with exact dollar targets.",
+            "Assign Asset Location: specify which funds live in Roth, Traditional, and Taxable accounts to minimize annual tax drag.",
+            "Write your exact Rebalancing Rule (annual date or ±5% drift band, prioritizing new cash inflows).",
+            "Calculate your Financial Independence (FI) target number using both the 4% Rule (25x) and a 3.5% conservative benchmark (~28.6x)."
+          ],
+          "deliverable": "A Master Portfolio & Tax-Location Blueprint covering allocation, account priority waterfall, fund placement, rebalancing rules, and retirement FI number.",
+          "criteria": [
+            "Matches asset allocation logically to time horizon and includes international diversification.",
+            "Correctly prioritizes employer match and tax-advantaged accounts before taxable investing.",
+            "Applies sound asset location principles (tax-inefficient bonds in Traditional; high-growth/tax-efficient equities in Roth/Taxable).",
+            "Accurately calculates FI target and accounts for sequence-of-returns risk."
+          ]
+        }
+      },
+      {
+        "title": "Behavioral Finance, Crashes & Decades-Long Discipline",
+        "description": "Master the hardest part of investing—yourself. Recognize costly cognitive biases, prepare emotionally for inevitable bear markets, write a binding Investment Policy Statement, and automate a decades-long wealth system.",
+        "lessons": [
+          {
+            "title": "Cognitive Biases That Destroy Returns",
+            "description": "Identify the hardwired psychological traps—loss aversion, recency bias, overconfidence, and market-timing panic—that cause average investors to trail the very funds they own.",
+            "concepts": [
+              "Behavior Gap",
+              "Loss Aversion",
+              "Recency Bias",
+              "Overconfidence & Action Bias",
+              "Missing the Best Market Days"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "The Behavior Gap: Fund Return vs. Investor Return",
+                "content": "Morningstar and Dalbar studies repeatedly uncover a sobering truth: **the average investor earns 1.5%–3.0% less per year than the exact funds they invest in**. This shortfall is called the **Behavior Gap**—and it happens because investors pile into funds *after* hot rallies (buying high) and panic-sell *during* crashes (selling low).\n\nFour evolutionary biases drive this self-sabotage:\n1. **Loss Aversion** (Kahneman & Tversky): Losing $10,000 hurts roughly **twice as much** psychologically as gaining $10,000 feels good—pushing investors to sell at bottoms just to make the pain stop.\n2. **Recency Bias**: Assuming whatever happened in the last 6 months (boom or bust) will continue forever.\n3. **Overconfidence & Action Bias**: Believing you can jump out before a crash and jump back in at the bottom. In reality, you have to be right *twice*—and the best rebound days cluster right inside the scariest weeks of bear markets.\n4. **Herd Mentality**: Feeling safe buying hyped assets everyone is bragging about—usually right near peak valuations."
+              },
+              {
+                "type": "explanation",
+                "header": "The Catastrophic Cost of Missing the Best Days",
+                "content": "Over multi-decade periods, a huge fraction of total stock market gains occurs on a handful of explosive recovery days—most of which happen **within two weeks of the worst crash days**.\n\nIf you panic-sell to cash after a sharp drop and wait until headlines feel 'safe again' to reinvest, you miss those violent rebound days. Missing just the **10 best trading days** over a 20-year span historically cuts your total ending wealth nearly **in half**. Staying continuously invested is the simplest edge in finance."
+              },
+              {
+                "type": "diagram",
+                "caption": "The Emotional Investing Cycle (Behavior Gap)",
+                "content": "flowchart LR\n    E[\"Euphoria: Market at All-Time High\"] --> B[\"Buy Heavily (FOMO)\"]\n    B --> D[\"Market Drops 30%\"]\n    D --> P[\"Panic: Sell to Cash at Bottom\"]\n    P --> R[\"Miss Sharp Recovery Days\"]\n    R --> E"
+              },
+              {
+                "type": "code",
+                "header": "Market-Timing Cost Simulator: Missing the Best Days",
+                "language": "python",
+                "content": "import random\n\ndef simulate_missing_best_days(years=20, start_balance=10000):\n    random.seed(7)\n    trading_days = years * 252\n    # Realistic daily returns (~9% annual mean, ~16% annual vol)\n    daily_returns = [random.gauss(0.00038, 0.0102) for _ in range(trading_days)]\n    \n    def compound_days(rets):\n        bal = start_balance\n        for r in rets:\n            bal *= (1 + r)\n        return bal\n    \n    full_stay = compound_days(daily_returns)\n    sorted_idx = sorted(range(len(daily_returns)), key=lambda i: daily_returns[i], reverse=True)\n    \n    print(f'=== ${start_balance:,.0f} Invested Over {years} Years ({trading_days:,} Trading Days) ===')\n    print(f'  Fully Invested (0 missed):       ${full_stay:10,.2f}')\n    for missed in (5, 10, 20, 30):\n        skip = set(sorted_idx[:missed])\n        filtered = [r for i, r in enumerate(daily_returns) if i not in skip]\n        val = compound_days(filtered)\n        pct_drop = ((val / full_stay) - 1) * 100\n        print(f'  Missed {missed:2d} Best Days:             ${val:10,.2f} ({pct_drop:5.1f}% vs staying invested)')\n\nsimulate_missing_best_days()\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Explain why attempting to time a market crash requires being right TWICE, and why the second decision (when to buy back in) is psychologically harder than the first."
+              },
+              {
+                "type": "exercise",
+                "question": "Give a real-life example of Recency Bias in investing and describe one structural habit that neutralizes it."
+              }
+            ]
+          },
+          {
+            "title": "Bear Markets, Corrections & Historical Drawdowns",
+            "description": "Normalize market crashes before they happen by studying historical frequency, recovery math, and why volatility is the admission fee for long-term equity returns.",
+            "concepts": [
+              "Market Correction (-10%)",
+              "Bear Market (-20%+)",
+              "Drawdown & Asymmetric Recovery Math",
+              "Volatility as Fee, Not Fine",
+              "Zooming Out (Rolling 20-Year Returns)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Crashes Are a Feature, Not a Bug",
+                "content": "Over the past century of U.S. stock market history, declines are not rare anomalies—they are routine weather:\n\n- **-10% Correction**: Happens roughly **once every 1 to 2 years**.\n- **-20% Bear Market**: Happens roughly **once every 4 to 6 years**.\n- **-35% to -50% Severe Crash** (e.g., 1973–74, 2000–02, 2008–09, 2020): Happens **once or twice per decade**.\n\nAs Morgan Housel frames it, market volatility is a **fee, not a fine**. A fine means you did something wrong; a fee is the normal price of admission to earn 9%–10% long-term returns instead of 3% cash yields. Historically, while single-year U.S. stock returns range wildly from `-43%` to `+54%`, **every single rolling 20-year period in modern S&P 500 history (with reinvested dividends) has been positive**."
+              },
+              {
+                "type": "explanation",
+                "header": "The Asymmetric Math of Losses & Why Leverage Kills",
+                "content": "Losses and gains are asymmetric:\n- A **-20% drop** requires a **+25% gain** to break even.\n- A **-50% drop** requires a **+100% gain** to break even.\n- A **-80% drop** (common in speculative stocks or leveraged ETFs) requires a **+400% gain** just to get back to zero!\n\nThis asymmetry explains why **broad diversification and zero margin debt** are non-negotiable for long-term wealth: a diversified index fund cannot go to zero, and without leverage, nobody can force you to sell at the bottom."
+              },
+              {
+                "type": "diagram",
+                "caption": "Anatomy of a Market Cycle & Recovery",
+                "content": "flowchart LR\n    P[\"Previous Peak\"] --> C[\"Correction (-10%)\"]\n    C --> B[\"Bear Market Trough (-30%)\"]\n    B --> R[\"Recovery (+43% Needed to Break Even)\"]\n    R --> N[\"New All-Time Highs\"]"
+              },
+              {
+                "type": "code",
+                "header": "Drawdown Recovery Math & Breakeven Timeline Calculator",
+                "language": "python",
+                "content": "import math\n\ndef drawdown_table(recovery_cagr=0.10):\n    print(f'=== Recovery Required After a Drawdown (Assuming {recovery_cagr*100:.0f}% Annual Recovery) ===')\n    print(f\"{'Drop %':>8s} | {'Remaining':>10s} | {'Gain Needed':>12s} | {'Years to Break Even':>20s}\")\n    print('-' * 60)\n    for drop in (0.10, 0.20, 0.30, 0.50, 0.75, 0.90):\n        rem = 1 - drop\n        gain_needed = (1 / rem) - 1\n        yrs = math.log(1 / rem) / math.log(1 + recovery_cagr)\n        print(f'{-drop*100:7.0f}% | {rem*100:9.0f}% | {gain_needed*100:11.1f}% | {yrs:18.1f} yrs')\n\ndrawdown_table(recovery_cagr=0.10)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "If a speculative stock drops 60%, what percentage gain is required just to return to your original purchase price?"
+              },
+              {
+                "type": "exercise",
+                "question": "If you are in your 20s or 30s and contributing $1,000/month to index funds for the next 25 years, why is a 2-year bear market actually beneficial to your final retirement wealth?"
+              }
+            ]
+          },
+          {
+            "title": "Designing an Investment Policy Statement (IPS)",
+            "description": "Pre-commit to rational investing decisions while markets are calm by drafting a concise, personal Investment Policy Statement that governs your actions during future storms.",
+            "concepts": [
+              "Investment Policy Statement (IPS)",
+              "Pre-Commitment Device",
+              "Crash Protocol",
+              "Information Hygiene",
+              "Core-Satellite Guardrails"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Ulysses Tied to the Mast: Why You Need Written Rules",
+                "content": "When the market is down 35%, financial media is screaming 'This Time Is Different,' and your portfolio is down $150,000, your rational prefrontal cortex shuts down and your amygdala takes over. Institutional endowments and pension funds solve this with an **Investment Policy Statement (IPS)**—a short written contract drafted in calm times that dictates exactly how you invest in *all* market environments.\n\nA great personal IPS fits on **one page** and specifies:\n1. **Financial Goals & Time Horizon**: What the money is for and when you will need it.\n2. **Target Asset Allocation & Approved Funds**: Exact percentages and ticker/fund types.\n3. **Contribution & Rebalancing Rules**: Automated monthly DCA and annual/5%-band rebalancing.\n4. **Crash Protocol**: Explicit promise—e.g., *'During a >20% bear market, I will NOT sell equities; I will continue automated contributions and rebalance from bonds to stocks if bands trigger.'*\n5. **Cooling-Off Period**: Any change to the IPS requires a mandatory **30-day waiting period** and written rationale."
+              },
+              {
+                "type": "explanation",
+                "header": "Information Hygiene: Check Less, Earn More",
+                "content": "Research by Richard Thaler and Shlomo Benartzi (**Myopic Loss Aversion**) proves that the *more frequently* you check your portfolio, the more likely you are to see a loss—and the more conservatively or erratically you behave.\n\n- Check daily: ~47% chance of seeing red.\n- Check annually: ~25% chance of seeing red.\n- Check every 10 years: ~5% chance of seeing red.\n\nDelete brokerage apps from your phone's home screen, ignore daily market commentary, and review your portfolio on a calm quarterly or semi-annual schedule."
+              },
+              {
+                "type": "diagram",
+                "caption": "IPS Pre-Commitment Decision Architecture",
+                "content": "flowchart TD\n    N[\"Scary Market Headline / -25% Drop\"] --> C{\"Check Written IPS\"}\n    C --> R1[\"Is My 20-Year Goal Unchanged? YES\"]\n    R1 --> R2[\"Keep Automated DCA Running\"]\n    R2 --> R3[\"Rebalance Only If ±5% Band Triggered\"]\n    R3 --> R4[\"Close App & Wait 30 Days Before Any Plan Change\"]"
+              },
+              {
+                "type": "code",
+                "header": "Automated IPS Drift & Contribution Allocator",
+                "language": "python",
+                "content": "def ips_rebalance_check(holdings, targets, new_cash, band=0.05):\n    total_before = sum(holdings.values())\n    total_after = total_before + new_cash\n    print(f'Portfolio Before: ${total_before:,.2f} | New Cash to Invest: ${new_cash:,.2f}')\n    \n    # Calculate dollar gap to target after adding new cash\n    gaps = {}\n    for asset, target_w in targets.items():\n        curr_w = holdings[asset] / total_before\n        drift = curr_w - target_w\n        flag = ' [BAND TRIGGERED!]' if abs(drift) >= band else ''\n        print(f'  {asset:14s}: Current {curr_w*100:5.1f}% vs Target {target_w*100:5.1f}% (Drift {drift*100:+5.1f}%){flag}')\n        gaps[asset] = max(0.0, target_w * total_after - holdings[asset])\n    \n    total_gap = sum(gaps.values())\n    print('\\nRecommended Allocation of New Cash (No Taxable Sales):')\n    for asset, g in gaps.items():\n        alloc = new_cash * (g / total_gap) if total_gap > 0 else new_cash * targets[asset]\n        print(f'  Buy {asset:14s}: ${alloc:,.2f}')\n\nips_rebalance_check(\n    holdings={'US_Stocks': 78000, 'Intl_Stocks': 24000, 'Bonds': 18000},\n    targets={'US_Stocks': 0.55, 'Intl_Stocks': 0.25, 'Bonds': 0.20},\n    new_cash=2000\n)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why does adding a mandatory 30-day cooling-off rule to your Investment Policy Statement protect you from both market-crash panic AND bubble FOMO?"
+              },
+              {
+                "type": "exercise",
+                "question": "Explain 'Myopic Loss Aversion' and why checking your portfolio once a quarter beats checking it twice a day."
+              }
+            ]
+          },
+          {
+            "title": "Building a Multi-Decade Wealth System",
+            "description": "Integrate everything from this course into a low-maintenance financial operating system: full automation, taming lifestyle creep, essential insurance/estate safeguards, and a 1-hour annual review.",
+            "concepts": [
+              "Financial Operating System",
+              "Lifestyle Creep",
+              "Risk Transfer (Insurance)",
+              "Beneficiary Designations & Estate Basics",
+              "Annual Financial Review"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Automation Beats Motivation Over 30 Years",
+                "content": "Wealth building is not a sprint of brilliance; it is a **30-year system of boring, automated excellence**. Once your system is wired up, it requires less than **2 hours per year** to maintain:\n\n1. **Automate Every Flow**: Paycheck -> 401(k) & HSA -> Checking -> Automated monthly transfers to Roth IRA / Brokerage -> Automatic purchase of low-cost index funds -> Automatic dividend reinvestment.\n2. **Tame Lifestyle Creep (Save Half of Every Raise)**: When your income rises by $6,000/year, enjoy $3,000 to upgrade your life and automatically route $3,000 into investments. Your lifestyle improves *and* your savings rate rises painlessly.\n3. **Protect Against Catastrophe (Risk Transfer)**: Wealth can be wiped out overnight without proper insurance—maintain adequate health insurance, **term life insurance** (if others depend on your income), own-occupation disability insurance, and high-limit auto/home/umbrella liability coverage."
+              },
+              {
+                "type": "explanation",
+                "header": "The 1-Hour Annual Financial Review Checklist",
+                "content": "Pick one calm weekend each year (e.g., January) and run this 6-point checklist:\n\n- [ ] Update your **Personal Balance Sheet** (Net Worth & Investable Net Worth).\n- [ ] Verify your **Emergency Fund** still covers 3–6+ months of *current* essential expenses.\n- [ ] Increase automated 401(k)/IRA/brokerage contributions to match new IRS limits or raises.\n- [ ] Check **Asset Allocation** against your IPS and rebalance if outside your ±5% band.\n- [ ] Audit **Beneficiary Designations** on all 401(k), IRA, HSA, and life insurance policies (beneficiary forms override wills!).\n- [ ] Confirm insurance coverages and simple estate documents (will, healthcare proxy) are up to date."
+              },
+              {
+                "type": "diagram",
+                "caption": "Your Complete Decades-Long Financial Operating System",
+                "content": "flowchart TD\n    I[\"Career Income & Raises\"] --> A[\"Automated Savings & Tax Shelters\"]\n    A --> B[\"Low-Cost Global Index Portfolio\"]\n    B --> C[\"Reinvested Dividends & Compounding\"]\n    C --> B\n    G[\"Emergency Fund + Insurance + Written IPS\"] -. \"Protects System From Shocks\" .-> B\n    B --> F[\"Financial Independence (25x Annual Spending)\"]"
+              },
+              {
+                "type": "code",
+                "header": "Lifetime Wealth & Years-to-Financial-Independence (FI) Model",
+                "language": "python",
+                "content": "def years_to_fi(current_invested, annual_income, savings_rate, real_return=0.065, swr=0.04):\n    annual_savings = annual_income * savings_rate\n    annual_spending = annual_income * (1 - savings_rate)\n    fi_target = annual_spending / swr\n    \n    bal = current_invested\n    years = 0\n    while bal < fi_target and years < 60:\n        bal = bal * (1 + real_return) + annual_savings\n        years += 1\n    return years, fi_target, bal\n\nprint('=== Years to Financial Independence ($20k start, $80k net income, 6.5% real return) ===')\nfor sr in (0.15, 0.25, 0.35, 0.50):\n    yrs, target, final_bal = years_to_fi(20000, 80000, sr)\n    print(f'  Savings Rate {sr*100:2.0f}% | Annual Spend: ${80000*(1-sr):7,.0f} | FI Target: ${target:10,.0f} | Years to FI: {yrs:2d} yrs')\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "In the Years-to-FI model, why does raising your savings rate from 15% to 35% cut your timeline to Financial Independence so dramatically? (Hint: it works on TWO sides of the equation at once!)"
+              },
+              {
+                "type": "exercise",
+                "question": "Why is term life insurance (paired with separate index fund investing) almost always superior to expensive whole/permanent life insurance for everyday families?"
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "What is the 'Behavior Gap' documented in long-term investor return studies?",
+            "options": [
+              "The fee difference between ETFs and mutual funds",
+              "The gap between a fund's stated return and the lower return actual investors earn due to buying high and selling low",
+              "The difference between nominal and real GDP",
+              "The time delay between placing a trade and settlement"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Investors frequently chase recent winners and panic-sell during downturns, causing their personal dollar-weighted returns to lag the very funds they hold."
+          },
+          {
+            "question": "Why is trying to move to cash during a scary bear market so dangerous to long-term wealth?",
+            "options": [
+              "Cash is illegal to hold inside a 401(k)",
+              "The market's strongest rebound days historically cluster right next to the worst crash days, and missing them slashes long-term returns",
+              "Brokerages charge a 20% fee to hold cash",
+              "Stocks never recover after a 20% decline"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Missing just the 10–20 best trading days over a 20-year span—which typically occur during high-volatility bear market troughs—can cut ending wealth in half."
+          },
+          {
+            "question": "If a portfolio falls by 50%, what percentage gain is required to get back to its previous peak?",
+            "options": [
+              "50%",
+              "75%",
+              "100%",
+              "150%"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Dropping from $100 to $50 is a -50% loss; climbing from $50 back to $100 requires a +100% gain."
+          },
+          {
+            "question": "What is the primary purpose of a personal Investment Policy Statement (IPS)?",
+            "options": [
+              "To predict next quarter's inflation rate",
+              "To pre-commit in calm times to written allocation, contribution, and crash rules so emotions don't hijack decisions during crises",
+              "To qualify for lower brokerage margin rates",
+              "To report capital gains to the IRS"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "An IPS acts as a behavioral guardrail—giving you clear, pre-agreed rules to follow when market headlines trigger fear or greed."
+          },
+          {
+            "question": "Why does increasing your savings rate accelerate Financial Independence from BOTH directions simultaneously?",
+            "options": [
+              "It increases your tax bracket and lowers your credit score",
+              "It increases the annual capital you invest AND permanently lowers the annual spending target your portfolio needs to replace",
+              "It raises your stock market dividend yield automatically",
+              "It eliminates the need for an emergency fund"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Saving more adds fuel to your compounding portfolio while simultaneously shrinking the 25x annual lifestyle target required to become financially independent."
+          }
+        ],
+        "project": {
+          "title": "Author Your Personal Investment Policy Statement (IPS) & Annual Operating System",
+          "brief": "Synthesize every module of the course into a permanent, one-page Investment Policy Statement and automated annual wealth-building checklist you can execute for the next 30 years.",
+          "steps": [
+            "Write Section 1 (Mission & Horizon): State your primary long-term financial goal, target FI number, and investment time horizon.",
+            "Write Section 2 (Target Portfolio & Fees): Specify your exact asset allocation, low-cost index funds (< 0.10% ER), and account tax-location map.",
+            "Write Section 3 (Automation & Rebalancing): Detail your payday automated transfers, DCA schedule, and ±5% band rebalancing rule.",
+            "Write Section 4 (Behavioral & Crash Protocol): Sign a written commitment detailing what you will and will NOT do during a -35% bear market, including a 30-day cooling-off rule.",
+            "Create Section 5 (Annual 1-Hour Review): List your yearly net worth, emergency fund, insurance, and beneficiary audit checklist."
+          ],
+          "deliverable": "A complete, signed, one-page Personal Investment Policy Statement (IPS) and Annual Financial Operating System ready for real-world execution.",
+          "criteria": [
+            "Integrates cash flow, emergency buffer, low-cost indexing, tax-advantaged accounts, and asset allocation into one cohesive plan.",
+            "Includes explicit, concrete behavioral rules (crash protocol, information hygiene, 30-day cooling-off period).",
+            "Specifies measurable numeric targets (savings rate, FI target, expense ratio ceiling, rebalancing band).",
+            "Includes essential risk-transfer and estate hygiene steps (insurance check and beneficiary review)."
+          ]
+        }
+      }
+    ]
+  }
+}

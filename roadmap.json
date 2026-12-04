@@ -1,0 +1,3007 @@
+{
+  "version": 1,
+  "targetCourses": 500,
+  "categoriesCount": 15,
+  "courses": [
+    {
+      "slug": "python-engineering-mastery",
+      "title": "Python Engineering Mastery: From First Principles to Production",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "typescript-deep-dive",
+      "title": "TypeScript Deep Dive: Type Systems, Generics & Full-Stack Patterns",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "modern-javascript-internals",
+      "title": "Modern JavaScript Internals: Event Loop, Closures & Async Mastery",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "react-modern-frontend-architecture-from-scratch",
+      "title": "React & Modern Frontend Architecture from Scratch",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "node-js-express",
+      "title": "Node.js & Express: Production REST APIs, Auth & Security",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "rust-programming",
+      "title": "Rust Programming: Ownership, Lifetimes & Zero-Cost Concurrency",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "go-golang-backend-engineering-high-concurrency-services",
+      "title": "Go (Golang) Backend Engineering & High-Concurrency Services",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "postgresql-mastery",
+      "title": "PostgreSQL Mastery: Indexing, Query Plans & Relational Design",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "sql-fundamentals-to-advanced-analytics-window-functions",
+      "title": "SQL Fundamentals to Advanced Analytics & Window Functions",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "data-structures-algorithms-for-technical-interviews",
+      "title": "Data Structures & Algorithms for Technical Interviews",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "git-github-workflows",
+      "title": "Git & GitHub Workflows: Rebasing, Bisect & Team Collaboration",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "clean-architecture-solid-principles-maintainable-code",
+      "title": "Clean Architecture, SOLID Principles & Maintainable Code",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "automated-testing",
+      "title": "Automated Testing: Unit, Integration & End-to-End Strategies",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "html5-modern-css-grid-flexbox-responsive-design",
+      "title": "HTML5, Modern CSS Grid, Flexbox & Responsive Design",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "next-js-server-side-rendering-for-production-web-apps",
+      "title": "Next.js & Server-Side Rendering for Production Web Apps",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "graphql-api-design-resolvers-performance-caching",
+      "title": "GraphQL API Design, Resolvers & Performance Caching",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "websockets-server-sent-events-real-time-web-apps",
+      "title": "WebSockets, Server-Sent Events & Real-Time Web Apps",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "c-programming-memory-management-under-the-hood",
+      "title": "C Programming & Memory Management Under the Hood",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "modern-c-c-20",
+      "title": "Modern C++ (C++20): RAII, Smart Pointers & Templates",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "java-spring-boot-enterprise-microservices",
+      "title": "Java & Spring Boot Enterprise Microservices",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "c-net-core-web-apis-and-entity-framework",
+      "title": "C# & .NET Core Web APIs and Entity Framework",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "swift-ios-app-development-with-swiftui",
+      "title": "Swift & iOS App Development with SwiftUI",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "kotlin-modern-android-app-engineering",
+      "title": "Kotlin & Modern Android App Engineering",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "flutter-cross-platform-mobile-development",
+      "title": "Flutter Cross-Platform Mobile Development",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "web-performance-optimization-core-web-vitals",
+      "title": "Web Performance Optimization & Core Web Vitals",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "web-accessibility-wcag-inclusive-frontend-engineering",
+      "title": "Web Accessibility (WCAG) & Inclusive Frontend Engineering",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "compilers-interpreters",
+      "title": "Compilers & Interpreters: Build a Programming Language",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "operating-systems-internals",
+      "title": "Operating Systems Internals: Processes, Threads & Virtual Memory",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "browser-internals",
+      "title": "Browser Internals: Rendering, DOM, V8 & Security Sandboxes",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "functional-programming-patterns-in-typescript-python",
+      "title": "Functional Programming Patterns in TypeScript & Python",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "regular-expressions-text-parsing-mastery",
+      "title": "Regular Expressions & Text Parsing Mastery",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "api-design-best-practices",
+      "title": "API Design Best Practices: Versioning, Pagination & Idempotency",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "debugging-profiling-root-cause-analysis-for-engineers",
+      "title": "Debugging, Profiling & Root-Cause Analysis for Engineers",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "build-systems-bundlers-monorepo-engineering",
+      "title": "Build Systems, Bundlers & Monorepo Engineering",
+      "category": "Software Engineering & Web Dev",
+      "status": "planned"
+    },
+    {
+      "slug": "applied-ai-engineering",
+      "title": "Applied AI Engineering: LLMs, RAG, Evals & Autonomous Agents",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "prompt-engineering-structured-json-outputs-for-developers",
+      "title": "Prompt Engineering & Structured JSON Outputs for Developers",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "machine-learning-foundations",
+      "title": "Machine Learning Foundations: Regression, Trees & Ensembles",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "deep-learning-neural-networks-with-pytorch",
+      "title": "Deep Learning & Neural Networks with PyTorch",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "transformers-attention-mechanisms-from-scratch",
+      "title": "Transformers & Attention Mechanisms from Scratch",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "building-production-rag-systems-hybrid-vector-search",
+      "title": "Building Production RAG Systems & Hybrid Vector Search",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "ai-agents-tool-calling-multi-agent-orchestration",
+      "title": "AI Agents, Tool Calling & Multi-Agent Orchestration",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "running-local-llms-with-ollama-llama-cpp-quantization",
+      "title": "Running Local LLMs with Ollama, llama.cpp & Quantization",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "fine-tuning-open-weight-models-with-lora-qlora",
+      "title": "Fine-Tuning Open-Weight Models with LoRA & QLoRA",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "evaluating-llm-applications",
+      "title": "Evaluating LLM Applications: Golden Datasets & LLM-as-Judge",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "ai-safety-prompt-injection-defense-guardrails",
+      "title": "AI Safety, Prompt Injection Defense & Guardrails",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "data-science-with-python",
+      "title": "Data Science with Python: NumPy, Pandas & Visualization",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "exploratory-data-analysis-storytelling-with-data",
+      "title": "Exploratory Data Analysis & Storytelling with Data",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "natural-language-processing",
+      "title": "Natural Language Processing: Tokenization to Embeddings",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "computer-vision-foundations",
+      "title": "Computer Vision Foundations: CNNs, Object Detection & ViTs",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "reinforcement-learning",
+      "title": "Reinforcement Learning: MDPs, Q-Learning & RLHF",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "time-series-forecasting",
+      "title": "Time-Series Forecasting: ARIMA, Prophet & Neural Models",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "recommendation-systems",
+      "title": "Recommendation Systems: Collaborative & Content Filtering",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "mlops",
+      "title": "MLOps: Model Registry, Drift Monitoring & Serving at Scale",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "feature-engineering-handling-imbalanced-datasets",
+      "title": "Feature Engineering & Handling Imbalanced Datasets",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "bayesian-machine-learning-probabilistic-modeling",
+      "title": "Bayesian Machine Learning & Probabilistic Modeling",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "causal-inference-a-b-testing-for-data-scientists",
+      "title": "Causal Inference & A/B Testing for Data Scientists",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "graph-neural-networks-knowledge-graphs",
+      "title": "Graph Neural Networks & Knowledge Graphs",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "speech-ai",
+      "title": "Speech AI: Whisper ASR, Kokoro TTS & Voice Agents",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "multimodal-ai",
+      "title": "Multimodal AI: Vision-Language Models & Document Parsing",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "data-engineering-with-duckdb-parquet-modern-pipelines",
+      "title": "Data Engineering with DuckDB, Parquet & Modern Pipelines",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "apache-spark-distributed-data-processing",
+      "title": "Apache Spark & Distributed Data Processing",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "dbt-modern-analytics-engineering",
+      "title": "dbt & Modern Analytics Engineering",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "sql-for-data-science-cohort-retention-analysis",
+      "title": "SQL for Data Science & Cohort Retention Analysis",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "gpu-computing-cuda-fundamentals-for-ai-engineers",
+      "title": "GPU Computing & CUDA Fundamentals for AI Engineers",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "diffusion-models-generative-image-architectures",
+      "title": "Diffusion Models & Generative Image Architectures",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "information-retrieval",
+      "title": "Information Retrieval: BM25, Rerankers & Search Ranking",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "ai-product-strategy",
+      "title": "AI Product Strategy: Scoping, Cost Modeling & Latency Budgets",
+      "category": "AI, Machine Learning & Data Science",
+      "status": "planned"
+    },
+    {
+      "slug": "linux-networking-defensive-cybersecurity-foundations",
+      "title": "Linux, Networking & Defensive Cybersecurity Foundations",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "linux-command-line-shell-scripting-mastery-bash",
+      "title": "Linux Command Line & Shell Scripting Mastery (Bash)",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "linux-system-administration",
+      "title": "Linux System Administration: systemd, Storage & Journals",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "tcp-ip-networking-deep-dive",
+      "title": "TCP/IP Networking Deep Dive: Packets, Routing & Subnets",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "dns-http-3-quic-modern-web-protocols",
+      "title": "DNS, HTTP/3, QUIC & Modern Web Protocols",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "tls-pki-certificates-applied-cryptography",
+      "title": "TLS, PKI, Certificates & Applied Cryptography",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "web-application-security-owasp-top-10-defense",
+      "title": "Web Application Security & OWASP Top 10 Defense",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "ssh-hardening-bastion-hosts-zero-trust-access",
+      "title": "SSH Hardening, Bastion Hosts & Zero-Trust Access",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "linux-firewalls",
+      "title": "Linux Firewalls: nftables, UFW & Network Segmentation",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "ethical-hacking-penetration-testing-methodology",
+      "title": "Ethical Hacking & Penetration Testing Methodology",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "threat-modeling-for-modern-web-cloud-applications",
+      "title": "Threat Modeling for Modern Web & Cloud Applications",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "oauth-2-0-oidc-jwts-modern-authentication-security",
+      "title": "OAuth 2.0, OIDC, JWTs & Modern Authentication Security",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "container-docker-security-hardening",
+      "title": "Container & Docker Security Hardening",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "cloud-security-fundamentals-iam-vpcs-least-privilege",
+      "title": "Cloud Security Fundamentals (IAM, VPCs & Least Privilege)",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "incident-response-forensics-post-mortem-playbooks",
+      "title": "Incident Response, Forensics & Post-Mortem Playbooks",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "siem-log-analysis-threat-hunting-basics",
+      "title": "SIEM, Log Analysis & Threat Hunting Basics",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "network-traffic-analysis-with-wireshark-tcpdump",
+      "title": "Network Traffic Analysis with Wireshark & tcpdump",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "secure-coding-practices-for-python-javascript",
+      "title": "Secure Coding Practices for Python & JavaScript",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "reverse-engineering-binary-analysis-foundations",
+      "title": "Reverse Engineering & Binary Analysis Foundations",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "malware-analysis-basics-in-isolated-sandboxes",
+      "title": "Malware Analysis Basics in Isolated Sandboxes",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "api-security",
+      "title": "API Security: Rate Limiting, SSRF & Broken Access Control",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "identity-access-management",
+      "title": "Identity & Access Management: SSO, SAML, Passkeys & MFA",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "privacy-engineering-encryption-at-rest-key-management",
+      "title": "Privacy Engineering, Encryption at Rest & Key Management",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "social-engineering-defense-security-awareness",
+      "title": "Social Engineering Defense & Security Awareness",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "home-network-security",
+      "title": "Home Network Security: VLANs, WireGuard VPN & Pi-hole",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "supply-chain-security",
+      "title": "Supply Chain Security: SBOMs, Dependencies & Signing",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "database-security",
+      "title": "Database Security: SQL Injection, Auditing & Row-Level Access",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "wireless-wi-fi-security-protocols-wpa3",
+      "title": "Wireless & Wi-Fi Security Protocols (WPA3)",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "comptia-security-complete-study-guide",
+      "title": "CompTIA Security+ Complete Study Guide",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "comptia-network-complete-study-guide",
+      "title": "CompTIA Network+ Complete Study Guide",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "soc-analyst-foundations",
+      "title": "SOC Analyst Foundations: Alert Triage & MITRE ATT&CK",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "red-team-vs-blue-team-defensive-exercises",
+      "title": "Red Team vs Blue Team Defensive Exercises",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "compliance-essentials",
+      "title": "Compliance Essentials: SOC 2, ISO 27001 & GDPR Basics",
+      "category": "Cybersecurity, Linux & Networking",
+      "status": "planned"
+    },
+    {
+      "slug": "system-design-mastery",
+      "title": "System Design Mastery: Scalable Distributed Architecture",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "docker-mastery",
+      "title": "Docker Mastery: Multi-Stage Builds, Compose & Networking",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "self-hosting-homelab-architecture-from-scratch",
+      "title": "Self-Hosting & Homelab Architecture from Scratch",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "kubernetes-fundamentals",
+      "title": "Kubernetes Fundamentals: Pods, Deployments & Services",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "kubernetes-operations",
+      "title": "Kubernetes Operations: Helm, Ingress, RBAC & Scaling",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "reverse-proxies-https-with-caddy-nginx-traefik",
+      "title": "Reverse Proxies & HTTPS with Caddy, Nginx & Traefik",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "ci-cd-pipelines-with-github-actions",
+      "title": "CI/CD Pipelines with GitHub Actions",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "infrastructure-as-code-with-terraform-opentofu",
+      "title": "Infrastructure as Code with Terraform & OpenTofu",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "configuration-management-with-ansible",
+      "title": "Configuration Management with Ansible",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "aws-core-services",
+      "title": "AWS Core Services: EC2, S3, RDS, IAM & VPC",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "serverless-architecture",
+      "title": "Serverless Architecture: Cloud Functions, Queues & Edge",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "observability",
+      "title": "Observability: Prometheus, Grafana, OpenTelemetry & Logs",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "site-reliability-engineering-sre",
+      "title": "Site Reliability Engineering (SRE): SLOs, Error Budgets & On-Call",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "backup-strategies-3-2-1-rules-disaster-recovery-drills",
+      "title": "Backup Strategies, 3-2-1 Rules & Disaster Recovery Drills",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "zero-downtime-database-migrations-rollback-patterns",
+      "title": "Zero-Downtime Database Migrations & Rollback Patterns",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "caching-architectures",
+      "title": "Caching Architectures: Redis, Memcached & CDN Strategy",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "message-queues-event-streaming-with-kafka-rabbitmq",
+      "title": "Message Queues & Event Streaming with Kafka & RabbitMQ",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "load-balancing-health-checks-high-availability",
+      "title": "Load Balancing, Health Checks & High Availability",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "cloudflare-tunnels-dns-workers-edge-security",
+      "title": "Cloudflare Tunnels, DNS, Workers & Edge Security",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "linux-performance-tuning-bottleneck-diagnosis",
+      "title": "Linux Performance Tuning & Bottleneck Diagnosis",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "proxmox-ve-virtualization-for-homelabs",
+      "title": "Proxmox VE & Virtualization for Homelabs",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "zfs-raid-resilient-self-hosted-storage",
+      "title": "ZFS, RAID & Resilient Self-Hosted Storage",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "secrets-management",
+      "title": "Secrets Management: Vault, SOPS & Environment Hygiene",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "finops-cloud-cost-optimization",
+      "title": "FinOps & Cloud Cost Optimization",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "multi-region-deployment-global-latency-reduction",
+      "title": "Multi-Region Deployment & Global Latency Reduction",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "microservices-vs-modular-monoliths",
+      "title": "Microservices vs Modular Monoliths: Practical Trade-Offs",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "grpc-protocol-buffers-for-high-speed-services",
+      "title": "gRPC & Protocol Buffers for High-Speed Services",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "service-meshes-mtls-traffic-splitting",
+      "title": "Service Meshes, mTLS & Traffic Splitting",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "chaos-engineering-resilience-testing",
+      "title": "Chaos Engineering & Resilience Testing",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "gitops-with-argocd-declarative-infrastructure",
+      "title": "GitOps with ArgoCD & Declarative Infrastructure",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "edge-computing-distributed-sqlite-turso",
+      "title": "Edge Computing & Distributed SQLite / Turso",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "self-hosting-email-nextcloud-media-personal-cloud",
+      "title": "Self-Hosting Email, Nextcloud, Media & Personal Cloud",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "production-incident-management-blameless-postmortems",
+      "title": "Production Incident Management & Blameless Postmortems",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "status": "planned"
+    },
+    {
+      "slug": "personal-finance-long-term-wealth-building",
+      "title": "Personal Finance & Long-Term Wealth Building",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "stock-market-investing",
+      "title": "Stock Market Investing: Fundamentals to Portfolio Construction",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "index-fund-investing-the-bogleheads-philosophy",
+      "title": "Index Fund Investing & the Bogleheads Philosophy",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "reading-financial-statements",
+      "title": "Reading Financial Statements: Income, Balance Sheet & Cash Flow",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "value-investing-business-moat-analysis",
+      "title": "Value Investing & Business Moat Analysis",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "dividend-investing-income-portfolio-strategy",
+      "title": "Dividend Investing & Income Portfolio Strategy",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "bonds-treasuries-yield-curves-fixed-income",
+      "title": "Bonds, Treasuries, Yield Curves & Fixed Income",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "options-trading-fundamentals",
+      "title": "Options Trading Fundamentals: Calls, Puts & Risk Management",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "real-estate-investing",
+      "title": "Real Estate Investing: Cash Flow, Cap Rates & Financing",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "reits-passive-real-estate-exposure",
+      "title": "REITs & Passive Real Estate Exposure",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "tax-advantaged-accounts",
+      "title": "Tax-Advantaged Accounts: 401(k), Roth IRA, HSA & Strategy",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "personal-tax-planning-understanding-tax-brackets",
+      "title": "Personal Tax Planning & Understanding Tax Brackets",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "budgeting-systems-zero-based-budgets-cash-flow-control",
+      "title": "Budgeting Systems, Zero-Based Budgets & Cash Flow Control",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "debt-elimination",
+      "title": "Debt Elimination: Avalanche vs Snowball & Credit Optimization",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "understanding-credit-scores-reports-lending",
+      "title": "Understanding Credit Scores, Reports & Lending",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "retirement-planning",
+      "title": "Retirement Planning: Safe Withdrawal Rates & the 4% Rule",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "fire-movement",
+      "title": "FIRE Movement: Financial Independence Math & Trade-Offs",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "asset-allocation-diversification-portfolio-rebalancing",
+      "title": "Asset Allocation, Diversification & Portfolio Rebalancing",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "behavioral-finance",
+      "title": "Behavioral Finance: Overcoming Panic, FOMO & Cognitive Traps",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "macroeconomics-for-investors",
+      "title": "Macroeconomics for Investors: Inflation, Rates & Central Banks",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "etfs-vs-mutual-funds",
+      "title": "ETFs vs Mutual Funds: Expense Ratios, Liquidity & Tax Drag",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "buying-your-first-home",
+      "title": "Buying Your First Home: Mortgages, Closing Costs & Rent-vs-Buy",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "insurance-essentials",
+      "title": "Insurance Essentials: Term Life, Disability, Auto & Umbrella",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "estate-planning-basics",
+      "title": "Estate Planning Basics: Wills, Beneficiaries & Trusts",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "freelancer-small-business-finances",
+      "title": "Freelancer & Small Business Finances: Quarterly Taxes & LLCs",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "evaluating-startup-equity",
+      "title": "Evaluating Startup Equity: Options, RSUs & Dilution",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "commodities-gold-inflation-hedges",
+      "title": "Commodities, Gold & Inflation Hedges",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "international-diversification-currency-risk",
+      "title": "International Diversification & Currency Risk",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "financial-modeling-in-spreadsheets-excel-sheets",
+      "title": "Financial Modeling in Spreadsheets (Excel & Sheets)",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "cryptocurrency-blockchain-economics",
+      "title": "Cryptocurrency & Blockchain Economics: Risks & Mechanics",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "college-savings",
+      "title": "College Savings: 529 Plans & Education Funding",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "negotiating-compensation-raises-benefits-packages",
+      "title": "Negotiating Compensation, Raises & Benefits Packages",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "detecting-financial-scams-ponzi-schemes-predatory-fees",
+      "title": "Detecting Financial Scams, Ponzi Schemes & Predatory Fees",
+      "category": "Personal Finance & Investing",
+      "status": "planned"
+    },
+    {
+      "slug": "startup-foundations",
+      "title": "Startup Foundations: Idea Validation, MVPs & First 100 Users",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "product-management",
+      "title": "Product Management: Discovery, Roadmaps & Prioritization",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "copywriting-that-converts",
+      "title": "Copywriting That Converts: Headlines, Offers & Landing Pages",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "seo-mastery",
+      "title": "SEO Mastery: Technical SEO, Search Intent & Content Strategy",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "digital-marketing-fundamentals",
+      "title": "Digital Marketing Fundamentals: Funnels, Attribution & CAC/LTV",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "b2b-sales-consultative-selling-for-founders",
+      "title": "B2B Sales & Consultative Selling for Founders",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "pricing-strategy",
+      "title": "Pricing Strategy: SaaS Tiers, Value-Based Pricing & Packaging",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "bootstrapping-micro-saas-playbook",
+      "title": "Bootstrapping & Micro-SaaS Playbook",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "freelancing-consulting",
+      "title": "Freelancing & Consulting: Positioning, Proposals & Retainers",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "brand-strategy-positioning-messaging-frameworks",
+      "title": "Brand Strategy, Positioning & Messaging Frameworks",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "email-marketing-lifecycle-sequences-retention",
+      "title": "Email Marketing, Lifecycle Sequences & Retention",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "content-marketing-organic-distribution-engines",
+      "title": "Content Marketing & Organic Distribution Engines",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "community-led-growth-open-source-business-models",
+      "title": "Community-Led Growth & Open-Source Business Models",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "unit-economics-saas-metrics-financial-dashboards",
+      "title": "Unit Economics, SaaS Metrics & Financial Dashboards",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "customer-discovery-interviews-jobs-to-be-done",
+      "title": "Customer Discovery Interviews & Jobs-to-be-Done",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "operations-standard-operating-procedures-sops",
+      "title": "Operations & Standard Operating Procedures (SOPs)",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "e-commerce-direct-to-consumer-dtc-fundamentals",
+      "title": "E-Commerce & Direct-to-Consumer (DTC) Fundamentals",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "supply-chain-inventory-fulfillment-basics",
+      "title": "Supply Chain, Inventory & Fulfillment Basics",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "fundraising",
+      "title": "Fundraising: Pitch Decks, Cap Tables & Term Sheets",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "small-business-accounting-bookkeeping-fundamentals",
+      "title": "Small Business Accounting & Bookkeeping Fundamentals",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "contract-basics-ip-legal-hygiene-for-creators",
+      "title": "Contract Basics, IP & Legal Hygiene for Creators",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "project-management",
+      "title": "Project Management: Agile, Scrum, Kanban & Delivery",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "competitive-strategy-michael-porter-s-five-forces",
+      "title": "Competitive Strategy & Michael Porter's Five Forces",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "growth-experimentation-conversion-rate-optimization",
+      "title": "Growth Experimentation & Conversion Rate Optimization",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "social-media-short-form-video-strategy",
+      "title": "Social Media & Short-Form Video Strategy",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "podcast-newsletter-monetization",
+      "title": "Podcast & Newsletter Monetization",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "affiliate-partnership-marketing",
+      "title": "Affiliate & Partnership Marketing",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "customer-success-onboarding-churn-reduction",
+      "title": "Customer Success, Onboarding & Churn Reduction",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "hiring-interviewing-building-high-trust-small-teams",
+      "title": "Hiring, Interviewing & Building High-Trust Small Teams",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "remote-work-operations-async-team-culture",
+      "title": "Remote Work Operations & Async Team Culture",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "crisis-communications-reputation-management",
+      "title": "Crisis Communications & Reputation Management",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "analytics-with-ga4-mixpanel-cohort-tracking",
+      "title": "Analytics with GA4, Mixpanel & Cohort Tracking",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "acquiring-growing-small-online-businesses",
+      "title": "Acquiring & Growing Small Online Businesses",
+      "category": "Business, Startups & Marketing",
+      "status": "planned"
+    },
+    {
+      "slug": "linear-algebra-visually",
+      "title": "Linear Algebra Visually: Vectors, Matrices & Eigenvalues",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "calculus-i",
+      "title": "Calculus I: Limits, Derivatives & Optimization Intuition",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "calculus-ii",
+      "title": "Calculus II: Integration, Series & Differential Equations",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "multivariable-calculus-for-machine-learning-physics",
+      "title": "Multivariable Calculus for Machine Learning & Physics",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "probability-theory",
+      "title": "Probability Theory: Bayes' Theorem, Distributions & Expectations",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "statistics-fundamentals",
+      "title": "Statistics Fundamentals: Hypothesis Testing & Confidence Intervals",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "discrete-mathematics-for-computer-science",
+      "title": "Discrete Mathematics for Computer Science",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "number-theory-modular-arithmetic",
+      "title": "Number Theory & Modular Arithmetic",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "combinatorics-graph-theory-essentials",
+      "title": "Combinatorics & Graph Theory Essentials",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "logic-proofs-mathematical-reasoning",
+      "title": "Logic, Proofs & Mathematical Reasoning",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "differential-equations-dynamical-systems",
+      "title": "Differential Equations & Dynamical Systems",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "game-theory",
+      "title": "Game Theory: Nash Equilibrium, Auctions & Strategy",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "information-theory",
+      "title": "Information Theory: Entropy, KL Divergence & Compression",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "convex-optimization-gradient-descent-math",
+      "title": "Convex Optimization & Gradient Descent Math",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "regression-analysis-generalized-linear-models",
+      "title": "Regression Analysis & Generalized Linear Models",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "experimental-design-statistical-power",
+      "title": "Experimental Design & Statistical Power",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "mental-math-estimation-fermi-problems",
+      "title": "Mental Math, Estimation & Fermi Problems",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "trigonometry-analytic-geometry-refresher",
+      "title": "Trigonometry & Analytic Geometry Refresher",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "pre-calculus-functions-mastery",
+      "title": "Pre-Calculus & Functions Mastery",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "algebra-foundations",
+      "title": "Algebra Foundations: Equations, Inequalities & Polynomials",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "financial-mathematics",
+      "title": "Financial Mathematics: Annuities, Present Value & Risk",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "stochastic-processes-markov-chains",
+      "title": "Stochastic Processes & Markov Chains",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "numerical-methods-scientific-computing",
+      "title": "Numerical Methods & Scientific Computing",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "fourier-analysis-signal-processing-basics",
+      "title": "Fourier Analysis & Signal Processing Basics",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "set-theory-foundations-of-mathematics",
+      "title": "Set Theory & Foundations of Mathematics",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "topology-intuition",
+      "title": "Topology Intuition: Surfaces, Continuity & Manifolds",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "bayesian-statistics-mcmc-intuition",
+      "title": "Bayesian Statistics & MCMC Intuition",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "cryptographic-math",
+      "title": "Cryptographic Math: Elliptic Curves & Prime Fields",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "operations-research-linear-programming",
+      "title": "Operations Research & Linear Programming",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "queuing-theory-latency-math-for-engineers",
+      "title": "Queuing Theory & Latency Math for Engineers",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "geometry-spatial-reasoning",
+      "title": "Geometry & Spatial Reasoning",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "vector-calculus",
+      "title": "Vector Calculus: Divergence, Curl & Maxwell's Intuition",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "data-literacy",
+      "title": "Data Literacy: Spotting Misleading Charts & Statistical Fallacies",
+      "category": "Mathematics & Statistics",
+      "status": "planned"
+    },
+    {
+      "slug": "classical-mechanics",
+      "title": "Classical Mechanics: Motion, Forces, Energy & Momentum",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "electricity-magnetism-circuits-from-first-principles",
+      "title": "Electricity, Magnetism & Circuits from First Principles",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "thermodynamics-entropy-heat-engines",
+      "title": "Thermodynamics, Entropy & Heat Engines",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "quantum-mechanics-intuition",
+      "title": "Quantum Mechanics Intuition: Wavefunctions & Superposition",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "special-general-relativity-explained-clearly",
+      "title": "Special & General Relativity Explained Clearly",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "astronomy-cosmology-the-life-cycle-of-stars",
+      "title": "Astronomy, Cosmology & the Life Cycle of Stars",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "general-chemistry",
+      "title": "General Chemistry: Atoms, Bonding, Reactions & Equilibrium",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "organic-chemistry-foundations",
+      "title": "Organic Chemistry Foundations: Mechanisms & Functional Groups",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "cell-biology-genetics-molecular-machinery",
+      "title": "Cell Biology, Genetics & Molecular Machinery",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "human-anatomy-physiology-essentials",
+      "title": "Human Anatomy & Physiology Essentials",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "neuroscience",
+      "title": "Neuroscience: Neurons, Memory, Sleep & Decision Making",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "evolutionary-biology-natural-selection",
+      "title": "Evolutionary Biology & Natural Selection",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "microbiology-immunology-how-vaccines-work",
+      "title": "Microbiology, Immunology & How Vaccines Work",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "biochemistry",
+      "title": "Biochemistry: Enzymes, Metabolism & ATP",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "electronics-circuit-design-for-makers",
+      "title": "Electronics & Circuit Design for Makers",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "arduino-esp32-embedded-systems-programming",
+      "title": "Arduino, ESP32 & Embedded Systems Programming",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "digital-logic-gates-how-cpus-work",
+      "title": "Digital Logic, Gates & How CPUs Work",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "robotics-foundations",
+      "title": "Robotics Foundations: Kinematics, Sensors & PID Control",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "materials-science",
+      "title": "Materials Science: Metals, Polymers, Ceramics & Semiconductors",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "energy-systems",
+      "title": "Energy Systems: Solar, Nuclear, Batteries & the Power Grid",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "climate-science-earth-systems-modeling",
+      "title": "Climate Science & Earth Systems Modeling",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "geology-plate-tectonics-natural-hazards",
+      "title": "Geology, Plate Tectonics & Natural Hazards",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "environmental-science-ecology",
+      "title": "Environmental Science & Ecology",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "optics-lasers-how-cameras-work",
+      "title": "Optics, Lasers & How Cameras Work",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "acoustics-the-physics-of-sound",
+      "title": "Acoustics & the Physics of Sound",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "fluid-mechanics-aerodynamics-intuition",
+      "title": "Fluid Mechanics & Aerodynamics Intuition",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "structural-engineering",
+      "title": "Structural Engineering: Forces, Trusses & Bridges",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "3d-printing-cad-fundamentals",
+      "title": "3D Printing & CAD Fundamentals",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "biotechnology-crispr-gene-editing-explained",
+      "title": "Biotechnology & CRISPR Gene Editing Explained",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "pharmacology-basics",
+      "title": "Pharmacology Basics: How Drugs Interact with the Body",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "oceanography-marine-ecosystems",
+      "title": "Oceanography & Marine Ecosystems",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "meteorology-how-weather-forecasting-works",
+      "title": "Meteorology & How Weather Forecasting Works",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "the-scientific-method-peer-review-experimental-bias",
+      "title": "The Scientific Method, Peer Review & Experimental Bias",
+      "category": "Science & Engineering",
+      "status": "planned"
+    },
+    {
+      "slug": "ui-ux-design-foundations",
+      "title": "UI/UX Design Foundations: Hierarchy, Grids & Usability",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "figma-mastery",
+      "title": "Figma Mastery: Components, Auto Layout & Design Systems",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "color-theory-contrast-accessible-palettes",
+      "title": "Color Theory, Contrast & Accessible Palettes",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "typography-mastery",
+      "title": "Typography Mastery: Pairing, Scale & Readability",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "product-design",
+      "title": "Product Design: Wireframing, Prototyping & User Testing",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "visual-storytelling-graphic-design-principles",
+      "title": "Visual Storytelling & Graphic Design Principles",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "motion-design-micro-interactions-for-the-web",
+      "title": "Motion Design & Micro-Interactions for the Web",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "logo-design-brand-identity-systems",
+      "title": "Logo Design & Brand Identity Systems",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "photography-fundamentals",
+      "title": "Photography Fundamentals: Exposure, Composition & Light",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "portrait-natural-light-photography",
+      "title": "Portrait & Natural-Light Photography",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "video-editing-pacing-for-youtube-and-documentaries",
+      "title": "Video Editing & Pacing for YouTube and Documentaries",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "cinematography-framing-camera-movement",
+      "title": "Cinematography, Framing & Camera Movement",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "color-grading-fundamentals",
+      "title": "Color Grading Fundamentals",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "audio-production-mixing-podcast-engineering",
+      "title": "Audio Production, Mixing & Podcast Engineering",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "music-theory-from-scratch",
+      "title": "Music Theory from Scratch: Scales, Chords & Progressions",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "songwriting-melody-arrangement",
+      "title": "Songwriting, Melody & Arrangement",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "digital-audio-workstations-beat-production",
+      "title": "Digital Audio Workstations & Beat Production",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "drawing-foundations",
+      "title": "Drawing Foundations: Perspective, Form & Shading",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "digital-illustration-concept-art-basics",
+      "title": "Digital Illustration & Concept Art Basics",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "3d-modeling-rendering-with-blender",
+      "title": "3D Modeling & Rendering with Blender",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "game-design-foundations",
+      "title": "Game Design Foundations: Loops, Balance & Player Psychology",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "shader-generative-art-basics",
+      "title": "Shader & Generative Art Basics",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "creative-writing",
+      "title": "Creative Writing: Plot, Character & Dialogue",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "screenwriting-visual-script-structure",
+      "title": "Screenwriting & Visual Script Structure",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "presentation-slide-deck-design-that-persuades",
+      "title": "Presentation & Slide Deck Design That Persuades",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "data-visualization-design",
+      "title": "Data Visualization Design: Clarity Over Clutter",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "architecture-interior-space-fundamentals",
+      "title": "Architecture & Interior Space Fundamentals",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "industrial-design-ergonomics",
+      "title": "Industrial Design & Ergonomics",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "iconography-svg-craft",
+      "title": "Iconography & SVG Craft",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "print-design-layout-editorial-grids",
+      "title": "Print Design, Layout & Editorial Grids",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "sound-design-for-video-games",
+      "title": "Sound Design for Video & Games",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "building-a-standout-design-portfolio",
+      "title": "Building a Standout Design Portfolio",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "design-critique-cross-functional-collaboration",
+      "title": "Design Critique & Cross-Functional Collaboration",
+      "category": "Design, Creative & Audio/Video",
+      "status": "planned"
+    },
+    {
+      "slug": "spanish-foundations",
+      "title": "Spanish Foundations: Conversation, Grammar & Everyday Fluency",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "intermediate-spanish",
+      "title": "Intermediate Spanish: Past Tenses, Subjunctive & Real Dialogue",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "japanese-foundations",
+      "title": "Japanese Foundations: Hiragana, Katakana & Core Grammar",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "japanese-practical-conversation-essential-kanji",
+      "title": "Japanese Practical Conversation & Essential Kanji",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "french-foundations",
+      "title": "French Foundations: Pronunciation, Structure & Daily Speech",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "german-foundations",
+      "title": "German Foundations: Cases, Word Order & Practical Speaking",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "mandarin-chinese",
+      "title": "Mandarin Chinese: Pinyin, Tones & High-Frequency Characters",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "italian-foundations",
+      "title": "Italian Foundations: Everyday Conversation & Culture",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "portuguese-foundations",
+      "title": "Portuguese Foundations: Brazilian Pronunciation & Fluency",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "korean-foundations",
+      "title": "Korean Foundations: Hangul & Everyday Expressions",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "arabic-foundations",
+      "title": "Arabic Foundations: Script, Sounds & Core Phrases",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "technical-writing-for-engineers",
+      "title": "Technical Writing for Engineers: Docs, RFCs & Clarity",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "clear-business-writing",
+      "title": "Clear Business Writing: Emails, Memos & Executive Summaries",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "persuasive-writing-rhetorical-structure",
+      "title": "Persuasive Writing & Rhetorical Structure",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "academic-research-writing",
+      "title": "Academic & Research Writing: Arguments, Citations & Style",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "grammar-punctuation-sentence-craft",
+      "title": "Grammar, Punctuation & Sentence Craft",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "editing-revising",
+      "title": "Editing & Revising: Cutting Clutter for Maximum Impact",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "journalism-investigative-reporting-basics",
+      "title": "Journalism & Investigative Reporting Basics",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "essay-writing",
+      "title": "Essay Writing: From Thesis to Compelling Narrative",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "grant-proposal-writing-fundamentals",
+      "title": "Grant & Proposal Writing Fundamentals",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "how-to-learn-any-foreign-language-faster-comprehensible-input",
+      "title": "How to Learn Any Foreign Language Faster (Comprehensible Input)",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "phonetics-accent-reduction-principles",
+      "title": "Phonetics & Accent Reduction Principles",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "etymology-greek-latin-roots-for-vocabulary-mastery",
+      "title": "Etymology & Greek/Latin Roots for Vocabulary Mastery",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "storytelling-for-leaders-founders-teachers",
+      "title": "Storytelling for Leaders, Founders & Teachers",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "documentation-systems",
+      "title": "Documentation Systems: Diátaxis & Developer Portals",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "resume-cover-letter-linkedin-writing-workshop",
+      "title": "Resume, Cover Letter & LinkedIn Writing Workshop",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "non-fiction-book-outlining-drafting",
+      "title": "Non-Fiction Book Outlining & Drafting",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "speechwriting-memorable-keynotes",
+      "title": "Speechwriting & Memorable Keynotes",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "translation-principles-cultural-nuance",
+      "title": "Translation Principles & Cultural Nuance",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "speed-reading-active-reading-synthesis",
+      "title": "Speed Reading, Active Reading & Synthesis",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "note-taking-systems",
+      "title": "Note-Taking Systems: Zettelkasten, Cornell & Evergreen Notes",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "critical-reading-argument-analysis",
+      "title": "Critical Reading & Argument Analysis",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "english-as-a-second-language",
+      "title": "English as a Second Language: Natural Idioms & Fluency",
+      "category": "Languages & Writing",
+      "status": "planned"
+    },
+    {
+      "slug": "coding-interview-mastery",
+      "title": "Coding Interview Mastery: Patterns, Complexity & Communication",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "behavioral-interviews",
+      "title": "Behavioral Interviews: STAR Stories & Executive Presence",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "engineering-management",
+      "title": "Engineering Management: 1-on-1s, Feedback & Delegation",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "negotiation-mastery",
+      "title": "Negotiation Mastery: Principled Bargaining & Everyday Deals",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "public-speaking-confident-presentation-skills",
+      "title": "Public Speaking & Confident Presentation Skills",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "deep-work-focus-sustainable-productivity-systems",
+      "title": "Deep Work, Focus & Sustainable Productivity Systems",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "decision-making-under-uncertainty-mental-models",
+      "title": "Decision Making Under Uncertainty & Mental Models",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "critical-thinking-logical-fallacies",
+      "title": "Critical Thinking & Logical Fallacies",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "systems-thinking",
+      "title": "Systems Thinking: Feedback Loops & Unintended Consequences",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "effective-communication-active-listening",
+      "title": "Effective Communication & Active Listening",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "conflict-resolution-difficult-conversations",
+      "title": "Conflict Resolution & Difficult Conversations",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "time-management-energy-prioritization-frameworks",
+      "title": "Time Management, Energy & Prioritization Frameworks",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "career-strategy",
+      "title": "Career Strategy: Positioning, Promotions & Pivoting Fields",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "mentoring-coaching-growing-junior-teammates",
+      "title": "Mentoring, Coaching & Growing Junior Teammates",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "stakeholder-management-influencing-without-authority",
+      "title": "Stakeholder Management & Influencing Without Authority",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "running-high-signal-meetings-async-decisions",
+      "title": "Running High-Signal Meetings & Async Decisions",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "personal-knowledge-management-lifelong-learning",
+      "title": "Personal Knowledge Management & Lifelong Learning",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "building-a-public-proof-of-work-portfolio",
+      "title": "Building a Public Proof-of-Work Portfolio",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "networking-authentically-without-feeling-salesy",
+      "title": "Networking Authentically Without Feeling Salesy",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "strategic-thinking-long-term-planning",
+      "title": "Strategic Thinking & Long-Term Planning",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "emotional-intelligence-eq-at-work",
+      "title": "Emotional Intelligence (EQ) at Work",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "leading-through-organizational-change",
+      "title": "Leading Through Organizational Change",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "cross-cultural-communication-in-global-teams",
+      "title": "Cross-Cultural Communication in Global Teams",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "freelance-client-management-scope-control",
+      "title": "Freelance Client Management & Scope Control",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "board-executive-communication",
+      "title": "Board & Executive Communication",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "interviewing-candidates-effectively",
+      "title": "Interviewing Candidates Effectively",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "burnout-prevention-sustainable-high-performance",
+      "title": "Burnout Prevention & Sustainable High Performance",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "memory-techniques",
+      "title": "Memory Techniques: Spaced Repetition, Memory Palaces & Recall",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "study-skills-exam-strategy-for-high-stakes-tests",
+      "title": "Study Skills & Exam Strategy for High-Stakes Tests",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "first-90-days-in-a-new-role-playbook",
+      "title": "First 90 Days in a New Role Playbook",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "productive-writing-for-remote-teams",
+      "title": "Productive Writing for Remote Teams",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "ethics-in-technology-leadership",
+      "title": "Ethics in Technology & Leadership",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "building-habits-that-actually-stick",
+      "title": "Building Habits That Actually Stick",
+      "category": "Career, Interviews & Leadership",
+      "status": "planned"
+    },
+    {
+      "slug": "evidence-based-strength-training-hypertrophy-science",
+      "title": "Evidence-Based Strength Training & Hypertrophy Science",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "endurance-training",
+      "title": "Endurance Training: Zone 2, VO2 Max & Running Mechanics",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "nutrition-fundamentals",
+      "title": "Nutrition Fundamentals: Macros, Micros & Energy Balance",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "sleep-science",
+      "title": "Sleep Science: Circadian Rhythms & Deep Recovery",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "mobility-joint-health-injury-prevention",
+      "title": "Mobility, Joint Health & Injury Prevention",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "body-composition",
+      "title": "Body Composition: Fat Loss & Muscle Retention Without Myths",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "cardiovascular-health-longevity-biomarkers",
+      "title": "Cardiovascular Health & Longevity Biomarkers",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "stress-physiology-nervous-system-regulation-breathwork",
+      "title": "Stress Physiology, Nervous System Regulation & Breathwork",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "home-bodyweight-workout-programming",
+      "title": "Home & Bodyweight Workout Programming",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "barbell-foundations",
+      "title": "Barbell Foundations: Squat, Hinge, Press & Pull Mechanics",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "hydration-electrolytes-exercise-performance",
+      "title": "Hydration, Electrolytes & Exercise Performance",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "meal-planning-high-protein-everyday-cooking",
+      "title": "Meal Planning & High-Protein Everyday Cooking",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "gut-health-fiber-the-microbiome-explained",
+      "title": "Gut Health, Fiber & the Microbiome Explained",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "reading-nutrition-labels-spotting-diet-marketing-claims",
+      "title": "Reading Nutrition Labels & Spotting Diet Marketing Claims",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "ergonomics-desk-worker-posture-recovery",
+      "title": "Ergonomics & Desk-Worker Posture Recovery",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "sports-psychology",
+      "title": "Sports Psychology: Consistency, Grit & Performance Anxiety",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "metabolic-health-blood-sugar-insulin-sensitivity",
+      "title": "Metabolic Health, Blood Sugar & Insulin Sensitivity",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "aging-well",
+      "title": "Aging Well: Bone Density, Balance & Functional Strength",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "core-stability-lower-back-care-fundamentals",
+      "title": "Core Stability & Lower-Back Care Fundamentals",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "recovery-science",
+      "title": "Recovery Science: Deloads, Soreness & Overtraining",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "supplements-explained",
+      "title": "Supplements Explained: What Has Real Evidence vs Hype",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "walking-neat-daily-movement-architecture",
+      "title": "Walking, NEAT & Daily Movement Architecture",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "kettlebell-training-fundamentals",
+      "title": "Kettlebell Training Fundamentals",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "flexibility-active-stretching-systems",
+      "title": "Flexibility & Active Stretching Systems",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "mental-health-literacy",
+      "title": "Mental Health Literacy: Anxiety, Mood & Evidence-Based Habits",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "mindfulness-attention-training-without-fluff",
+      "title": "Mindfulness & Attention Training Without Fluff",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "caffeine-alcohol-their-real-effects-on-sleep-and-focus",
+      "title": "Caffeine, Alcohol & Their Real Effects on Sleep and Focus",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "plant-forward-balanced-omnivore-nutrition",
+      "title": "Plant-Forward & Balanced Omnivore Nutrition",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "pre-post-workout-fueling-strategies",
+      "title": "Pre- & Post-Workout Fueling Strategies",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "first-aid-cpr-home-emergency-preparedness",
+      "title": "First Aid, CPR & Home Emergency Preparedness",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "vision-hearing-preventive-health-habits",
+      "title": "Vision, Hearing & Preventive Health Habits",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "building-a-realistic-3-day-a-week-fitness-system",
+      "title": "Building a Realistic 3-Day-a-Week Fitness System",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "interpreting-routine-bloodwork-lab-panels-educational",
+      "title": "Interpreting Routine Bloodwork & Lab Panels (Educational)",
+      "category": "Health, Fitness & Nutrition",
+      "status": "planned"
+    },
+    {
+      "slug": "cognitive-psychology",
+      "title": "Cognitive Psychology: Memory, Attention & Perception",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "behavioral-economics-cognitive-biases",
+      "title": "Behavioral Economics & Cognitive Biases",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "stoic-philosophy",
+      "title": "Stoic Philosophy: Practical Resilience from Marcus Aurelius to Seneca",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "introduction-to-ethics",
+      "title": "Introduction to Ethics: Utilitarianism, Deontology & Virtue",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "world-history-overview",
+      "title": "World History Overview: Ancient Civilizations to the Modern Era",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "history-of-science-technology",
+      "title": "History of Science & Technology: From Printing Press to AI",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "history-of-economic-thought",
+      "title": "History of Economic Thought: Smith, Keynes, Hayek & Modern Policy",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "geopolitics-international-relations-fundamentals",
+      "title": "Geopolitics & International Relations Fundamentals",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "social-psychology",
+      "title": "Social Psychology: Persuasion, Conformity & Group Dynamics",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "developmental-psychology",
+      "title": "Developmental Psychology: How Humans Learn Across Life",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "philosophy-of-mind-consciousness",
+      "title": "Philosophy of Mind & Consciousness",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "epistemology",
+      "title": "Epistemology: How Do We Know What Is True?",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "ancient-greece-rome",
+      "title": "Ancient Greece & Rome: Democracy, Law & Legacy",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "the-renaissance-the-scientific-revolution",
+      "title": "The Renaissance & the Scientific Revolution",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "the-industrial-revolution-modern-economic-growth",
+      "title": "The Industrial Revolution & Modern Economic Growth",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "20th-century-world-history",
+      "title": "20th-Century World History: Wars, Cold War & Globalization",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "history-of-computing",
+      "title": "History of Computing: Turing, Transistors & the Internet",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "history-of-money-banking-financial-crises",
+      "title": "History of Money, Banking & Financial Crises",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "eastern-philosophy",
+      "title": "Eastern Philosophy: Taoism, Buddhism & Confucianism",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "existentialism",
+      "title": "Existentialism: Meaning, Freedom & Responsibility",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "political-philosophy",
+      "title": "Political Philosophy: Justice, Liberty & the Social Contract",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "comparative-world-religions-cultural-traditions",
+      "title": "Comparative World Religions & Cultural Traditions",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "positive-psychology-the-science-of-well-being",
+      "title": "Positive Psychology & the Science of Well-Being",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "habit-psychology-behavior-change-science",
+      "title": "Habit Psychology & Behavior Change Science",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "psychology-of-motivation-intrinsic-drive",
+      "title": "Psychology of Motivation & Intrinsic Drive",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "history-of-medicine-public-health-breakthroughs",
+      "title": "History of Medicine & Public Health Breakthroughs",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "anthropology-human-cultural-evolution",
+      "title": "Anthropology & Human Cultural Evolution",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "media-literacy-propaganda-information-ecosystems",
+      "title": "Media Literacy, Propaganda & Information Ecosystems",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "constitutional-law-how-legal-systems-work",
+      "title": "Constitutional Law & How Legal Systems Work",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "art-history",
+      "title": "Art History: Recognizing Movements & Masterworks",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "history-of-architecture-urban-design",
+      "title": "History of Architecture & Urban Design",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "philosophy-of-science",
+      "title": "Philosophy of Science: Popper, Kuhn & Falsifiability",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "environmental-history-human-civilizations",
+      "title": "Environmental History & Human Civilizations",
+      "category": "History, Philosophy & Psychology",
+      "status": "planned"
+    },
+    {
+      "slug": "culinary-science",
+      "title": "Culinary Science: Heat, Salt, Acid, Fat & Flavor",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "knife-skills-kitchen-setup-weeknight-cooking-mastery",
+      "title": "Knife Skills, Kitchen Setup & Weeknight Cooking Mastery",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "bread-baking-sourdough-fermentation-from-scratch",
+      "title": "Bread Baking & Sourdough Fermentation from Scratch",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "coffee-brewing-science",
+      "title": "Coffee Brewing Science: Grind, Extraction & Espresso",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "woodworking-fundamentals",
+      "title": "Woodworking Fundamentals: Joinery, Tools & Safety",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "home-maintenance-diy-repairs-every-adult-should-know",
+      "title": "Home Maintenance & DIY Repairs Every Adult Should Know",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "basic-automotive-maintenance-how-cars-work",
+      "title": "Basic Automotive Maintenance & How Cars Work",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "personal-cybersecurity-digital-privacy-for-everyday-life",
+      "title": "Personal Cybersecurity & Digital Privacy for Everyday Life",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "gardening-soil-health-growing-your-own-food",
+      "title": "Gardening, Soil Health & Growing Your Own Food",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "houseplant-care-indoor-gardening",
+      "title": "Houseplant Care & Indoor Gardening",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "personal-organization-minimalist-systems",
+      "title": "Personal Organization & Minimalist Systems",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "smart-travel-planning-points-packing-light",
+      "title": "Smart Travel Planning, Points & Packing Light",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "sewing-mending-garment-care-basics",
+      "title": "Sewing, Mending & Garment Care Basics",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "home-electrical-plumbing-safety-fundamentals",
+      "title": "Home Electrical & Plumbing Safety Fundamentals",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "emergency-preparedness-72-hour-readiness-kits",
+      "title": "Emergency Preparedness & 72-Hour Readiness Kits",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "survival-wilderness-navigation-basics",
+      "title": "Survival & Wilderness Navigation Basics",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "cycling-maintenance-repair-fundamentals",
+      "title": "Cycling Maintenance & Repair Fundamentals",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "home-espresso-tea-craft",
+      "title": "Home Espresso & Tea Craft",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "fermentation",
+      "title": "Fermentation: Pickles, Kimchi, Yogurt & Kombucha",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "grilling-smoking-outdoor-cooking",
+      "title": "Grilling, Smoking & Outdoor Cooking",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "chess-strategy",
+      "title": "Chess Strategy: Openings, Tactics & Endgames",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "poker-math-expected-value-decision-making",
+      "title": "Poker Math & Expected-Value Decision Making",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "dog-training-canine-behavior-foundations",
+      "title": "Dog Training & Canine Behavior Foundations",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "parenting-science",
+      "title": "Parenting Science: Communication, Boundaries & Learning",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "sustainable-living-home-energy-efficiency",
+      "title": "Sustainable Living & Home Energy Efficiency",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "smart-home-automation-with-home-assistant",
+      "title": "Smart Home Automation with Home Assistant",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "3d-printing-practical-parts-for-around-the-house",
+      "title": "3D Printing Practical Parts for Around the House",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "soldering-basic-electronics-repair",
+      "title": "Soldering & Basic Electronics Repair",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "interior-lighting-acoustics-home-office-setup",
+      "title": "Interior Lighting, Acoustics & Home Office Setup",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "hosting-hospitality-cooking-for-groups",
+      "title": "Hosting, Hospitality & Cooking for Groups",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "map-reading-compass-outdoor-safety",
+      "title": "Map Reading, Compass & Outdoor Safety",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "consumer-law",
+      "title": "Consumer Law: Warranties, Contracts & Avoiding Bad Deals",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "car-buying-leasing-math-without-getting-ripped-off",
+      "title": "Car Buying & Leasing Math Without Getting Ripped Off",
+      "category": "Practical Life & Craft",
+      "status": "planned"
+    },
+    {
+      "slug": "aws-solutions-architect-associate-saa-c03-prep",
+      "title": "AWS Solutions Architect Associate (SAA-C03) Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "aws-cloud-practitioner-clf-c02-complete-prep",
+      "title": "AWS Cloud Practitioner (CLF-C02) Complete Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "azure-fundamentals-az-900-complete-study-guide",
+      "title": "Azure Fundamentals (AZ-900) Complete Study Guide",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "google-cloud-associate-cloud-engineer-prep",
+      "title": "Google Cloud Associate Cloud Engineer Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "kubernetes-administrator-cka-exam-prep",
+      "title": "Kubernetes Administrator (CKA) Exam Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "hashicorp-terraform-associate-exam-prep",
+      "title": "HashiCorp Terraform Associate Exam Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "linux-professional-institute-lpic-1-prep",
+      "title": "Linux Professional Institute (LPIC-1) Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "comptia-a-core-hardware-os-prep",
+      "title": "CompTIA A+ Core Hardware & OS Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "cisco-ccna-networking-routing-prep",
+      "title": "Cisco CCNA Networking & Routing Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "certified-information-systems-security-professional-cissp-foundations",
+      "title": "Certified Information Systems Security Professional (CISSP) Foundations",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "project-management-professional-pmp-exam-prep",
+      "title": "Project Management Professional (PMP) Exam Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "certified-scrummaster-csm-agile-exam-prep",
+      "title": "Certified ScrumMaster (CSM) & Agile Exam Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "cfa-level-i-foundations",
+      "title": "CFA Level I Foundations: Ethics, Quant & Financial Reporting",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "cpa-foundations",
+      "title": "CPA Foundations: Financial Accounting & Auditing Core",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "sie-securities-industry-essentials-exam-prep",
+      "title": "SIE (Securities Industry Essentials) Exam Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "real-estate-licensing-core-principles",
+      "title": "Real Estate Licensing Core Principles",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "gre-quantitative-verbal-reasoning-strategy",
+      "title": "GRE Quantitative & Verbal Reasoning Strategy",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "gmat-focus-edition",
+      "title": "GMAT Focus Edition: Quant, Verbal & Data Insights",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "lsat-logical-reasoning-reading-comprehension",
+      "title": "LSAT Logical Reasoning & Reading Comprehension",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "sat-math-reading-writing-mastery",
+      "title": "SAT Math & Reading/Writing Mastery",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "mcat-biology-biochemistry-reasoning-foundations",
+      "title": "MCAT Biology, Biochemistry & Reasoning Foundations",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "ap-computer-science-a-java-complete-prep",
+      "title": "AP Computer Science A (Java) Complete Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "ap-calculus-ab-complete-prep",
+      "title": "AP Calculus AB Complete Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "ap-statistics-complete-prep",
+      "title": "AP Statistics Complete Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "ap-physics-1-complete-prep",
+      "title": "AP Physics 1 Complete Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "ap-economics-micro-macro-complete-prep",
+      "title": "AP Economics (Micro & Macro) Complete Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "faa-part-107-commercial-drone-pilot-prep",
+      "title": "FAA Part 107 Commercial Drone Pilot Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "amateur-radio-ham-technician-license-prep",
+      "title": "Amateur Radio (Ham) Technician License Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "six-sigma-green-belt-process-improvement-prep",
+      "title": "Six Sigma Green Belt Process Improvement Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "itil-4-foundation-service-management-prep",
+      "title": "ITIL 4 Foundation Service Management Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "sql-data-analytics-technical-assessment-prep",
+      "title": "SQL & Data Analytics Technical Assessment Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "system-design-architecture-interview-bootcamp",
+      "title": "System Design & Architecture Interview Bootcamp",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "us-civics-constitution-naturalization-prep",
+      "title": "US Civics, Constitution & Naturalization Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "docker-certified-associate-dca-exam-prep",
+      "title": "Docker Certified Associate (DCA) Exam Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "github-foundations-actions-certification-prep",
+      "title": "GitHub Foundations & Actions Certification Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "certified-kubernetes-security-specialist-cks-prep",
+      "title": "Certified Kubernetes Security Specialist (CKS) Prep",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    },
+    {
+      "slug": "comptia-linux-complete-study-guide",
+      "title": "CompTIA Linux+ Complete Study Guide",
+      "category": "Certifications & Exam Prep",
+      "status": "planned"
+    }
+  ]
+}

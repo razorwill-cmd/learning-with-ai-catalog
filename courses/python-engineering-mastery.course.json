@@ -1,0 +1,1600 @@
+{
+  "format": "learning-with-ai-course",
+  "version": 1,
+  "exportedAt": "2026-12-04T00:40:00.000Z",
+  "meta": {
+    "id": "python-engineering-mastery",
+    "category": "Software Engineering & Web Dev",
+    "level": "Beginner to Advanced",
+    "hours": 14,
+    "featured": true,
+    "tags": [
+      "python",
+      "programming",
+      "algorithms",
+      "backend",
+      "testing"
+    ],
+    "summary": "Master Python from first principles to clean, tested, production-grade software with runnable browser labs, visual architecture diagrams, quizzes, and hands-on module projects."
+  },
+  "course": {
+    "topic": "Python Engineering Mastery",
+    "title": "Python Engineering Mastery: From First Principles to Production",
+    "chatPersona": "A senior staff Python engineer who teaches with crystal-clear mental models, idiomatic Pythonic patterns, and practical debugging insight.",
+    "preferences": {
+      "level": "some",
+      "minutes": "20",
+      "goal": "Write clean, reliable, production-grade Python software"
+    },
+    "useSources": false,
+    "autoWrite": false,
+    "modules": [
+      {
+        "title": "Python's Execution Model & Core Data Structures",
+        "description": "Build a rock-solid mental model of how Python stores objects in memory, binds names, and powers lists, tuples, dictionaries, sets, and lazy generator pipelines.",
+        "lessons": [
+          {
+            "title": "Objects, Names, Mutability, and Memory References",
+            "description": "Understand how Python variables bind to heap objects, why aliasing causes subtle bugs, and how mutability governs copying and function defaults.",
+            "concepts": [
+              "Name Binding",
+              "Object Identity (id & is)",
+              "Mutability vs Immutability",
+              "Shallow vs Deep Copy",
+              "Mutable Default Argument Trap"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Variables Are Labels, Not Boxes",
+                "content": "In languages like C, a variable is a fixed box in memory that holds bytes directly. Python uses a fundamentally different model: every value—whether an integer, a string, a list, or even a function—is a heap-allocated object with a type, a value, and a unique identity (`id()`). A variable name is simply a label bound to a reference pointing at that object.\n\nThis single mental model explains almost every surprising behavior beginners encounter. When you write `b = a`, Python does not copy the underlying object; it binds a second name `b` to the exact same object in memory. If the object is immutable (such as `int`, `str`, or `tuple`), sharing a reference is completely safe because neither name can alter the object in place—rebinding `b = b + 1` simply points `b` at a brand-new integer object. If the object is mutable (such as `list`, `dict`, or `set`), mutating it through `b` immediately changes what `a` observes."
+              },
+              {
+                "type": "diagram",
+                "header": "Aliasing vs Rebinding in Memory",
+                "caption": "Aliasing shares one mutable list between two names, while deepcopy allocates independent objects.",
+                "content": "flowchart LR\n    A[\"Name: team_a\"] --> L1[\"List Object (id: 0x101) ['Ada', 'Linus']\"]\n    B[\"Name: team_b (alias)\"] --> L1\n    C[\"Name: team_c (deepcopy)\"] --> L2[\"List Object (id: 0x209) ['Ada', 'Linus']\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Identity vs Equality, Copying, and Default Arguments",
+                "content": "Always distinguish between `==` (value equality, calling `__eq__`) and `is` (object identity, comparing memory addresses). Use `is` and `is not` exclusively for singletons like `None`, `True`, and `False`—never rely on small-integer or string interning for equality checks.\n\nWhen copying nested mutable structures, remember that `list.copy()` or slicing (`items[:]`) performs a *shallow copy*: it creates a new outer container, but the inner elements are still shared references. Use `copy.deepcopy()` when nested structures must be completely isolated.\n\nFinally, default argument expressions in `def func(items=[]):` are evaluated **once** at function definition time, not on each call. Mutating that default list leaks state across calls. The idiomatic Python pattern is to use `None` as a sentinel and allocate a fresh container inside the function body."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Aliasing, Deep Copies, and Safe Default Arguments",
+                "language": "python",
+                "content": "import copy\n\n# 1. Aliasing vs shallow copy vs deep copy\noriginal = [[\"auth\", \"read\"], [\"billing\", \"write\"]]\nalias = original\nshallow = original.copy()\ndeep = copy.deepcopy(original)\n\nalias[0].append(\"admin\")\nprint(\"Original after alias mutation:\", original)\nprint(\"Shallow copy also sees inner mutation:\", shallow)\nprint(\"Deep copy remains isolated:\", deep)\nprint(\"original is alias:\", original is alias)\nprint(\"original is shallow:\", original is shallow)\n\n# 2. Mutable default trap vs safe sentinel pattern\ndef record_event_safe(event, log=None):\n    if log is None:\n        log = []\n    log.append(event)\n    return log\n\nfirst = record_event_safe(\"login\")\nsecond = record_event_safe(\"checkout\")\nprint(\"First call log:\", first)\nprint(\"Second call log (isolated):\", second)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Suppose `grid = [[0] * 3] * 3` and you execute `grid[0][1] = 9`. What does `grid` contain afterward, and how should you construct an independent 3x3 grid instead?"
+              },
+              {
+                "type": "exercise",
+                "question": "Explain why `a = 1000; b = 1000; a is b` can evaluate to `False` while `a == b` is always `True`. When is `is` the right operator to use?"
+              }
+            ]
+          },
+          {
+            "title": "Sequences, Slicing, and Memory-Efficient Iteration",
+            "description": "Master Python lists, tuples, slicing mechanics, extended unpacking, and collections.deque for fast sequence manipulation.",
+            "concepts": [
+              "Dynamic Arrays (list)",
+              "Tuple as Record",
+              "Slice Objects & Strides",
+              "Extended Unpacking",
+              "collections.deque"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Lists vs Tuples: Not Just Mutability",
+                "content": "Under the hood, a CPython `list` is a dynamic array of pointers to Python objects. Appending to the end (`list.append`) is amortized O(1) because Python overallocates extra slots whenever it resizes. However, inserting or popping from the front (`list.insert(0, x)` or `list.pop(0)`) is O(n) because every remaining pointer must be shifted one slot in memory.\n\nA `tuple` is not merely a 'read-only list'. Idiomatically, lists represent homogeneous collections of variable length (like a stream of orders), whereas tuples represent fixed-structure records where position carries meaning (like `(latitude, longitude)` or `(status_code, payload)`). Because tuples are immutable and fixed-size, they have a smaller memory footprint and can be hashed as dictionary keys when all their elements are hashable."
+              },
+              {
+                "type": "diagram",
+                "header": "Choosing the Right Sequence Container",
+                "caption": "Match your access and mutation pattern to the sequence structure with optimal complexity.",
+                "content": "flowchart TD\n    Q1[\"Need to mutate elements?\"] -->|No| T[\"tuple / NamedTuple (compact, hashable)\"]\n    Q1 -->|Yes| Q2[\"Frequent push/pop at BOTH ends?\"]\n    Q2 -->|Yes| D[\"collections.deque (O(1) both ends)\"]\n    Q2 -->|No| L[\"list (O(1) index & append)\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Expressive Slicing and Unpacking",
+                "content": "Python's slicing syntax `seq[start:stop:step]` uses half-open intervals `[start, stop)`. This convention is deliberately chosen so that `len(seq[a:b]) == b - a` and `seq[:k] + seq[k:] == seq` without off-by-one arithmetic. Named `slice` objects (such as `HEADER = slice(0, 4)`) make fixed-width parsing self-documenting.\n\nExtended iterable unpacking (`first, *middle, last = records`) eliminates brittle indexing and works on any iterable, including generators. When you need a bounded sliding window or FIFO queue, reach for `collections.deque(maxlen=N)` rather than slicing a list repeatedly."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Unpacking, Named Slices, and Bounded Deques",
+                "language": "python",
+                "content": "from collections import deque\n\n# 1. Extended unpacking on structured records\nevents = [\n    (\"2026-12-01\", \"deploy\", \"api-v1\", \"us-east\"),\n    (\"2026-12-02\", \"scale\", \"worker\", \"eu-west\", \"autoscale\"),\n]\nfor timestamp, action, *details in events:\n    print(f\"{timestamp} | {action:<8} | details={details}\")\n\n# 2. Named slice objects for clean fixed-width parsing\nSKU = slice(0, 6)\nQTY = slice(6, 10)\nline = \"PY10420025\"\nprint(\"Parsed SKU:\", line[SKU], \"Qty:\", int(line[QTY]))\n\n# 3. O(1) sliding window with deque(maxlen=3)\nrecent_latencies = deque(maxlen=3)\nfor ms in [120, 95, 110, 88, 102]:\n    recent_latencies.append(ms)\n    avg = sum(recent_latencies) / len(recent_latencies)\n    print(f\"Window={list(recent_latencies)} -> moving avg={avg:.1f}ms\")\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Write a one-line expression using slicing to reverse a string, and explain why `list.reverse()` returns `None` while `reversed(seq)` returns an iterator."
+              },
+              {
+                "type": "exercise",
+                "question": "You need to process a queue of 500,000 incoming job IDs in FIFO order. Compare the time complexity of `list.pop(0)` versus `collections.deque.popleft()`."
+              }
+            ]
+          },
+          {
+            "title": "Hash Tables, Dictionaries, and Sets Under the Hood",
+            "description": "Learn how CPython's compact hash tables deliver O(1) lookups, how hashability works, and how defaultdict, Counter, and sets simplify data transformations.",
+            "concepts": [
+              "Hash Function & Hashability",
+              "Open Addressing",
+              "Insertion-Ordered Dicts",
+              "defaultdict & Counter",
+              "Set Algebra Operations"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "How Dictionaries Achieve O(1) Average Lookup",
+                "content": "Dictionaries (`dict`) and sets (`set`) are the workhorses of idiomatic Python. Both are backed by hash tables using open addressing. When you look up `d[key]`, Python computes `hash(key)`, masks it to find a bucket index in a compact index table, and checks the stored entry. If two keys collide at the same bucket, Python probes a deterministic sequence of alternate slots until it finds a matching key (`hash` matches AND `key == stored_key`) or an empty slot.\n\nSince Python 3.7, `dict` is guaranteed by the language specification to preserve insertion order, enabled by a split compact table design that also reduced dictionary memory overhead significantly. For an object to be used as a dict key or set member, it must be *hashable*: its `__hash__` value must never change during its lifetime, and equal objects must produce equal hashes (`a == b` implies `hash(a) == hash(b)`)."
+              },
+              {
+                "type": "diagram",
+                "header": "Hash Table Lookup Pipeline",
+                "caption": "CPython maps a key to a compact indices table and verifies equality to resolve collisions.",
+                "content": "flowchart LR\n    K[\"Key: 'user_42'\"] --> H[\"hash(key)\"]\n    H --> M[\"Mask to bucket index\"]\n    M --> E[\"Compact Entries Array (hash, key, value)\"]\n    E -->|\"hash & key match\"| V[\"Return Value O(1)\"]\n    E -->|\"collision\"| P[\"Probe next slot\"]\n    P --> E\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Idiomatic Patterns: defaultdict, Counter, and Set Algebra",
+                "content": "Instead of writing verbose `if key not in d: d[key] = []` boilerplate, use `collections.defaultdict(list)` for grouping and `collections.Counter` for frequency counting. `dict.get(key, default)` is ideal for safe reads, while the merge operator `merged = defaults | overrides` (Python 3.9+) cleanly combines configurations without mutating the originals.\n\nSets express membership and relational logic directly: intersection (`&`), union (`|`), difference (`-`), and symmetric difference (`^`). Replacing nested `for` loops with set operations frequently turns O(n*m) code into O(n + m) code that is also far easier to read."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Grouping, Counting, Merging, and Set Algebra",
+                "language": "python",
+                "content": "from collections import Counter, defaultdict\n\norders = [\n    (\"alice\", \"book\"),\n    (\"bob\", \"keyboard\"),\n    (\"alice\", \"cable\"),\n    (\"alice\", \"book\"),\n    (\"carol\", \"keyboard\"),\n]\n\n# 1. Group items by customer\nby_customer = defaultdict(list)\nfor customer, item in orders:\n    by_customer[customer].append(item)\nprint(\"Grouped:\", dict(by_customer))\n\n# 2. Frequency count with Counter\nitem_counts = Counter(item for _, item in orders)\nprint(\"Top 2 items:\", item_counts.most_common(2))\n\n# 3. Set algebra for permissions audit\nrequired = {\"read\", \"write\", \"audit\"}\ngranted = {\"read\", \"write\", \"export\"}\nprint(\"Missing permissions:\", required - granted)\nprint(\"Extra permissions:\", granted - required)\nprint(\"Shared permissions:\", required & granted)\n\n# 4. Non-mutating dictionary merge\ndefaults = {\"timeout\": 30, \"retries\": 3}\noverrides = {\"retries\": 5, \"region\": \"us-west\"}\nconfig = defaults | overrides\nprint(\"Merged config:\", config)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why does Python raise `TypeError: unhashable type: 'list'` if you use a list as a dictionary key, and what happens if you put a list inside a tuple and try to hash that tuple?"
+              },
+              {
+                "type": "exercise",
+                "question": "Given two lists of user IDs (`active_users` and `paid_users`), write a concise set-based solution to find: (a) active paid users, and (b) paid users who are currently inactive."
+              }
+            ]
+          },
+          {
+            "title": "Comprehensions, Generators, and Lazy Evaluation",
+            "description": "Write expressive comprehensions and build constant-memory streaming pipelines with generators, yield from, and itertools.",
+            "concepts": [
+              "List/Dict/Set Comprehensions",
+              "Iterator Protocol (__iter__ & __next__)",
+              "Generator Functions (yield)",
+              "Lazy Streaming Pipelines",
+              "itertools Composition"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Comprehensions: Clarity with Discipline",
+                "content": "List, dictionary, and set comprehensions provide a concise, readable way to transform and filter collections in a single expression. They are also slightly faster than equivalent `for` loops with `.append()` because CPython executes a dedicated `LIST_APPEND` bytecode instruction without repeated attribute lookups.\n\nHowever, readability always wins over cleverness. A strong engineering rule of thumb: if a comprehension has more than two `for`/`if` clauses or spans multiple nested levels, rewrite it as a standard `for` loop or a helper generator function. Never use a comprehension solely for side effects like printing or mutating external state."
+              },
+              {
+                "type": "diagram",
+                "header": "Eager Lists vs Lazy Generator Pipelines",
+                "caption": "Generators stream one item at a time in O(1) memory instead of materializing intermediate lists.",
+                "content": "flowchart LR\n    S[\"Source Stream (1M lines)\"] --> G1[\"parse_line() generator\"]\n    G1 -->|\"yield 1 record\"| G2[\"filter_errors() generator\"]\n    G2 -->|\"yield 1 match\"| G3[\"itertools.islice(..., 5)\"]\n    G3 --> OUT[\"Final 5 Results (O(1) RAM)\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Generators and the Iterator Protocol",
+                "content": "Any function containing `yield` becomes a *generator function*. Calling it does not execute the body immediately; instead, it returns a generator object that implements the iterator protocol (`__iter__` and `__next__`). Each time `next()` is called, execution resumes right where it left off, preserving all local variables until the next `yield`.\n\nBy chaining generators together, you can process multi-gigabyte log files or infinite data streams in constant memory. Remember one key caveat: generators are single-pass. Once exhausted, iterating over them again yields nothing. If you need multiple passes, either recreate the generator or materialize a concrete container."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Constant-Memory Generator Pipeline & Memory Comparison",
+                "language": "python",
+                "content": "import itertools\nimport sys\n\n# 1. Memory footprint: list comprehension vs generator expression\neager = [x * x for x in range(10_000)]\nlazy = (x * x for x in range(10_000))\nprint(f\"Eager list size: {sys.getsizeof(eager):,} bytes\")\nprint(f\"Lazy generator size: {sys.getsizeof(lazy):,} bytes\")\n\n# 2. Composable lazy log-processing pipeline\nraw_logs = [\n    \"INFO auth login_ok user=1\",\n    \"ERROR db timeout ms=512\",\n    \"WARN cache miss key=profile\",\n    \"ERROR api rate_limit user=9\",\n    \"ERROR db deadlock tx=44\",\n]\n\ndef parse_logs(lines):\n    for line in lines:\n        level, service, detail, meta = line.split()\n        yield {\"level\": level, \"service\": service, \"detail\": detail, \"meta\": meta}\n\ndef only_errors(records):\n    for rec in records:\n        if rec[\"level\"] == \"ERROR\":\n            yield rec\n\npipeline = only_errors(parse_logs(raw_logs))\nfirst_two_errors = list(itertools.islice(pipeline, 2))\nprint(\"First two errors:\", first_two_errors)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Write a generator function `chunked(iterable, size)` that yields lists of length `size` (with the final chunk possibly smaller) without loading the entire iterable into memory."
+              },
+              {
+                "type": "exercise",
+                "question": "What happens if you pass a generator object `g` to `sum(g)` and then immediately call `max(g)`? Explain why and how to handle needing both metrics in one pass."
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "Why is `def add_tag(tag, tags=[]):` considered a bug in Python?",
+            "options": [
+              "Lists cannot be passed as arguments to functions.",
+              "The default list is created once at function definition time and shared across all calls that omit `tags`.",
+              "Python raises a SyntaxError when a mutable literal is used as a default value.",
+              "The default list is recreated on every call, causing excessive garbage collection."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Default argument expressions are evaluated once when `def` executes. Mutating that default object leaks state into subsequent calls; use `tags=None` instead."
+          },
+          {
+            "question": "Which operation has O(n) time complexity on a Python `list` of length `n`?",
+            "options": [
+              "Accessing `items[i]` by index",
+              "Appending to the end with `items.append(x)` (amortized)",
+              "Removing from the front with `items.pop(0)`",
+              "Checking `len(items)`"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "CPython lists are dynamic arrays; popping index 0 requires shifting all remaining n-1 pointers left. Use `collections.deque.popleft()` for O(1) front removals."
+          },
+          {
+            "question": "What is required for a custom object to be safely used as a dictionary key?",
+            "options": [
+              "It must inherit from `tuple`.",
+              "It must implement `__lt__` and `__gt__`.",
+              "Its `__hash__` must remain stable over its lifetime and agree with `__eq__`.",
+              "It must be smaller than 64 bytes in memory."
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Hash tables require that if `a == b`, then `hash(a) == hash(b)`, and that the hash never changes while the object is stored in the table."
+          },
+          {
+            "question": "What does `copy.copy(nested_list)` do when `nested_list = [[1, 2], [3, 4]]`?",
+            "options": [
+              "Creates a new outer list and recursively copies all inner lists.",
+              "Creates a new outer list whose elements still reference the exact same inner lists.",
+              "Returns the exact same outer list reference without allocating anything.",
+              "Converts all inner lists into immutable tuples."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "`copy.copy()` performs a shallow copy: the outer container is new, but nested mutable objects remain shared unless you use `copy.deepcopy()`."
+          },
+          {
+            "question": "What is the primary advantage of chaining generator functions over chaining list comprehensions for a 10 GB log file?",
+            "options": [
+              "Generators automatically run across multiple CPU cores.",
+              "Generators allow random index access like `gen[500]`.",
+              "Generators process one item at a time in O(1) memory instead of materializing intermediate lists.",
+              "Generators can be iterated an unlimited number of times without recreating them."
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Generators evaluate lazily on demand, avoiding huge intermediate allocations in RAM, though they are single-pass iterators."
+          }
+        ],
+        "project": {
+          "title": "Streaming Log Analytics Engine",
+          "brief": "Build a memory-efficient Python analytics module that ingests raw application log lines via a lazy generator pipeline, aggregates error frequencies by service, detects unique affected users via sets, and reports rolling latency averages using a bounded deque.",
+          "steps": [
+            "Implement a generator `parse_log_stream(lines)` that yields structured dictionaries without loading all lines into memory.",
+            "Add composable filter generators for severity levels and service names.",
+            "Aggregate counts per `(service, error_code)` with `collections.Counter` and group affected user IDs per service with `defaultdict(set)`.",
+            "Track the moving average of the last N request latencies using `collections.deque(maxlen=N)`.",
+            "Write a driver script that runs the pipeline on a synthetic 10,000-line log generator and prints a clean summary report."
+          ],
+          "deliverable": "A self-contained Python module `log_analytics.py` with a runnable CLI/demo summary report.",
+          "criteria": [
+            "Pipeline processes records lazily using generators without materializing the full raw dataset.",
+            "Uses `Counter`, `defaultdict`, `set`, and `deque(maxlen=...)` idiomatically with zero O(n) front-pop operations.",
+            "Handles malformed log lines gracefully without crashing the stream.",
+            "Avoids mutable default arguments and aliasing bugs across all helper functions."
+          ]
+        }
+      },
+      {
+        "title": "Functions, Closures, Decorators, and Functional Patterns",
+        "description": "Leverage Python's first-class functions, lexical closures, composable decorators, and context managers to eliminate boilerplate and manage resources deterministically.",
+        "lessons": [
+          {
+            "title": "First-Class Functions, Scopes, and LEGB Resolution",
+            "description": "Design clean function APIs with positional-only and keyword-only parameters, dispatch tables, and a clear understanding of Python's LEGB scope resolution.",
+            "concepts": [
+              "First-Class Functions",
+              "LEGB Scope Rule",
+              "Positional-Only (/) & Keyword-Only (*)",
+              "*args and **kwargs",
+              "nonlocal vs global"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Functions Are Objects",
+                "content": "In Python, `def` is an executable statement that creates a function object and binds it to a name. Because functions are first-class objects, you can store them in dictionaries (dispatch tables), pass them as callbacks, inspect their attributes (`__name__`, `__doc__`, `__annotations__`), and return them from other functions.\n\nWhenever Python evaluates a bare name inside a function, it resolves it using the **LEGB** rule: **L**ocal (inside the current function), **E**nclosing (any outer nested functions), **G**lobal (module level), and **B**uilt-in (`len`, `sum`, `Exception`). Crucially, if a function assigns to a name anywhere in its body, Python classifies that name as local for the entire function—which is why reading a global variable and then assigning to it without `global` triggers `UnboundLocalError`."
+              },
+              {
+                "type": "diagram",
+                "header": "Python LEGB Name Lookup Order",
+                "caption": "Python searches scopes from innermost to outermost before raising NameError.",
+                "content": "flowchart TD\n    L[\"1. Local Scope (current function)\"] -->|\"not found\"| E[\"2. Enclosing Scope (outer functions)\"]\n    E -->|\"not found\"| G[\"3. Global Scope (module namespace)\"]\n    G -->|\"not found\"| B[\"4. Built-in Scope (builtins module)\"]\n    B -->|\"not found\"| ERR[\"Raise NameError\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Designing Self-Documenting Signatures",
+                "content": "Great Python libraries make misuse difficult through thoughtful function signatures. Placing `*` in a parameter list forces all subsequent parameters to be passed by keyword (`def send_email(to, subject, *, timeout=10, retry=True)`). This makes call sites immediately readable—`send_email(u, s, timeout=5, retry=False)` instead of mysterious positional booleans.\n\nConversely, `/` marks preceding parameters as positional-only, preventing callers from coupling to internal parameter names when they are irrelevant. Replacing long `if/elif` chains with a dictionary mapping command names to functions produces cleaner, O(1) extensible dispatch."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Keyword-Only APIs and Function Dispatch Tables",
+                "language": "python",
+                "content": "# 1. Positional-only (/) and keyword-only (*) parameters\ndef format_price(amount, /, *, currency=\"USD\", show_code=True):\n    symbol = {\"USD\": \"$\", \"EUR\": \"€\", \"GBP\": \"£\"}.get(currency, \"\")\n    suffix = f\" {currency}\" if show_code else \"\"\n    return f\"{symbol}{amount:,.2f}{suffix}\"\n\nprint(format_price(1499.5, currency=\"USD\"))\nprint(format_price(89.9, currency=\"EUR\", show_code=False))\n\n# 2. Dispatch table replacing long if/elif branches\ndef op_upper(text): return text.upper()\ndef op_strip(text): return text.strip()\ndef op_slug(text): return \"-\".join(text.strip().lower().split())\n\nTRANSFORMS = {\n    \"upper\": op_upper,\n    \"strip\": op_strip,\n    \"slug\": op_slug,\n}\n\ndef apply_pipeline(text, steps):\n    for step in steps:\n        text = TRANSFORMS[step](text)\n    return text\n\nprint(\"Pipeline result:\", apply_pipeline(\"  Python Engineering Mastery  \", [\"strip\", \"slug\"]))\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why does `x = 10; def f(): print(x); x = 20` raise `UnboundLocalError` on `print(x)` even though `x` is defined globally?"
+              },
+              {
+                "type": "exercise",
+                "question": "Refactor `def create_user(name, email, is_admin, send_welcome, dry_run)` to use keyword-only arguments for the boolean flags so call sites are self-documenting."
+              }
+            ]
+          },
+          {
+            "title": "Closures, Late Binding, and Partial Application",
+            "description": "Capture enclosing state cleanly with lexical closures, avoid the classic loop late-binding trap, and specialize functions with functools.partial.",
+            "concepts": [
+              "Lexical Closure",
+              "Cell Objects (__closure__)",
+              "Late Binding Trap",
+              "nonlocal State",
+              "functools.partial"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "How Closures Remember Enclosing State",
+                "content": "A *closure* occurs when a nested function references variables from an enclosing function's scope and continues to access them even after the outer function has returned. Python achieves this by storing those shared free variables in special *cell objects* attached to the inner function's `__closure__` attribute.\n\nClosures are a lightweight alternative to single-method classes when you want to bundle a small piece of configuration or state (such as a running counter, a rate limiter, or a tax calculator) with a callable. If the inner function needs to rebind an enclosing immutable variable, declare it with `nonlocal`."
+              },
+              {
+                "type": "diagram",
+                "header": "Closure Cell Reference Structure",
+                "caption": "The inner function retains a reference to cell objects even after the outer frame exits.",
+                "content": "flowchart LR\n    Outer[\"make_multiplier(factor=3) returns\"] -.->|\"frame destroyed\"| X[\" \"]\n    Fn[\"triple = inner function\"] --> Cell[\"Cell Object: factor -> 3\"]\n    Fn -->|\"triple(10)\"| Res[\"Returns 30\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "The Late Binding Trap and functools.partial",
+                "content": "Python closures bind variables *by name*, not by value at creation time. When you create functions inside a `for` loop—such as `[lambda x: x + i for i in range(3)]`—every lambda looks up the *same* cell for `i` when called, so all of them see the loop's final value (`2`).\n\nThere are two clean fixes: bind the current value explicitly via a default argument (`lambda x, offset=i: x + offset`), or use `functools.partial(fn, i)` which eagerly freezes positional or keyword arguments into a new callable with clean introspection."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Stateful Closures, Late-Binding Fix, and partial",
+                "language": "python",
+                "content": "from functools import partial\n\n# 1. Stateful closure using nonlocal\ndef make_counter(start=0):\n    count = start\n    def increment(step=1):\n        nonlocal count\n        count += step\n        return count\n    return increment\n\nclicks = make_counter(10)\nprint(\"Counter calls:\", clicks(), clicks(5), clicks())\n\n# 2. Late-binding trap vs fixed capture\nbuggy = [lambda x: x + i for i in range(3)]\nfixed = [lambda x, offset=i: x + offset for i in range(3)]\nprint(\"Buggy late-binding outputs:\", [fn(10) for fn in buggy])\nprint(\"Fixed eager-binding outputs:\", [fn(10) for fn in fixed])\n\n# 3. Clean specialization with functools.partial\ndef power(base, exponent):\n    return base ** exponent\n\nsquare = partial(power, exponent=2)\ncube = partial(power, exponent=3)\nprint(\"square(6) =\", square(6), \"cube(4) =\", cube(4))\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Write a closure `make_moving_average()` that accepts one numeric sample per call and returns the running average of all samples seen so far."
+              },
+              {
+                "type": "exercise",
+                "question": "When would you choose `functools.partial` over a `lambda` expression in a production codebase?"
+              }
+            ]
+          },
+          {
+            "title": "Decorators, Wrappers, and Parameterized Metadata",
+            "description": "Separate cross-cutting concerns like timing, retries, and validation from business logic using composable Python decorators.",
+            "concepts": [
+              "Decorator Protocol",
+              "functools.wraps",
+              "Parameterized Decorators",
+              "Decorator Stacking Order",
+              "Cross-Cutting Concerns"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Decorators Are Syntactic Sugar for Higher-Order Wrapping",
+                "content": "Writing `@log_calls` above `def fetch_user(): ...` is completely equivalent to `fetch_user = log_calls(fetch_user)`. A decorator is simply a callable that takes a function and returns a new (usually wrapped) callable. This lets you layer cross-cutting behavior—such as timing, caching, access control, or retry logic—without cluttering the core business function.\n\nAlways decorate your inner `wrapper` function with `@functools.wraps(func)`. Without it, the wrapped function loses its original `__name__`, `__doc__`, `__annotations__`, and `__wrapped__` reference, which breaks debuggers, documentation generators, and testing frameworks."
+              },
+              {
+                "type": "diagram",
+                "header": "Decorator Execution Flow",
+                "caption": "Stacked decorators wrap from bottom to top at definition time and execute from top to bottom at call time.",
+                "content": "sequenceDiagram\n    participant Caller\n    participant Timed as @timed wrapper\n    participant Retry as @retry wrapper\n    participant Core as core_func()\n    Caller->>Timed: call(args)\n    Timed->>Retry: start timer, delegate\n    Retry->>Core: attempt 1\n    Core-->>Retry: result (or raise)\n    Retry-->>Timed: final result\n    Timed-->>Caller: log elapsed, return result\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Parameterized Decorators (Three-Level Pattern)",
+                "content": "When a decorator needs configuration—like `@retry(max_attempts=3)`—you add one outer factory layer. Calling `retry(max_attempts=3)` returns the actual decorator function, which then receives `func`, and finally returns `wrapper`. Pay close attention to stacking order: `@a` over `@b` over `def f` means `f = a(b(f))`. So `a` runs first on entry and last on exit."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Production-Ready @timed and @retry Decorators",
+                "language": "python",
+                "content": "import functools\nimport time\n\ndef timed(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        try:\n            return func(*args, **kwargs)\n        finally:\n            elapsed_ms = (time.perf_counter() - start) * 1000\n            print(f\"[timed] {func.__name__} took {elapsed_ms:.3f} ms\")\n    return wrapper\n\ndef retry(max_attempts=3, exceptions=(RuntimeError,)):\n    def decorator(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            for attempt in range(1, max_attempts + 1):\n                try:\n                    return func(*args, **kwargs)\n                except exceptions as exc:\n                    print(f\"[retry] attempt {attempt} failed: {exc}\")\n                    if attempt == max_attempts:\n                        raise\n        return wrapper\n    return decorator\n\nattempts_seen = 0\n\n@timed\n@retry(max_attempts=3, exceptions=(ConnectionError,))\ndef fetch_quote(symbol):\n    \"\"\"Fetch the latest price quote for a ticker symbol.\"\"\"\n    global attempts_seen\n    attempts_seen += 1\n    if attempts_seen < 2:\n        raise ConnectionError(\"transient socket reset\")\n    return {\"symbol\": symbol, \"price\": 184.25}\n\nprint(\"Result:\", fetch_quote(\"ACME\"))\nprint(\"Preserved metadata:\", fetch_quote.__name__, \"|\", fetch_quote.__doc__)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Write a decorator `@require_positive` that checks all positional numeric arguments are strictly greater than zero and raises `ValueError` otherwise, while preserving function metadata."
+              },
+              {
+                "type": "exercise",
+                "question": "If you stack `@timed` above `@retry(max_attempts=3)`, does `@timed` measure each individual attempt or the total time across all retries? What happens if you swap their order?"
+              }
+            ]
+          },
+          {
+            "title": "Context Managers and Deterministic Resource Management",
+            "description": "Guarantee cleanup of files, locks, database transactions, and temporary state using the with-statement protocol and contextlib.",
+            "concepts": [
+              "with Statement Protocol",
+              "__enter__ and __exit__",
+              "Exception Suppression",
+              "contextlib.contextmanager",
+              "contextlib.ExitStack"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Why Garbage Collection Is Not Enough for Resources",
+                "content": "Python's garbage collector frees memory automatically, but external resources—file descriptors, network sockets, database transactions, and thread locks—must be released deterministically even when exceptions occur. The `with` statement solves this by guaranteeing that cleanup code runs the instant execution leaves the block, whether normally or via an error or early `return`.\n\nUnder the hood, a context manager implements two dunder methods: `__enter__()` acquires the resource and returns the bound object (assigned after `as`), and `__exit__(exc_type, exc_val, exc_tb)` performs cleanup. If `__exit__` returns a truthy value, Python suppresses the exception; returning `False` or `None` lets the exception propagate normally."
+              },
+              {
+                "type": "diagram",
+                "header": "Context Manager Lifecycle",
+                "caption": "__exit__ is guaranteed to run even if an exception is raised inside the with-block.",
+                "content": "sequenceDiagram\n    participant Block as with-block\n    participant CM as Context Manager\n    Block->>CM: __enter__()\n    CM-->>Block: resource handle\n    Block->>Block: execute body (may raise)\n    Block->>CM: __exit__(exc_type, exc_val, tb)\n    CM-->>Block: cleanup complete (propagate if False)\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Concise Context Managers with contextlib",
+                "content": "For many use cases, writing a full class is unnecessary. `@contextlib.contextmanager` turns a generator function with a single `yield` into a context manager: code before `yield` acts as `__enter__`, and code inside a `finally:` block after `yield` acts as `__exit__`.\n\nWhen you need to manage a dynamic number of context managers (for example, opening an arbitrary list of files), `contextlib.ExitStack` lets you register resources programmatically and unwinds them in strict LIFO order."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Transactional Context Manager and ExitStack",
+                "language": "python",
+                "content": "from contextlib import ExitStack, contextmanager\n\n# 1. Generator-based transactional rollback context manager\n@contextmanager\ndef transaction(store):\n    snapshot = store.copy()\n    try:\n        yield store\n    except Exception:\n        store.clear()\n        store.update(snapshot)\n        print(\"[tx] Rolled back store after error\")\n        raise\n    else:\n        print(\"[tx] Committed transaction\")\n\naccount_balances = {\"alice\": 100, \"bob\": 50}\ntry:\n    with transaction(account_balances) as db:\n        db[\"alice\"] -= 40\n        raise ValueError(\"downstream ledger unavailable\")\nexcept ValueError as err:\n    print(\"Caught expected error:\", err)\nprint(\"Balances after rollback:\", account_balances)\n\n# 2. Dynamic cleanup with ExitStack\n@contextmanager\ndef acquire_lock(name):\n    print(f\"  acquire {name}\")\n    try:\n        yield name\n    finally:\n        print(f\"  release {name}\")\n\nwith ExitStack() as stack:\n    locks = [stack.enter_context(acquire_lock(n)) for n in [\"db\", \"cache\"]]\n    print(\"Working with locks:\", locks)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Write a `@contextmanager` called `override_setting(config, key, value)` that temporarily sets `config[key] = value` inside the `with` block and restores the original value (or deletes the key if it didn't exist) on exit."
+              },
+              {
+                "type": "exercise",
+                "question": "Why should you always wrap the `yield` inside `try ... finally` when writing a `@contextmanager` function?"
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "In Python's LEGB scope resolution order, which scope is searched immediately after Local?",
+            "options": [
+              "Built-in",
+              "Global",
+              "Enclosing",
+              "Class"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "LEGB stands for Local -> Enclosing (nested outer functions) -> Global (module) -> Built-in."
+          },
+          {
+            "question": "What does the `*` marker in `def connect(host, *, timeout=5):` enforce?",
+            "options": [
+              "`timeout` accepts a variable number of positional arguments.",
+              "`timeout` must be passed as a keyword argument.",
+              "`host` must be passed as a keyword argument.",
+              "`timeout` cannot have a default value."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "A bare `*` in a signature makes all parameters after it keyword-only, improving clarity at call sites."
+          },
+          {
+            "question": "What is the output of `[f() for f in [lambda: i for i in range(3)]]`?",
+            "options": [
+              "[0, 1, 2]",
+              "[2, 2, 2]",
+              "[0, 0, 0]",
+              "Raises NameError"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Closures bind `i` late (by reference to the loop variable), so when the lambdas run after the loop finishes, all three read `i == 2`."
+          },
+          {
+            "question": "Why should decorators apply `@functools.wraps(func)` to their inner wrapper?",
+            "options": [
+              "It makes the wrapper execute in C speed.",
+              "It prevents the wrapped function from raising exceptions.",
+              "It copies metadata such as `__name__`, `__doc__`, and `__wrapped__` from the original function.",
+              "It automatically caches return values."
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "`@functools.wraps(func)` preserves introspection metadata so logging, help(), docs, and test runners see the original function identity."
+          },
+          {
+            "question": "In a class-based context manager, what happens if `__exit__` returns `True` when an exception was raised inside the `with` block?",
+            "options": [
+              "The exception is re-raised with a new traceback.",
+              "The exception is suppressed and execution continues after the `with` block.",
+              "Python raises `RuntimeError`.",
+              "The `with` block is automatically retried once."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Returning a truthy value from `__exit__` instructs Python to suppress the exception; returning `False` or `None` lets it propagate."
+          }
+        ],
+        "project": {
+          "title": "Resilient Execution & Instrumentation Toolkit",
+          "brief": "Create a reusable utility library of composable decorators and context managers that instruments functions with execution timing, bounded retries with exponential backoff, input validation, and scoped metric collection.",
+          "steps": [
+            "Implement `@timed` and `@retry(max_attempts, exceptions)` using `@functools.wraps`.",
+            "Build a closure-based `@rate_limit(max_calls)` decorator that tracks call counts per decorated function.",
+            "Write a `@contextmanager` called `metrics_scope(name)` that collects timing records emitted during a block and summarizes them on exit.",
+            "Compose all three decorators on a simulated flaky API client function and verify stacking order.",
+            "Demonstrate cleanup and rollback behavior when an unrecoverable exception escapes `metrics_scope`."
+          ],
+          "deliverable": "A Python module `resilience_kit.py` with runnable demonstrations of stacked decorators and context managers.",
+          "criteria": [
+            "All decorators preserve `__name__`, `__doc__`, and `__wrapped__` via `functools.wraps`.",
+            "Parameterized decorators cleanly separate configuration from target function wrapping.",
+            "Context manager guarantees cleanup in a `finally` block even on exception.",
+            "Public APIs use keyword-only arguments for optional flags and timeouts."
+          ]
+        }
+      },
+      {
+        "title": "Object-Oriented Design, Data Modeling, and Type Safety",
+        "description": "Design expressive, maintainable Python domain models using the Python Data Model, dataclasses, enums, composition, and modern static typing.",
+        "lessons": [
+          {
+            "title": "Classes, Dunder Methods, and the Python Data Model",
+            "description": "Make custom classes behave like first-class Python citizens by implementing special methods, rich comparisons, and memory-efficient __slots__.",
+            "concepts": [
+              "Python Data Model",
+              "__repr__ vs __str__",
+              "Rich Comparisons & @total_ordering",
+              "Operator Overloading",
+              "__slots__ Memory Optimization"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Consistency Through Special (Dunder) Methods",
+                "content": "What makes Python feel cohesive is the *Python Data Model*: built-in operations like `len(x)`, `a + b`, `x in container`, and `for item in obj` are not magic hardcoded behaviors—they delegate to standardized double-underscore ('dunder') methods like `__len__`, `__add__`, `__contains__`, and `__iter__`.\n\nEvery production class should define `__repr__` (an unambiguous, developer-facing representation—ideally valid Python syntax for debugging and logs) and optionally `__str__` (a friendly display format for end users). If `__str__` is omitted, Python automatically falls back to `__repr__`, so implementing `__repr__` first always pays immediate dividends."
+              },
+              {
+                "type": "diagram",
+                "header": "How Python Syntax Dispatches to Dunder Methods",
+                "caption": "Built-in operators and functions invoke standardized protocol hooks on your class.",
+                "content": "flowchart LR\n    E1[\"repr(m)\"] --> D1[\"m.__repr__()\"]\n    E2[\"m1 == m2\"] --> D2[\"m1.__eq__(m2)\"]\n    E3[\"m1 + m2\"] --> D3[\"m1.__add__(m2)\"]\n    E4[\"m1 < m2\"] --> D4[\"m1.__lt__(m2)\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Returning NotImplemented and Optimizing with __slots__",
+                "content": "When implementing binary operators like `__add__` or `__eq__`, never raise `TypeError` directly for unknown types—return the singleton `NotImplemented`. This signals Python to try the reflected operation (`__radd__`) on the other operand before falling back to a clear `TypeError`.\n\nBy default, every Python instance stores its attributes in a per-instance `__dict__` hash table. If your system instantiates millions of small value objects (like coordinates, ticks, or monetary amounts), declaring `__slots__ = ('cents', 'currency')` replaces the per-instance dict with a fixed C-struct layout, cutting memory usage by 40–60% and preventing accidental attribute typos."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Building a Value Object with Dunder Methods and __slots__",
+                "language": "python",
+                "content": "from functools import total_ordering\n\n@total_ordering\nclass Money:\n    __slots__ = (\"cents\", \"currency\")\n\n    def __init__(self, cents: int, currency: str = \"USD\"):\n        self.cents = int(cents)\n        self.currency = currency.upper()\n\n    def __repr__(self) -> str:\n        return f\"Money(cents={self.cents}, currency={self.currency!r})\"\n\n    def __str__(self) -> str:\n        return f\"{self.currency} {self.cents / 100:,.2f}\"\n\n    def __eq__(self, other) -> bool:\n        if not isinstance(other, Money):\n            return NotImplemented\n        return (self.cents, self.currency) == (other.cents, other.currency)\n\n    def __lt__(self, other) -> bool:\n        if not isinstance(other, Money):\n            return NotImplemented\n        if self.currency != other.currency:\n            raise ValueError(f\"Cannot compare {self.currency} and {other.currency}\")\n        return self.cents < other.cents\n\n    def __add__(self, other):\n        if not isinstance(other, Money):\n            return NotImplemented\n        if self.currency != other.currency:\n            raise ValueError(\"Currency mismatch\")\n        return Money(self.cents + other.cents, self.currency)\n\nsubtotal = Money(1995, \"USD\")\ntax = Money(160, \"USD\")\ntotal = subtotal + tax\nprint(\"repr:\", repr(total))\nprint(\"str:\", str(total))\nprint(\"total > subtotal:\", total > subtotal)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why should `__eq__` and `__add__` return `NotImplemented` instead of raising `TypeError` when given an unsupported operand type?"
+              },
+              {
+                "type": "exercise",
+                "question": "Extend the `Money` class with `__mul__(self, factor: int)` and `__rmul__(self, factor: int)` so both `price * 3` and `3 * price` work cleanly."
+              }
+            ]
+          },
+          {
+            "title": "Dataclasses, Enums, and Immutable Domain Models",
+            "description": "Eliminate class boilerplate and prevent invalid states by combining frozen dataclasses, __post_init__ validation, and Enums.",
+            "concepts": [
+              "@dataclass(frozen=True)",
+              "field(default_factory=...)",
+              "__post_init__ Invariants",
+              "Enum & StrEnum",
+              "Making Illegal States Unrepresentable"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Dataclasses: Clean Value Objects Without Boilerplate",
+                "content": "Writing `__init__`, `__repr__`, and `__eq__` by hand for every data-carrying class is repetitive and error-prone. Python's `@dataclass` decorator inspects your type annotations and generates these methods automatically. Adding `frozen=True` makes instances immutable and automatically generates `__hash__`, letting you safely put domain objects into sets or use them as dictionary keys. Adding `slots=True` (Python 3.10+) also generates `__slots__` automatically.\n\nNever write a mutable default directly on a dataclass field (`items: list = []` raises a `ValueError` at class definition time). Instead, use `field(default_factory=list)` so each instance receives its own fresh container."
+              },
+              {
+                "type": "diagram",
+                "header": "Domain Construction and Invariant Enforcement",
+                "caption": "Validate invariants once at construction time in __post_init__ so every surviving instance is valid.",
+                "content": "flowchart TD\n    IN[\"Caller constructs LineItem(sku, qty, price)\"] --> INIT[\"Generated __init__ assigns fields\"]\n    INIT --> POST[\"__post_init__ checks qty > 0 and price >= 0\"]\n    POST -->|\"Invalid\"| ERR[\"Raise ValueError immediately\"]\n    POST -->|\"Valid\"| OBJ[\"Frozen, hashable LineItem ready for use\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Replacing Magic Strings with Enums",
+                "content": "Passing raw strings like `'pending'`, `'Pending'`, or `'shipped'` across a codebase invites typos that only fail at runtime. An `Enum` defines a closed, self-documenting set of legal states. Combined with `frozen=True` dataclasses and `__post_init__` checks, you enforce the principle of *making illegal states unrepresentable*—once an object exists, downstream code can trust its invariants without repeating defensive checks everywhere."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Immutable Order Domain Model with Dataclasses & Enum",
+                "language": "python",
+                "content": "from dataclasses import dataclass, field, replace\nfrom enum import Enum\n\nclass OrderStatus(Enum):\n    PENDING = \"pending\"\n    PAID = \"paid\"\n    SHIPPED = \"shipped\"\n\n@dataclass(frozen=True)\nclass LineItem:\n    sku: str\n    quantity: int\n    unit_cents: int\n\n    def __post_init__(self):\n        if self.quantity <= 0:\n            raise ValueError(\"quantity must be positive\")\n        if self.unit_cents < 0:\n            raise ValueError(\"unit_cents cannot be negative\")\n\n    @property\n    def total_cents(self) -> int:\n        return self.quantity * self.unit_cents\n\n@dataclass(frozen=True)\nclass Order:\n    order_id: str\n    items: tuple[LineItem, ...] = field(default_factory=tuple)\n    status: OrderStatus = OrderStatus.PENDING\n\n    @property\n    def grand_total_cents(self) -> int:\n        return sum(item.total_cents for item in self.items)\n\norder = Order(\n    order_id=\"ORD-101\",\n    items=(LineItem(\"BOOK-1\", 2, 2500), LineItem(\"PEN-9\", 3, 400)),\n)\npaid_order = replace(order, status=OrderStatus.PAID)\nprint(\"Original:\", order.status.value, \"Total cents:\", order.grand_total_cents)\nprint(\"Updated copy:\", paid_order.status.value, \"Hashable:\", hash(paid_order) != 0)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why did `Order.items` use `tuple[LineItem, ...]` instead of `list[LineItem]` on a `@dataclass(frozen=True)`?"
+              },
+              {
+                "type": "exercise",
+                "question": "How does `dataclasses.replace(instance, field=new_value)` enable safe state transitions on immutable domain models?"
+              }
+            ]
+          },
+          {
+            "title": "Composition over Inheritance, Mixins, and MRO",
+            "description": "Avoid brittle class hierarchies by favoring composition, understanding Python's C3 MRO linearization, and defining crisp Abstract Base Classes.",
+            "concepts": [
+              "Composition vs Inheritance",
+              "C3 Linearization (MRO)",
+              "Cooperative super()",
+              "Abstract Base Classes (ABC)",
+              "Strategy Pattern"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Why Deep Inheritance Hierarchies Break Down",
+                "content": "Inheritance creates the tightest possible coupling between classes: subclasses depend on the internal implementation details of their parents, and changing a base class can silently break distant descendants. When requirements combine orthogonally—for example, a notifier that can send via Email or SMS, formatted as PlainText or HTML, with or without Retry—inheritance explodes into combinatorial subclasses (`RetryingHtmlEmailNotifier`).\n\nComposition solves this cleanly: give an object collaborator instances ('has-a') rather than inheriting behavior ('is-a'). A `NotificationService` simply holds a `formatter` and a `transport`. You can mix, match, and test any combination independently."
+              },
+              {
+                "type": "diagram",
+                "header": "Diamond Inheritance and C3 MRO Order",
+                "caption": "Python's C3 linearization resolves diamond inheritance deterministically without visiting Base twice.",
+                "content": "flowchart TD\n    D[\"Service (1st)\"] --> B[\"LoggingMixin (2nd)\"]\n    D --> C[\"MetricsMixin (3rd)\"]\n    B --> A[\"BaseHandler (4th)\"]\n    C --> A\n"
+              },
+              {
+                "type": "explanation",
+                "header": "MRO, Cooperative super(), and ABCs",
+                "content": "When you do use multiple inheritance (typically with small, focused mixins), Python computes a deterministic Method Resolution Order (`Class.__mro__`) using the C3 linearization algorithm. Contrary to popular belief, `super()` does *not* simply mean 'call my parent class'—it means 'call the next class in the current instance's MRO'. Using `super()` cooperatively ensures every mixin in a diamond hierarchy runs exactly once.\n\nWhen you want to define an explicit nominal contract that subclasses must implement, use `abc.ABC` and `@abstractmethod`. Attempting to instantiate a subclass that forgot a required method fails immediately with `TypeError`."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Composition Strategy Pattern & Inspecting MRO",
+                "language": "python",
+                "content": "from abc import ABC, abstractmethod\n\n# 1. Explicit contract with ABC + Composition\nclass PricingStrategy(ABC):\n    @abstractmethod\n    def apply(self, subtotal_cents: int) -> int:\n        ...\n\nclass NoDiscount(PricingStrategy):\n    def apply(self, subtotal_cents: int) -> int:\n        return subtotal_cents\n\nclass PercentageDiscount(PricingStrategy):\n    def __init__(self, percent: int):\n        self.percent = percent\n    def apply(self, subtotal_cents: int) -> int:\n        return subtotal_cents * (100 - self.percent) // 100\n\nclass Checkout:\n    def __init__(self, strategy: PricingStrategy):\n        self.strategy = strategy\n    def total(self, subtotal_cents: int) -> int:\n        return self.strategy.apply(subtotal_cents)\n\nprint(\"Regular checkout:\", Checkout(NoDiscount()).total(10_000))\nprint(\"VIP 20% checkout:\", Checkout(PercentageDiscount(20)).total(10_000))\n\n# 2. Cooperative super() and C3 MRO inspection\nclass Base:\n    def handle(self): return [\"Base\"]\nclass LogMixin(Base):\n    def handle(self): return [\"Log\"] + super().handle()\nclass AuthMixin(Base):\n    def handle(self): return [\"Auth\"] + super().handle()\nclass Endpoint(LogMixin, AuthMixin):\n    pass\n\nprint(\"MRO:\", [cls.__name__ for cls in Endpoint.__mro__])\nprint(\"Cooperative call chain:\", Endpoint().handle())\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "If `AuthMixin.handle()` called `Base.handle(self)` directly instead of `super().handle()`, what would break in a multiple-inheritance diamond?"
+              },
+              {
+                "type": "exercise",
+                "question": "Add a `FlatCapDiscount(max_discount_cents)` strategy class to the `Checkout` example without modifying `Checkout` at all."
+              }
+            ]
+          },
+          {
+            "title": "Structural Subtyping, Generics, and Static Type Hints",
+            "description": "Use Python's type system—Protocol, TypeVar, Generics, and TypedDict—to catch interface bugs before runtime without sacrificing duck typing.",
+            "concepts": [
+              "typing.Protocol (Duck Typing)",
+              "TypeVar & Generic[T]",
+              "Union & Type Narrowing",
+              "TypedDict",
+              "Static Type Checkers (mypy/pyright)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Static Type Hints Without Losing Python's Flexibility",
+                "content": "Python remains dynamically typed at runtime—type annotations are not enforced by the interpreter—yet static type checkers like `mypy` and `pyright` analyze them before your code ever executes, catching `None` dereferences, wrong argument types, and mismatched return shapes instantly.\n\nTwo features make Python's type system truly idiomatic: **Generics** (`Generic[T]`) and **Protocols** (`typing.Protocol`). Generics let you write reusable containers and repositories (like `Repository[User]`) that preserve the exact item type across calls. Protocols bring static checking to Python's beloved duck typing: any class that implements the required method signatures satisfies the `Protocol` automatically, with **zero inheritance** required."
+              },
+              {
+                "type": "diagram",
+                "header": "Nominal Typing (ABC) vs Structural Typing (Protocol)",
+                "caption": "Protocols decouple consumers from implementations—no shared base class is needed.",
+                "content": "flowchart LR\n    subgraph Nominal[\"Nominal (ABC)\"]\n        A1[\"S3Storage(StorageABC)\"] -->|\"must inherit\"| A2[\"StorageABC\"]\n    end\n    subgraph Structural[\"Structural (Protocol)\"]\n        B1[\"InMemoryStore (no base)\"] -.->|\"has save() & load()\"| B2[\"StorageProtocol\"]\n    end\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Type Narrowing and TypedDict for JSON Payloads",
+                "content": "When a function accepts `user: User | None`, checking `if user is None: return` narrows the type for the rest of the function so the type checker knows `user` is guaranteed non-None. For dictionary-shaped external data (like webhook JSON payloads), `TypedDict` documents and checks exact key names and value types without forcing you to convert everything into classes first."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Generic Repository & Structural Protocol",
+                "language": "python",
+                "content": "from dataclasses import dataclass\nfrom typing import Generic, Protocol, TypedDict, TypeVar, runtime_checkable\n\nT = TypeVar(\"T\")\n\n@runtime_checkable\nclass Identifiable(Protocol):\n    id: str\n\nclass AuditPayload(TypedDict):\n    actor: str\n    action: str\n    ok: bool\n\nclass InMemoryRepo(Generic[T]):\n    def __init__(self) -> None:\n        self._items: dict[str, T] = {}\n\n    def save(self, key: str, item: T) -> None:\n        self._items[key] = item\n\n    def get(self, key: str) -> T | None:\n        return self._items.get(key)\n\n@dataclass(frozen=True)\nclass Customer:\n    id: str\n    name: str\n\nrepo: InMemoryRepo[Customer] = InMemoryRepo()\nalice = Customer(id=\"c-1\", name=\"Alice\")\nrepo.save(alice.id, alice)\n\nfound = repo.get(\"c-1\")\nevent: AuditPayload = {\"actor\": alice.name, \"action\": \"save\", \"ok\": found is not None}\nprint(\"Satisfies Identifiable Protocol:\", isinstance(alice, Identifiable))\nprint(\"Found customer:\", found)\nprint(\"Audit payload:\", event)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "When should you prefer `typing.Protocol` over `abc.ABC` when designing a library interface?"
+              },
+              {
+                "type": "exercise",
+                "question": "Write a generic function `first_or_default(items: Sequence[T], default: T) -> T` with complete type annotations."
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "What is the primary purpose of `__repr__` compared to `__str__`?",
+            "options": [
+              "`__repr__` is only used for JSON serialization.",
+              "`__repr__` provides an unambiguous developer-facing representation for debugging and logging, while `__str__` is for end-user display.",
+              "`__str__` is automatically called inside lists and dictionaries, whereas `__repr__` is never called.",
+              "`__repr__` must always return a `bytes` object."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "`__repr__` targets developers (and is used inside containers and debuggers); `__str__` targets end users and falls back to `__repr__` if omitted."
+          },
+          {
+            "question": "Why does `@dataclass(frozen=True)` make a class safer for domain value objects?",
+            "options": [
+              "It prevents attribute mutation after construction and auto-generates `__hash__` if all fields are hashable.",
+              "It encrypts all fields in memory.",
+              "It automatically validates every field against a SQL database.",
+              "It disables `__init__` so the class cannot be instantiated."
+            ],
+            "correctOptionIndex": 0,
+            "explanation": "Frozen dataclasses raise `FrozenInstanceError` on attribute assignment and can safely serve as dictionary keys or set elements when their fields are hashable."
+          },
+          {
+            "question": "What does `super()` actually resolve to in Python's multiple inheritance model?",
+            "options": [
+              "Always the first class listed in the class header.",
+              "Always `object`.",
+              "The next class in the current instance's C3 Method Resolution Order (`__mro__`).",
+              "A random parent class if a diamond exists."
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "`super()` delegates to the next class in the dynamic MRO of `type(self)`, enabling cooperative multiple inheritance."
+          },
+          {
+            "question": "How does `typing.Protocol` differ from `abc.ABC`?",
+            "options": [
+              "`Protocol` uses structural subtyping (duck typing) so implementing classes do not need to inherit from it.",
+              "`Protocol` enforces types at runtime on every function call automatically.",
+              "`Protocol` only works on primitive types like `int` and `str`.",
+              "`abc.ABC` cannot define method signatures."
+            ],
+            "correctOptionIndex": 0,
+            "explanation": "Protocols check structure (matching methods/attributes) statically without requiring explicit inheritance."
+          },
+          {
+            "question": "What is the main benefit of defining `__slots__` on a high-volume value class?",
+            "options": [
+              "It enables automatic JSON serialization.",
+              "It eliminates the per-instance `__dict__`, significantly reducing memory footprint.",
+              "It allows adding arbitrary new attributes dynamically at runtime.",
+              "It makes the class thread-safe automatically."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "`__slots__` replaces the per-instance dictionary with fixed slot descriptors, saving substantial RAM when creating many instances."
+          }
+        ],
+        "project": {
+          "title": "Type-Safe Domain Ledger & Plugin Architecture",
+          "brief": "Build an immutable, type-annotated financial ledger system using frozen dataclasses, Enums, Protocols for pluggable exporters, and composition for fee rules.",
+          "steps": [
+            "Model `Currency` (Enum), `Money` (frozen dataclass with `__post_init__` validation and operator methods), and `Transaction`.",
+            "Define a `FeePolicy` `Protocol` and implement two independent policies (`FlatFee`, `TieredPercentFee`) without inheritance.",
+            "Build a generic `Ledger[T]` that validates currency consistency and computes balances cleanly.",
+            "Define an `Exporter` `Protocol` and implement `CsvExporter` and `JsonExporter` plugins.",
+            "Run a script demonstrating immutability, fee policy swapping via composition, and clean formatted exports."
+          ],
+          "deliverable": "A fully type-annotated Python module `domain_ledger.py` with runnable plugin export demonstrations.",
+          "criteria": [
+            "All value objects are immutable (`frozen=True`) and enforce invariants in `__post_init__`.",
+            "Uses `Protocol` and composition rather than rigid inheritance trees.",
+            "Operators return `NotImplemented` for incompatible types.",
+            "Every public function and method has accurate Python 3.10+ type annotations."
+          ]
+        }
+      },
+      {
+        "title": "Error Handling, Testing, and Code Quality Engineering",
+        "description": "Turn working scripts into reliable software with disciplined exception hierarchies, automated unit tests, test doubles, and structured observability.",
+        "lessons": [
+          {
+            "title": "Designing Exception Hierarchies and Defensive Boundaries",
+            "description": "Apply EAFP idioms, design custom domain exception trees, preserve root causes with exception chaining, and avoid swallowing errors silently.",
+            "concepts": [
+              "EAFP vs LBYL",
+              "Custom Exception Hierarchy",
+              "Exception Chaining (raise ... from)",
+              "try / except / else / finally",
+              "Boundary Error Translation"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "EAFP and Clean Error Boundaries",
+                "content": "Python favors **EAFP** (*Easier to Ask Forgiveness than Permission*) over **LBYL** (*Look Before You Leap*). Instead of checking `if key in d:` and then indexing `d[key]` (which performs two lookups and can suffer from race conditions on files or network resources), you attempt the operation in a narrow `try` block and handle the specific `KeyError` or `FileNotFoundError`.\n\nNever write bare `except:` or broad `except Exception: pass` blocks—they swallow `KeyboardInterrupt`, typos (`NameError`, `AttributeError`), and hide real bugs. Always catch the narrowest exception type you actually know how to recover from, and put the non-error continuation inside `else:` so you don't accidentally catch exceptions raised by follow-up code."
+              },
+              {
+                "type": "diagram",
+                "header": "Exception Translation Across Architectural Layers",
+                "caption": "Low-level infrastructure errors are translated into domain exceptions while preserving the root cause via 'raise ... from'.",
+                "content": "flowchart TD\n    DB[\"Storage Layer raises KeyError / OSError\"] --> SVC[\"Service Boundary catches low-level error\"]\n    SVC -->|\"raise RecordNotFoundError(...) from exc\"| API[\"API Layer catches AppError\"]\n    API --> RESP[\"Clean 404 / structured error response + full traceback in logs\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Custom Exception Trees and Chaining",
+                "content": "Every non-trivial package should define a single base exception (e.g., `class BillingError(Exception): pass`) with specific subclasses (`InvalidCouponError`, `InsufficientFundsError`). This gives callers a choice: catch a specific failure mode or catch `BillingError` to handle any error from your library.\n\nWhen translating a low-level exception into a domain exception, always use `raise DomainError('...') from original_exc`. Python attaches `original_exc` to `__cause__`, so your logs retain the full forensic chain of what actually broke underneath."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Domain Exception Hierarchy and Exception Chaining",
+                "language": "python",
+                "content": "class LedgerError(Exception):\n    \"\"\"Base exception for all ledger domain errors.\"\"\"\n\nclass AccountNotFoundError(LedgerError):\n    pass\n\nclass InsufficientFundsError(LedgerError):\n    def __init__(self, account: str, needed: int, available: int):\n        self.account = account\n        self.needed = needed\n        self.available = available\n        super().__init__(f\"{account}: need {needed}, have {available}\")\n\ndef withdraw(balances: dict[str, int], account: str, amount: int) -> int:\n    try:\n        current = balances[account]\n    except KeyError as exc:\n        raise AccountNotFoundError(f\"Unknown account: {account}\") from exc\n    else:\n        if amount > current:\n            raise InsufficientFundsError(account, amount, current)\n        balances[account] = current - amount\n        return balances[account]\n\ndb = {\"alice\": 500}\nprint(\"Remaining after valid withdrawal:\", withdraw(db, \"alice\", 200))\n\nfor acct, amt in [(\"ghost\", 50), (\"alice\", 900)]:\n    try:\n        withdraw(db, acct, amt)\n    except LedgerError as err:\n        print(f\"Caught {type(err).__name__}: {err} | cause={type(err.__cause__).__name__ if err.__cause__ else None}\")\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why is putting success-path code in the `else:` clause of a `try/except/else` block safer than keeping it inside `try:`?"
+              },
+              {
+                "type": "exercise",
+                "question": "What is the difference between `raise NewError() from exc` and `raise NewError() from None`?"
+              }
+            ]
+          },
+          {
+            "title": "Unit Testing, Assertions, and Test-Driven Design",
+            "description": "Write fast, deterministic, high-signal unit tests using Arrange-Act-Assert, subtests, boundary analysis, and exception assertions.",
+            "concepts": [
+              "Arrange-Act-Assert (AAA)",
+              "Boundary Value Testing",
+              "Parameterized Subtests",
+              "Test Isolation",
+              "Red-Green-Refactor (TDD)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Anatomy of a High-Signal Unit Test",
+                "content": "A test suite is an executable specification that lets you refactor fearlessly. Structure every test clearly with **Arrange** (set up inputs and collaborators), **Act** (invoke the single behavior under test), and **Assert** (verify the observable outcome or raised exception).\n\nHigh-value tests focus on *behavior* rather than private implementation details, run in milliseconds with zero network or disk flakiness, and probe boundary conditions: empty inputs, zero, negative numbers, exact thresholds, and malformed data. Use parameterized cases (`subTest` in `unittest` or `@pytest.mark.parametrize` in `pytest`) so every case reports independently instead of stopping at the first failure."
+              },
+              {
+                "type": "diagram",
+                "header": "Red-Green-Refactor Cycle",
+                "caption": "Writing a failing test first guarantees your test can actually detect a broken implementation.",
+                "content": "flowchart LR\n    R[\"1. Red: Write failing test for new behavior\"] --> G[\"2. Green: Write minimal code to pass\"]\n    G --> F[\"3. Refactor: Clean up design while tests stay green\"]\n    F --> R\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Testing Failure Modes Explicitly",
+                "content": "Half of production bugs live on error paths that nobody ever tested. Use `with self.assertRaises(ValueError):` (or `pytest.raises`) to assert that invalid inputs fail with the exact expected exception type and informative message. Keep tests completely isolated: never share mutable global state between test methods, and reset fixtures cleanly in `setUp` or pytest fixtures."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Self-Contained unittest Suite with Boundary & Subtest Cases",
+                "language": "python",
+                "content": "import unittest\n\ndef calculate_shipping(weight_kg: float, express: bool = False) -> int:\n    if weight_kg <= 0:\n        raise ValueError(\"weight_kg must be positive\")\n    base = 500 if weight_kg <= 2.0 else 500 + int((weight_kg - 2.0) * 200)\n    return base * 2 if express else base\n\nclass TestShippingCalculator(unittest.TestCase):\n    def test_standard_tiers(self):\n        cases = [\n            (0.5, False, 500),\n            (2.0, False, 500),\n            (5.0, False, 1100),\n            (2.0, True, 1000),\n        ]\n        for weight, express, expected in cases:\n            with self.subTest(weight=weight, express=express):\n                self.assertEqual(calculate_shipping(weight, express), expected)\n\n    def test_invalid_weights_raise_value_error(self):\n        for bad_weight in (0, -1.5):\n            with self.subTest(bad_weight=bad_weight):\n                with self.assertRaises(ValueError):\n                    calculate_shipping(bad_weight)\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(TestShippingCalculator)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nprint(\"All tests passed:\", result.wasSuccessful())\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why is testing `weight_kg = 2.0` and `weight_kg = 2.01` more valuable than testing `weight_kg = 10.0` and `weight_kg = 11.0`?"
+              },
+              {
+                "type": "exercise",
+                "question": "Write a unit test for a password validator function that checks minimum length (8 chars), at least one digit, and raises `ValueError` on empty input."
+              }
+            ]
+          },
+          {
+            "title": "Test Doubles: Fakes, Stubs, Mocks, and Dependency Injection",
+            "description": "Isolate external I/O cleanly with dependency injection, prefer lightweight in-memory fakes over brittle mocks, and verify side effects accurately.",
+            "concepts": [
+              "Dependency Injection",
+              "In-Memory Fakes",
+              "Stubs vs Mocks",
+              "unittest.mock",
+              "Avoiding Brittle Tests"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Dependency Injection Makes Code Testable by Design",
+                "content": "When a function hardcodes `requests.post('https://api.stripe.com/...')` or `datetime.now()` inside its body, testing it requires monkey-patching internals, which makes tests fragile. **Dependency Injection** is a simple, powerful fix: pass external collaborators (HTTP clients, repositories, clocks, mailers) as constructor or function arguments.\n\nOnce dependencies are injected, you can substitute clean **test doubles**:\n- **Stub**: returns canned answers (e.g., a fixed clock returning `2026-12-04`).\n- **Fake**: a lightweight working implementation (e.g., a dictionary-backed in-memory repository).\n- **Mock**: records calls so you can assert interactions (e.g., verifying an email gateway was called once)."
+              },
+              {
+                "type": "diagram",
+                "header": "Production vs Test Wiring with Dependency Injection",
+                "caption": "The same OrderService runs unchanged against real gateways in production and fast fakes in tests.",
+                "content": "flowchart LR\n    subgraph Prod[\"Production\"]\n        S1[\"OrderService\"] --> G1[\"StripeGateway (HTTPS)\"]\n    end\n    subgraph Test[\"Unit Test\"]\n        S2[\"OrderService\"] --> G2[\"FakeGateway (In-Memory)\"]\n    end\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Prefer Fakes Over Over-Mocking",
+                "content": "A classic anti-pattern is mocking every internal helper method and asserting exact call sequences. Such tests fail whenever you refactor internals even though external behavior is still 100% correct. Reserve `unittest.mock.Mock` (with `spec=...` so typos in method names fail loudly) for boundary side effects like sending notifications, and prefer simple in-memory fakes for state stores."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Dependency Injection with an In-Memory Fake and Spec'd Mock",
+                "language": "python",
+                "content": "from unittest.mock import Mock\n\nclass EmailGateway:\n    def send(self, recipient: str, subject: str) -> None:\n        raise NotImplementedError\n\nclass FakeUserRepo:\n    def __init__(self):\n        self.users = {}\n    def save(self, email: str, name: str) -> None:\n        self.users[email] = name\n    def exists(self, email: str) -> bool:\n        return email in self.users\n\nclass SignupService:\n    def __init__(self, repo, mailer):\n        self.repo = repo\n        self.mailer = mailer\n\n    def register(self, email: str, name: str) -> bool:\n        if self.repo.exists(email):\n            return False\n        self.repo.save(email, name)\n        self.mailer.send(email, f\"Welcome, {name}!\")\n        return True\n\n# Test using a Fake repo and a spec'd Mock mailer\nrepo = FakeUserRepo()\nmailer = Mock(spec=EmailGateway)\nsvc = SignupService(repo=repo, mailer=mailer)\n\nfirst_ok = svc.register(\"ada@example.com\", \"Ada\")\nduplicate_ok = svc.register(\"ada@example.com\", \"Ada\")\n\nmailer.send.assert_called_once_with(\"ada@example.com\", \"Welcome, Ada!\")\nprint(\"First signup:\", first_ok, \"Duplicate signup:\", duplicate_ok)\nprint(\"Stored users:\", repo.users)\nprint(\"Mailer call count:\", mailer.send.call_count)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why is passing `spec=EmailGateway` to `Mock(spec=EmailGateway)` strongly recommended over a plain `Mock()`?"
+              },
+              {
+                "type": "exercise",
+                "question": "How would you inject a controllable clock into a `SessionManager` class so you can test token expiration without calling `time.sleep()`?"
+              }
+            ]
+          },
+          {
+            "title": "Debugging, Structured Logging, and Static Analysis",
+            "description": "Replace print debugging with hierarchical structured logging, learn to read tracebacks systematically, and automate code quality with linters.",
+            "concepts": [
+              "logging Hierarchy & Levels",
+              "Structured JSON Logging",
+              "Lazy Log Formatting",
+              "Traceback Forensics",
+              "Linters & Formatters (Ruff/mypy)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Why Production Code Uses logging Instead of print()",
+                "content": "`print()` writes unstructured text to stdout with no timestamps, no severity levels, no module origin, and no way to route or filter output in production. Python's standard `logging` module separates **Loggers** (named hierarchically via `logging.getLogger(__name__)`), **Handlers** (stdout, files, rotating logs, HTTP sinks), and **Formatters** (human-readable text or machine-parseable JSON).\n\nTwo crucial best practices: first, libraries should *never* call `logging.basicConfig()`—leave handler configuration to the application entrypoint. Second, pass formatting arguments lazily (`logger.info('Processed %s in %.2fms', job_id, ms)`) rather than eager f-strings so disabled DEBUG logs incur zero string-interpolation overhead."
+              },
+              {
+                "type": "diagram",
+                "header": "Python Logging Pipeline",
+                "caption": "Log records flow from module-scoped loggers through level filters to handlers and structured formatters.",
+                "content": "flowchart LR\n    L[\"Logger (__name__)\"] -->|\"Level >= threshold?\"| H[\"Handler (Stream / File)\"]\n    H --> F[\"Formatter (JSON / Structured)\"]\n    F --> S[\"Sink (stdout / Log Aggregator)\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Structured Logging and Automated Quality Gates",
+                "content": "In production services, JSON-formatted structured logs let observability platforms query fields like `request_id`, `user_id`, or `latency_ms` directly without fragile regexes. Pair runtime observability with pre-commit static checks: `ruff` (ultra-fast linting and formatting) and `mypy`/`pyright` (type checking) catch unused imports, shadowed variables, mutable defaults, and type mismatches in under a second."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Custom JSON Structured Formatter and Exception Logging",
+                "language": "python",
+                "content": "import io\nimport json\nimport logging\n\nclass JsonFormatter(logging.Formatter):\n    def format(self, record: logging.LogRecord) -> str:\n        payload = {\n            \"level\": record.levelname,\n            \"logger\": record.name,\n            \"message\": record.getMessage(),\n        }\n        if hasattr(record, \"request_id\"):\n            payload[\"request_id\"] = record.request_id\n        if record.exc_info:\n            payload[\"exception\"] = self.formatException(record.exc_info).splitlines()[-1]\n        return json.dumps(payload)\n\nbuffer = io.StringIO()\nhandler = logging.StreamHandler(buffer)\nhandler.setFormatter(JsonFormatter())\n\nlogger = logging.getLogger(\"billing.worker\")\nlogger.setLevel(logging.INFO)\nlogger.handlers = [handler]\nlogger.propagate = False\n\nlogger.info(\"Invoice charged amount=%d\", 4900, extra={\"request_id\": \"req-77\"})\ntry:\n    1 / 0\nexcept ZeroDivisionError:\n    logger.exception(\"Division failed\", extra={\"request_id\": \"req-78\"})\n\nprint(buffer.getvalue().strip())\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why should reusable Python libraries avoid calling `logging.basicConfig()` at import time?"
+              },
+              {
+                "type": "exercise",
+                "question": "Compare `logger.error(f'User {uid} failed')` versus `logger.error('User %s failed', uid)` when the log level is set to `CRITICAL`."
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "What does the Pythonic principle EAFP stand for?",
+            "options": [
+              "Exceptions Always Fail Programs",
+              "Easier to Ask Forgiveness than Permission",
+              "Evaluate All Functions Periodically",
+              "Explicitly Assert File Permissions"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "EAFP means attempting an operation directly in a narrow `try` block and catching specific expected exceptions rather than pre-checking every condition."
+          },
+          {
+            "question": "Why should you use `raise DomainError('...') from exc` when translating a low-level exception?",
+            "options": [
+              "It suppresses the traceback completely.",
+              "It preserves `exc` on `__cause__` so logs retain the full root-cause chain.",
+              "It retries the failed operation automatically.",
+              "It converts the exception into a warning."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Explicit exception chaining links `__cause__`, giving engineers both a clean domain error and the underlying forensic traceback."
+          },
+          {
+            "question": "Which test double is a lightweight, working in-memory implementation of a repository?",
+            "options": [
+              "Fake",
+              "Dummy",
+              "Monkeypatch",
+              "Assertion"
+            ],
+            "correctOptionIndex": 0,
+            "explanation": "A Fake provides real working behavior with a simplified implementation (such as a dict-backed store), making tests resilient to internal refactoring."
+          },
+          {
+            "question": "Why is `Mock(spec=PaymentClient)` safer than `Mock()`?",
+            "options": [
+              "It connects to the real payment server.",
+              "It raises `AttributeError` if your code or test calls a misspelled or non-existent method on the mock.",
+              "It automatically runs tests in parallel.",
+              "It prevents any return values from being configured."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "A plain `Mock()` silently accepts any attribute name, hiding typos and interface drift; `spec=` constrains it to real attributes of the target class."
+          },
+          {
+            "question": "What is the recommended way to obtain a logger in a Python module?",
+            "options": [
+              "`logging.getLogger('root')`",
+              "`logging.getLogger(__name__)`",
+              "`logging.basicConfig()`",
+              "`print()` redirected to `sys.stderr`"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "`logging.getLogger(__name__)` creates a logger aligned with the module's package hierarchy so applications can filter and configure logs per subsystem."
+          }
+        ],
+        "project": {
+          "title": "Bulletproof Billing Calculator & Automated Test Harness",
+          "brief": "Engineer a clean billing calculator with custom domain exceptions, dependency-injected tax and currency providers, structured JSON logging, and a thorough automated unittest suite.",
+          "steps": [
+            "Define a `BillingError` hierarchy (`InvalidAmountError`, `UnknownRegionError`, `TaxProviderError`).",
+            "Implement `BillingEngine(tax_provider, logger)` using dependency injection and exception chaining.",
+            "Attach a custom `JsonFormatter` logging handler that includes `invoice_id` context on every log line.",
+            "Build an in-memory `FakeTaxProvider` and a spec'd `Mock` audit sink.",
+            "Write a comprehensive `unittest` suite covering normal tiers, exact boundaries, provider failures, and log assertions."
+          ],
+          "deliverable": "A self-contained `billing_engine.py` and `test_billing_engine.py` suite that passes 100% of test cases.",
+          "criteria": [
+            "Zero bare `except:` blocks; all infrastructure errors are translated with `raise ... from exc`.",
+            "Test suite uses Arrange-Act-Assert, `subTest`, and tests both happy paths and failure modes.",
+            "External dependencies are injected rather than hardcoded.",
+            "Structured JSON logs capture both successful charges and error tracebacks cleanly."
+          ]
+        }
+      },
+      {
+        "title": "Algorithms, Complexity, and Performance Profiling",
+        "description": "Reason rigorously about Big-O complexity, master Python's sorting, bisect, and heapq modules, solve graph problems, and profile real bottlenecks scientifically.",
+        "lessons": [
+          {
+            "title": "Big-O Complexity and Choosing the Right Python Built-in",
+            "description": "Analyze time and space complexity in practical Python code and eliminate accidental O(n^2) loops using sets, dicts, and linear string joining.",
+            "concepts": [
+              "Time & Space Complexity (Big-O)",
+              "Amortized O(1)",
+              "Membership Lookup Costs",
+              "String Concatenation Traps",
+              "Microbenchmarking with perf_counter"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Algorithmic Choice Beats Micro-Optimizations Every Time",
+                "content": "Before reaching for C extensions or complex caching, check your algorithmic complexity. In Python, the single most common performance killer is an accidental O(n^2) loop hidden behind innocent syntax—such as checking `if item in seen_list:` inside a loop over 50,000 elements. List membership scans linearly in O(n), turning the loop into 2.5 billion comparisons; switching `seen_list` to a `set` drops membership to O(1) average time and makes the entire loop O(n).\n\nAnother classic trap is building a large string with `result += chunk` inside a loop. Because Python strings are immutable, repeated concatenation can reallocate and copy the growing buffer over and over. Collecting chunks in a list and calling `''.join(chunks)` guarantees O(n) total work."
+              },
+              {
+                "type": "diagram",
+                "header": "Selecting the Optimal Python Data Structure",
+                "caption": "Match your dominant operation to avoid accidental quadratic runtime.",
+                "content": "flowchart TD\n    OP[\"Dominant Operation?\"] -->|\"Membership / Deduplication\"| SET[\"set / dict: O(1) avg\"]\n    OP -->|\"FIFO Queue / Sliding Window\"| DEQ[\"collections.deque: O(1) ends\"]\n    OP -->|\"Repeated Min / Max\"| HEAP[\"heapq: O(log n) push/pop\"]\n    OP -->|\"Random Index / Append\"| LST[\"list: O(1) index & append\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Measure Before Guessing",
+                "content": "Always measure with `time.perf_counter()` (a high-resolution monotonic clock) rather than `time.time()` (which can jump backward on NTP adjustments). Watch how the runtime scales when you double the input size `n`: if doubling `n` roughly doubles time, you have O(n); if it quadruples time, you have O(n^2)."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Benchmarking O(n^2) List Lookup vs O(n) Set Lookup",
+                "language": "python",
+                "content": "import time\n\nn = 15_000\nhaystack_list = list(range(n))\nhaystack_set = set(haystack_list)\nqueries = list(range(0, n, 10))\n\nt0 = time.perf_counter()\nhits_list = sum(1 for q in queries if q in haystack_list)\nlist_ms = (time.perf_counter() - t0) * 1000\n\nt0 = time.perf_counter()\nhits_set = sum(1 for q in queries if q in haystack_set)\nset_ms = (time.perf_counter() - t0) * 1000\n\nprint(f\"List lookup ({hits_list} hits): {list_ms:.3f} ms\")\nprint(f\"Set lookup  ({hits_set} hits):  {set_ms:.3f} ms\")\nprint(f\"Speedup: {list_ms / max(set_ms, 1e-6):.1f}x\")\n\n# Linear string joining\nparts = [f\"row-{i}\" for i in range(5)]\nprint(\"Joined cleanly:\", \", \".join(parts))\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Given a list of integers `nums` and a target sum `k`, write an O(n) function `two_sum(nums, k)` using a dictionary instead of a nested O(n^2) loop."
+              },
+              {
+                "type": "exercise",
+                "question": "What is the time complexity of `s = set(my_list)` followed by `k` membership checks, versus `k` membership checks directly on `my_list`? When does building the set pay off?"
+              }
+            ]
+          },
+          {
+            "title": "Sorting, Binary Search, and Priority Queues (bisect & heapq)",
+            "description": "Harness Python's adaptive Timsort stability, O(log n) binary search with bisect, and min-heap priority queues with heapq.",
+            "concepts": [
+              "Timsort Stability",
+              "Key Functions (itemgetter/attrgetter)",
+              "Binary Search (bisect)",
+              "Min-Heap Priority Queue (heapq)",
+              "Top-K Selection (nlargest/nsmallest)"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Timsort Stability and Multi-Key Sorting",
+                "content": "Python's built-in `sorted()` and `list.sort()` use **Timsort**, an adaptive O(n log n) hybrid merge/insertion sort that runs in O(n) on already-sorted or nearly-sorted data. Crucially, Timsort is *stable*: when two elements have equal sort keys, their original relative order is preserved. This lets you sort by multiple criteria cleanly—either with a tuple key (`key=lambda r: (r['priority'], r['name'])`) or by sorting on secondary keys first and primary keys last when directions differ.\n\nOnce a sequence is sorted, never scan it linearly! Python's `bisect` module finds insertion points and range boundaries in O(log n) time, making it ideal for timestamp lookups, tax brackets, and grade cutoffs."
+              },
+              {
+                "type": "diagram",
+                "header": "Min-Heap Priority Queue Flow",
+                "caption": "heapq keeps the smallest priority key at index 0 in O(log n) per push or pop.",
+                "content": "flowchart TD\n    IN[\"Incoming Tasks: (priority, seq, name)\"] --> PUSH[\"heapq.heappush: O(log n)\"]\n    PUSH --> ROOT[\"Heap Root [0]: Lowest Priority Number\"]\n    ROOT --> POP[\"heapq.heappop: O(log n) -> Execute Next Task\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Priority Queues and Top-K Queries with heapq",
+                "content": "When you continuously add tasks and always need the highest-priority item next, re-sorting a list on every insertion costs O(n log n) per step. `heapq` maintains a binary min-heap in a plain list with O(log n) `heappush` and `heappop`. Store tuples `(priority, sequence_number, payload)` so ties break deterministically without ever comparing `payload` objects directly. For finding the top K items out of N where K << N, `heapq.nlargest(k, items, key=...)` runs in O(n log k) instead of sorting all N elements."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Bisect Tier Lookup & Heapq Priority Scheduler",
+                "language": "python",
+                "content": "import bisect\nimport heapq\n\n# 1. O(log n) tier lookup with bisect\nbreakpoints = [60, 70, 80, 90]\ngrades = [\"F\", \"D\", \"C\", \"B\", \"A\"]\ndef letter_grade(score: int) -> str:\n    idx = bisect.bisect_right(breakpoints, score)\n    return grades[idx]\n\nprint(\"Grades:\", [(s, letter_grade(s)) for s in [55, 70, 84, 95]])\n\n# 2. Priority queue with tie-breaking sequence counter\nqueue = []\ntasks = [(2, \"send_email\"), (1, \"charge_card\"), (1, \"fraud_check\"), (3, \"analytics\")]\nfor seq, (priority, name) in enumerate(tasks):\n    heapq.heappush(queue, (priority, seq, name))\n\nexecution_order = []\nwhile queue:\n    priority, _, name = heapq.heappop(queue)\n    execution_order.append(f\"{name}(p{priority})\")\nprint(\"Scheduled order:\", execution_order)\n\n# 3. Top-2 latencies without full sort\nlatencies = [42, 180, 95, 310, 60, 225, 19]\nprint(\"Top 2 slowest (ms):\", heapq.nlargest(2, latencies))\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "How do you implement a *max-heap* in Python using `heapq` (which only provides a min-heap)?"
+              },
+              {
+                "type": "exercise",
+                "question": "Given a list of dicts `[{'dept': 'eng', 'salary': 150}, {'dept': 'eng', 'salary': 180}, {'dept': 'ops', 'salary': 140}]`, sort by `dept` ascending and `salary` descending using Timsort's stability."
+              }
+            ]
+          },
+          {
+            "title": "Trees, Graphs, BFS, DFS, and Shortest Paths",
+            "description": "Represent graphs cleanly with adjacency lists and implement BFS, DFS topological sorting with cycle detection, and Dijkstra's shortest-path algorithm.",
+            "concepts": [
+              "Adjacency List Representation",
+              "Breadth-First Search (BFS)",
+              "Depth-First Search (DFS)",
+              "Cycle Detection & Topological Sort",
+              "Dijkstra's Algorithm"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Graphs Everywhere in Real Engineering",
+                "content": "Graphs are not just interview puzzles—they model package dependency managers, build pipelines, network routing tables, social graphs, and workflow DAGs. In Python, the cleanest representation for sparse graphs is an **adjacency list**: a dictionary mapping each node to a list of neighbors (or `(neighbor, weight)` tuples for weighted edges).\n\nTwo traversal algorithms form the foundation of graph engineering:\n- **BFS (Breadth-First Search)** explores level by level using a `collections.deque` queue, guaranteeing the shortest path (fewest hops) in unweighted graphs.\n- **DFS (Depth-First Search)** explores branch by branch using recursion or an explicit stack, making it ideal for cycle detection, connected components, and topological ordering."
+              },
+              {
+                "type": "diagram",
+                "header": "Weighted Directed Service Graph",
+                "caption": "Dijkstra's algorithm finds the minimum-cost path from Gateway to DB (cost 5 via Cache, not 9 via Auth).",
+                "content": "flowchart LR\n    GW[\"Gateway\"] -->|\"2\"| CACHE[\"Cache\"]\n    GW -->|\"6\"| AUTH[\"Auth\"]\n    CACHE -->|\"3\"| DB[\"Database\"]\n    AUTH -->|\"3\"| DB\n    CACHE -->|\"1\"| AUTH\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Dijkstra's Shortest Path with heapq",
+                "content": "When edges have non-negative weights (such as latency in milliseconds or dollar cost), BFS no longer finds the optimal route. **Dijkstra's algorithm** generalizes BFS by replacing the FIFO queue with a `heapq` priority queue ordered by cumulative distance from the source. Each time you pop the closest unvisited node, its shortest distance is finalized; relaxing its outgoing edges pushes improved candidates onto the heap in O((V + E) log V) time."
+              },
+              {
+                "type": "code",
+                "header": "Lab: BFS Unweighted Path & Dijkstra Weighted Shortest Path",
+                "language": "python",
+                "content": "import heapq\nfrom collections import deque\n\n# 1. Weighted graph adjacency list: node -> [(neighbor, weight)]\ngraph = {\n    \"gateway\": [(\"cache\", 2), (\"auth\", 6)],\n    \"cache\": [(\"db\", 3), (\"auth\", 1)],\n    \"auth\": [(\"db\", 3)],\n    \"db\": [],\n}\n\ndef dijkstra(adj, start, goal):\n    pq = [(0, start, [start])]\n    best = {start: 0}\n    while pq:\n        dist, node, path = heapq.heappop(pq)\n        if node == goal:\n            return dist, path\n        if dist > best.get(node, float(\"inf\")):\n            continue\n        for nxt, weight in adj.get(node, []):\n            new_dist = dist + weight\n            if new_dist < best.get(nxt, float(\"inf\")):\n                best[nxt] = new_dist\n                heapq.heappush(pq, (new_dist, nxt, path + [nxt]))\n    return float(\"inf\"), []\n\n# 2. Unweighted BFS shortest hop count\ndef bfs_hops(adj, start, goal):\n    q = deque([(start, 0)])\n    visited = {start}\n    while q:\n        node, hops = q.popleft()\n        if node == goal:\n            return hops\n        for nxt, _ in adj.get(node, []):\n            if nxt not in visited:\n                visited.add(nxt)\n                q.append((nxt, hops + 1))\n    return -1\n\ncost, route = dijkstra(graph, \"gateway\", \"db\")\nprint(f\"Dijkstra best route: {' -> '.join(route)} (cost={cost})\")\nprint(\"BFS minimum hops:\", bfs_hops(graph, \"gateway\", \"db\"))\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why does Dijkstra's algorithm fail if a graph contains negative edge weights?"
+              },
+              {
+                "type": "exercise",
+                "question": "Describe how 3-color DFS (unvisited, visiting, visited) detects cycles in a directed package dependency graph."
+              }
+            ]
+          },
+          {
+            "title": "Caching, Dynamic Programming, and Profiling Bottlenecks",
+            "description": "Eliminate redundant recomputation with memoization and bottom-up DP, and locate real CPU hotspots using cProfile and pstats.",
+            "concepts": [
+              "Memoization (@lru_cache)",
+              "Bottom-Up Tabulation (DP)",
+              "Overlapping Subproblems",
+              "cProfile & pstats",
+              "Data-Driven Optimization"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Dynamic Programming: Turning Exponential into Polynomial",
+                "content": "Dynamic Programming (DP) applies whenever a problem has **optimal substructure** (the best answer builds from optimal answers to smaller subproblems) and **overlapping subproblems** (naive recursion recomputes the same states exponentially many times).\n\nPython makes top-down DP effortless with `@functools.lru_cache(maxsize=None)` (or `@functools.cache` in Python 3.9+): adding one decorator memoizes results by hashable arguments and collapses an exponential tree into a linear or polynomial DAG. When recursion depth could exceed Python's ~1,000 stack limit or you want minimal memory overhead, convert the recurrence into an iterative bottom-up table."
+              },
+              {
+                "type": "diagram",
+                "header": "Profiling-Driven Optimization Workflow",
+                "caption": "Never optimize blind: profile first, fix the top hotspot, and verify the speedup with benchmarks.",
+                "content": "flowchart LR\n    P[\"1. Profile with cProfile\"] --> H[\"2. Identify top cumulative/tottime hotspot\"]\n    H --> O[\"3. Optimize algorithm or add cache\"]\n    O --> V[\"4. Re-measure & verify tests still pass\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Profiling with cProfile and pstats",
+                "content": "Engineers are notoriously bad at guessing where CPU time is actually spent. Python's built-in `cProfile` instruments every function call with low overhead and records both `tottime` (time spent strictly inside a function) and `cumtime` (time including its callees). Sorting `pstats.Stats` by `cumtime` immediately pinpoints the 5% of code responsible for 95% of your runtime."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Bottom-Up DP Coin Change, @lru_cache, and cProfile",
+                "language": "python",
+                "content": "import cProfile\nimport io\nimport pstats\nfrom functools import lru_cache\n\n# 1. Top-down memoization with @lru_cache\n@lru_cache(maxsize=None)\ndef min_coins_memo(amount: int, coins: tuple[int, ...]) -> int:\n    if amount == 0:\n        return 0\n    best = float(\"inf\")\n    for c in coins:\n        if c <= amount:\n            best = min(best, 1 + min_coins_memo(amount - c, coins))\n    return best\n\n# 2. Iterative bottom-up DP (no recursion limit)\ndef min_coins_tab(amount: int, coins: tuple[int, ...]) -> int:\n    dp = [float(\"inf\")] * (amount + 1)\n    dp[0] = 0\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and dp[a - c] + 1 < dp[a]:\n                dp[a] = dp[a - c] + 1\n    return dp[amount]\n\ncoins = (1, 5, 10, 25)\nprint(\"Memoized min coins for 63:\", min_coins_memo(63, coins), min_coins_memo.cache_info())\nprint(\"Bottom-up min coins for 63:\", min_coins_tab(63, coins))\n\n# 3. Profiling a workload with cProfile + pstats\nprofiler = cProfile.Profile()\nprofiler.enable()\nfor target in range(1, 150):\n    min_coins_tab(target, coins)\nprofiler.disable()\n\nstream = io.StringIO()\npstats.Stats(profiler, stream=stream).sort_stats(\"cumtime\").print_stats(3)\nprint(\"Top profiler lines:\\n\" + \"\\n\".join(stream.getvalue().splitlines()[:7]))\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why did `min_coins_memo` accept `coins: tuple[int, ...]` instead of `list[int]` when decorated with `@lru_cache`?"
+              },
+              {
+                "type": "exercise",
+                "question": "Explain the difference between `tottime` and `cumtime` in `cProfile` output, and when each metric is most useful."
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "Why is repeatedly concatenating strings with `s += part` in a large loop discouraged compared to `''.join(parts)`?",
+            "options": [
+              "Strings in Python are immutable, so repeated concatenation can cause quadratic copying overhead instead of O(n) total work.",
+              "`+=` does not work on strings in Python 3.",
+              "`''.join(parts)` automatically compresses the resulting string.",
+              "`+=` mutates the original string in place and breaks hashability."
+            ],
+            "correctOptionIndex": 0,
+            "explanation": "Building a list of pieces and calling `''.join(parts)` allocates the final string buffer once in O(n) time."
+          },
+          {
+            "question": "What does it mean that Python's Timsort is a *stable* sorting algorithm?",
+            "options": [
+              "It never runs out of memory regardless of input size.",
+              "Elements with equal sort keys retain their original relative order.",
+              "It always executes in O(n) time even on completely random inputs.",
+              "It sorts dictionaries in place."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Stability guarantees that ties preserve their original input ordering, which enables clean multi-pass sorting by secondary then primary keys."
+          },
+          {
+            "question": "Which data structure guarantees the shortest path (fewest edges) in an unweighted graph?",
+            "options": [
+              "Depth-First Search with a stack",
+              "Breadth-First Search with a `collections.deque` FIFO queue",
+              "A Python `set` iterated arbitrarily",
+              "Binary search via `bisect`"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "BFS visits nodes in strictly non-decreasing order of hop distance from the start node."
+          },
+          {
+            "question": "What is the time complexity of `heapq.heappush` and `heapq.heappop` on a heap of size `n`?",
+            "options": [
+              "O(1)",
+              "O(log n)",
+              "O(n)",
+              "O(n log n)"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "A binary heap has height O(log n), so bubbling elements up or down on push/pop takes O(log n) time."
+          },
+          {
+            "question": "When using `@functools.lru_cache`, what happens if you pass a `list` argument to the cached function?",
+            "options": [
+              "Python automatically converts the list to a tuple.",
+              "It bypasses the cache silently.",
+              "Python raises `TypeError: unhashable type: 'list'`.",
+              "It caches only the first element of the list."
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "`lru_cache` stores results in a dictionary keyed by the function arguments, so all arguments must be hashable."
+          }
+        ],
+        "project": {
+          "title": "Route & Dependency Optimizer",
+          "brief": "Build a graph analysis toolkit that resolves build dependencies with cycle detection, computes lowest-latency network routes using Dijkstra's algorithm, and profiles cached vs uncached queries.",
+          "steps": [
+            "Represent a package dependency DAG as an adjacency list and implement 3-color DFS cycle detection + topological sort.",
+            "Implement Dijkstra's shortest-path algorithm with `heapq` to find optimal routes across a weighted service graph.",
+            "Add `@lru_cache` memoization for repeated route queries (passing immutable graph snapshots or IDs).",
+            "Use `bisect` to map route latencies into SLA tiers (`fast`, `acceptable`, `degraded`).",
+            "Profile 1,000 route queries with `cProfile` before and after caching and print the measured speedup."
+          ],
+          "deliverable": "A runnable Python module `graph_optimizer.py` with cycle detection, Dijkstra routing, SLA classification, and profiler output.",
+          "criteria": [
+            "Detects and clearly reports exact cycles in malformed dependency graphs.",
+            "Dijkstra implementation uses `heapq` and handles unreachable target nodes cleanly.",
+            "Zero O(n^2) list membership checks inside traversal loops.",
+            "Includes reproducible `cProfile` / `perf_counter` measurements comparing cached vs uncached execution."
+          ]
+        }
+      },
+      {
+        "title": "Concurrency, Asyncio, Packaging, and Production Architecture",
+        "description": "Choose the right concurrency model for I/O and CPU workloads, master modern asyncio with backpressure, structure clean layered services, and ship production-ready packages.",
+        "lessons": [
+          {
+            "title": "Concurrency Models, the GIL, Threading, and Multiprocessing",
+            "description": "Understand CPython's Global Interpreter Lock (GIL), choose cleanly between asyncio, threads, and processes, and prevent race conditions with Locks and Queues.",
+            "concepts": [
+              "I/O-Bound vs CPU-Bound",
+              "Global Interpreter Lock (GIL)",
+              "concurrent.futures",
+              "Race Conditions & threading.Lock",
+              "Thread-Safe queue.Queue"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Matching the Concurrency Model to the Workload",
+                "content": "Concurrency is about structuring a program to handle multiple tasks in overlapping time; parallelism is executing multiple CPU instructions simultaneously across cores. In standard CPython, the **Global Interpreter Lock (GIL)** ensures only one thread executes Python bytecode at a time—meaning Python threads do *not* speed up pure-Python CPU-heavy loops.\n\nHowever, CPython releases the GIL whenever a thread blocks on network sockets, disk I/O, `time.sleep()`, or native C extensions like NumPy. That yields a crystal-clear engineering rule: use **`asyncio`** for high-concurrency network I/O (thousands of connections), **`ThreadPoolExecutor`** for blocking I/O libraries that lack async support, and **`ProcessPoolExecutor`** for CPU-bound Python computation across multiple cores."
+              },
+              {
+                "type": "diagram",
+                "header": "Python Concurrency Decision Tree",
+                "caption": "Pick the simplest concurrency tool that matches whether your bottleneck is I/O or CPU.",
+                "content": "flowchart TD\n    W[\"Bottleneck Type?\"] -->|\"CPU-Bound Python\"| MP[\"ProcessPoolExecutor (bypass GIL across cores)\"]\n    W -->|\"I/O-Bound\"| IO[\"Async-native libraries available?\"]\n    IO -->|\"Yes (high scale)\"| ASYNC[\"asyncio (single-threaded event loop)\"]\n    IO -->|\"No (blocking SDKs)\"| THR[\"ThreadPoolExecutor + Lock / Queue\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Thread Safety: Avoid Shared Mutable State",
+                "content": "Even with the GIL, operations like `counter += 1` compile to multiple bytecode instructions (load, add, store) and can interleave between threads, causing lost updates. Protect shared state with `with lock:` (`threading.Lock`), or better yet, avoid shared mutable state altogether by passing immutable messages through a thread-safe `queue.Queue`."
+              },
+              {
+                "type": "code",
+                "header": "Lab: ThreadPoolExecutor for I/O & Safe Synchronization with Lock",
+                "language": "python",
+                "content": "import threading\nimport time\nfrom concurrent.futures import ThreadPoolExecutor\n\nlock = threading.Lock()\ncompleted_count = 0\n\ndef fetch_service(service_name: str) -> str:\n    global completed_count\n    time.sleep(0.03)  # Simulated blocking network I/O (releases GIL)\n    with lock:\n        completed_count += 1\n    return f\"{service_name}:200 OK\"\n\nservices = [\"users\", \"orders\", \"inventory\", \"billing\", \"search\"]\nt0 = time.perf_counter()\nwith ThreadPoolExecutor(max_workers=5) as pool:\n    responses = list(pool.map(fetch_service, services))\nelapsed_ms = (time.perf_counter() - t0) * 1000\n\nprint(\"Responses:\", responses)\nprint(f\"Completed {completed_count} I/O calls concurrently in {elapsed_ms:.1f} ms\")\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why can `counter += 1` lose increments across two Python threads even though CPython has a GIL?"
+              },
+              {
+                "type": "exercise",
+                "question": "You need to resize 500 large PNG images in pure Python and then upload them to S3. Which concurrency primitive should you use for each phase?"
+              }
+            ]
+          },
+          {
+            "title": "Modern asyncio, Event Loops, and Structured Concurrency",
+            "description": "Write non-blocking async Python with coroutines, bounded concurrency via asyncio.Semaphore, strict timeouts, and clean error handling.",
+            "concepts": [
+              "Coroutines (async / await)",
+              "Event Loop Scheduling",
+              "asyncio.gather & TaskGroup",
+              "Backpressure (asyncio.Semaphore)",
+              "Timeouts & Cancellation"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Cooperative Multitasking on a Single Event Loop",
+                "content": "`asyncio` runs thousands of concurrent I/O tasks on a single OS thread using cooperative multitasking. Whenever a coroutine reaches an `await` expression (such as waiting on a socket or `asyncio.sleep`), it voluntarily yields control back to the **event loop**, which immediately resumes another ready task.\n\nBecause tasks only switch at `await` points, you must never call blocking synchronous functions (like `time.sleep()` or synchronous `requests.get()`) directly inside a coroutine—doing so freezes the entire event loop for every other task. If you must call blocking code from async Python, offload it via `await asyncio.to_thread(blocking_fn)`."
+              },
+              {
+                "type": "diagram",
+                "header": "Event Loop Coroutine Interleaving",
+                "caption": "While Task A awaits I/O, the event loop immediately schedules Task B on the same thread.",
+                "content": "sequenceDiagram\n    participant Loop as Event Loop\n    participant A as Coroutine A\n    participant B as Coroutine B\n    Loop->>A: start()\n    A-->>Loop: await network_io() (suspend)\n    Loop->>B: start()\n    B-->>Loop: await network_io() (suspend)\n    Loop->>A: I/O ready -> resume & return\n    Loop->>B: I/O ready -> resume & return\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Production Async: Always Bound Concurrency and Timeouts",
+                "content": "Launching 10,000 unconstrained tasks with `asyncio.gather()` will overwhelm downstream databases or exhaust file descriptors. Always enforce **backpressure** with `asyncio.Semaphore(limit)` so at most `limit` tasks are in flight simultaneously, and wrap external calls in `asyncio.wait_for(..., timeout=...)` so a hung upstream server can never stall your service forever."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Bounded Async Pipeline with Semaphore and Timeouts",
+                "language": "python",
+                "content": "import asyncio\n\nasync def fetch_item(item_id: int, delay: float, sem: asyncio.Semaphore) -> str:\n    async with sem:\n        await asyncio.sleep(delay)\n        return f\"item-{item_id}:ok\"\n\nasync def fetch_with_timeout(item_id: int, delay: float, sem: asyncio.Semaphore) -> str:\n    try:\n        return await asyncio.wait_for(fetch_item(item_id, delay, sem), timeout=0.05)\n    except asyncio.TimeoutError:\n        return f\"item-{item_id}:timeout\"\n\nasync def main():\n    sem = asyncio.Semaphore(2)  # Max 2 concurrent in-flight requests\n    work = [(1, 0.01), (2, 0.02), (3, 0.08), (4, 0.01)]\n    results = await asyncio.gather(*(fetch_with_timeout(i, d, sem) for i, d in work))\n    print(\"Bounded async results:\", results)\n\nasyncio.run(main())\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "What happens to other running coroutines if one coroutine executes `time.sleep(5)` instead of `await asyncio.sleep(5)`?"
+              },
+              {
+                "type": "exercise",
+                "question": "Compare `asyncio.gather(..., return_exceptions=True)` versus `asyncio.TaskGroup()` (Python 3.11+) when one task in a batch fails."
+              }
+            ]
+          },
+          {
+            "title": "Clean Architecture, Configuration, and API Boundaries",
+            "description": "Structure Python services with clean separation between domain logic and I/O adapters, typed 12-factor configuration, and idempotent operations.",
+            "concepts": [
+              "Layered / Hexagonal Architecture",
+              "12-Factor Configuration",
+              "Boundary Validation",
+              "Idempotency Keys",
+              "Dependency Inversion"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Keep Business Logic Pure and Framework-Free",
+                "content": "As Python applications grow beyond a single script, mixing HTTP routing, SQL queries, environment variables, and business rules in the same file makes every change risky. A **layered (hexagonal) architecture** keeps your core domain logic pure—free of web frameworks and database drivers—and pushes I/O to thin outer adapters.\n\nValidate and parse untrusted inputs (JSON payloads, environment variables) once at the outer boundary into strongly typed dataclasses. Follow 12-factor configuration principles: load secrets and environment settings from `os.environ` at startup into an immutable `Settings` object, failing fast with a clear error if any required setting is missing."
+              },
+              {
+                "type": "diagram",
+                "header": "Clean Layered Python Service Architecture",
+                "caption": "Dependencies point inward: outer adapters depend on domain protocols, never the reverse.",
+                "content": "flowchart TD\n    API[\"API / CLI Adapter (parse & validate input)\"] --> SVC[\"Application Service (orchestration & idempotency)\"]\n    SVC --> DOM[\"Pure Domain Models & Rules (zero I/O)\"]\n    SVC --> PORT[\"Storage / Payment Protocol\"]\n    ADAPT[\"Postgres / In-Memory Adapter\"] -.->|\"implements\"| PORT\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Designing Idempotent Operations",
+                "content": "In distributed systems, networks drop responses and clients retry requests. If `POST /charges` is retried, you must not bill the customer twice! Accept an **idempotency key** from the caller and store the computed result keyed by that identifier so retries safely return the original response without duplicating side effects."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Typed 12-Factor Config & Idempotent Layered Service",
+                "language": "python",
+                "content": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass AppConfig:\n    env: str\n    max_charge_cents: int\n\n    @classmethod\n    def from_env(cls, environ: dict[str, str]) -> \"AppConfig\":\n        env = environ.get(\"APP_ENV\", \"dev\")\n        raw_max = environ.get(\"MAX_CHARGE_CENTS\", \"100000\")\n        max_cents = int(raw_max)\n        if max_cents <= 0:\n            raise ValueError(\"MAX_CHARGE_CENTS must be positive\")\n        return cls(env=env, max_charge_cents=max_cents)\n\nclass PaymentService:\n    def __init__(self, config: AppConfig):\n        self.config = config\n        self._idempotency_store: dict[str, dict] = {}\n        self.charges_executed = 0\n\n    def charge(self, idempotency_key: str, amount_cents: int) -> dict:\n        if idempotency_key in self._idempotency_store:\n            return self._idempotency_store[idempotency_key]\n        if not (0 < amount_cents <= self.config.max_charge_cents):\n            raise ValueError(\"Amount out of allowed bounds\")\n        self.charges_executed += 1\n        receipt = {\"key\": idempotency_key, \"amount\": amount_cents, \"status\": \"captured\"}\n        self._idempotency_store[idempotency_key] = receipt\n        return receipt\n\ncfg = AppConfig.from_env({\"APP_ENV\": \"prod\", \"MAX_CHARGE_CENTS\": \"50000\"})\nsvc = PaymentService(cfg)\nr1 = svc.charge(\"req-99\", 2500)\nr2 = svc.charge(\"req-99\", 2500)  # Safe network retry\nprint(\"First response:\", r1)\nprint(\"Retry identical:\", r1 == r2, \"| Total charges executed:\", svc.charges_executed)\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why should configuration parsing happen once at application startup rather than reading `os.environ` deep inside domain functions?"
+              },
+              {
+                "type": "exercise",
+                "question": "What subtle bug occurs if a client reuses the same `idempotency_key` with a *different* `amount_cents`? How should `PaymentService` defend against that?"
+              }
+            ]
+          },
+          {
+            "title": "Packaging, Virtual Environments, and Production Readiness",
+            "description": "Ship reproducible Python packages with pyproject.toml and src/ layouts, lock dependencies cleanly, and implement readiness checks and CI quality gates.",
+            "concepts": [
+              "pyproject.toml & src/ Layout",
+              "Virtual Environments & Lockfiles",
+              "Semantic Versioning (SemVer)",
+              "Health & Readiness Probes",
+              "CI/CD Quality Gates"
+            ],
+            "contentParts": [
+              {
+                "type": "explanation",
+                "header": "Modern Python Packaging: pyproject.toml and src/ Layout",
+                "content": "Modern Python projects standardize metadata, dependencies, and tool settings (ruff, mypy, pytest) in a single `pyproject.toml` file (PEP 621), retiring legacy `setup.py` scripts. Placing your package under `src/my_pkg/` instead of the repository root prevents a notorious bug where `pytest` accidentally imports your local unbuilt folder instead of the installed package.\n\nAlways isolate dependencies in a virtual environment (`venv`, `uv`, or `poetry`) and commit a **lockfile** for applications so staging, CI, and production install the exact same transitive dependency versions with cryptographic hashes."
+              },
+              {
+                "type": "diagram",
+                "header": "Automated Production CI/CD Pipeline",
+                "caption": "Every pull request passes automated formatting, typing, tests, and packaging checks before deployment.",
+                "content": "flowchart LR\n    PR[\"Git Push / PR\"] --> LINT[\"Ruff Lint & Format\"]\n    LINT --> TYPE[\"Mypy / Pyright Type Check\"]\n    TYPE --> TEST[\"Pytest + Coverage Gate\"]\n    TEST --> BUILD[\"Build Wheel & Deploy\"]\n    BUILD --> PROBE[\"Health / Readiness Probes\"]\n"
+              },
+              {
+                "type": "explanation",
+                "header": "Semantic Versioning and Production Health Checks",
+                "content": "Publish libraries using **Semantic Versioning** (`MAJOR.MINOR.PATCH`): increment `MAJOR` for breaking API changes, `MINOR` for backward-compatible features, and `PATCH` for bug fixes.\n\nFor deployed services, expose structured **liveness** (is the process alive?) and **readiness** (can it reach its database, cache, and dependencies?) health checks so orchestrators like Kubernetes can route traffic safely and perform zero-downtime rollouts."
+              },
+              {
+                "type": "code",
+                "header": "Lab: Production Health-Check Registry & SemVer Comparator",
+                "language": "python",
+                "content": "import json\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True, order=True)\nclass SemVer:\n    major: int\n    minor: int\n    patch: int\n\n    @classmethod\n    def parse(cls, raw: str) -> \"SemVer\":\n        parts = raw.lstrip(\"v\").split(\".\")\n        if len(parts) != 3:\n            raise ValueError(f\"Invalid SemVer: {raw}\")\n        return cls(*(int(p) for p in parts))\n\nclass HealthRegistry:\n    def __init__(self):\n        self._checks = {}\n\n    def register(self, name: str, check_fn):\n        self._checks[name] = check_fn\n\n    def report(self) -> dict:\n        details = {}\n        all_ok = True\n        for name, fn in self._checks.items():\n            try:\n                ok = bool(fn())\n                details[name] = \"ok\" if ok else \"degraded\"\n                all_ok = all_ok and ok\n            except Exception as exc:\n                details[name] = f\"error: {exc}\"\n                all_ok = False\n        return {\"status\": \"healthy\" if all_ok else \"unhealthy\", \"checks\": details}\n\nv1, v2 = SemVer.parse(\"v1.4.2\"), SemVer.parse(\"v1.10.0\")\nprint(\"v2 > v1 (numeric, not string):\", v2 > v1)\n\nhealth = HealthRegistry()\nhealth.register(\"database\", lambda: True)\nhealth.register(\"cache\", lambda: True)\nprint(\"Readiness probe:\", json.dumps(health.report()))\n"
+              }
+            ],
+            "exercises": [
+              {
+                "type": "exercise",
+                "question": "Why does comparing version strings `'1.10.0' > '1.4.2'` produce the wrong answer in Python, and how does `SemVer` fix it?"
+              },
+              {
+                "type": "exercise",
+                "question": "Explain the difference between a *liveness* probe and a *readiness* probe in a production Python service."
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "Which concurrency approach is best suited for CPU-bound pure-Python number crunching across multiple cores?",
+            "options": [
+              "`asyncio` event loop",
+              "`threading.Thread`",
+              "`concurrent.futures.ProcessPoolExecutor`",
+              "`collections.deque`"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Because CPython's GIL allows only one thread to run Python bytecode at a time, CPU-bound Python work requires separate processes (`ProcessPoolExecutor`) for true multi-core parallelism."
+          },
+          {
+            "question": "Why is `asyncio.Semaphore(limit)` critical when calling an external API inside `asyncio.gather()`?",
+            "options": [
+              "It enables multiple CPU cores for `asyncio`.",
+              "It bounds the maximum number of concurrent in-flight tasks (backpressure) so you don't overwhelm downstream services or exhaust sockets.",
+              "It automatically converts synchronous libraries into async ones.",
+              "It disables exception propagation."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "A semaphore limits concurrency to a safe ceiling, protecting both your process and downstream APIs."
+          },
+          {
+            "question": "What is the main advantage of the `src/` layout combined with `pyproject.toml`?",
+            "options": [
+              "It compiles Python directly into machine code.",
+              "It prevents tests from accidentally importing unbuilt local files from the repo root instead of the installed package.",
+              "It eliminates the need for virtual environments.",
+              "It allows running Python 2 and Python 3 in the same process."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "The `src/` layout ensures your test suite exercises the actually packaged and installed distribution."
+          },
+          {
+            "question": "Why do production payment APIs require an idempotency key?",
+            "options": [
+              "To encrypt the user's password.",
+              "To ensure that network retries of the same request return the original result without executing duplicate side effects.",
+              "To speed up JSON parsing.",
+              "To bypass authentication checks."
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Idempotency keys make retries safe by deduplicating repeated requests against a stored receipt."
+          },
+          {
+            "question": "In Semantic Versioning (`MAJOR.MINOR.PATCH`), when must you increment the `MAJOR` version?",
+            "options": [
+              "Whenever you fix a typo in a docstring.",
+              "Whenever you add a backward-compatible function.",
+              "Whenever you introduce an incompatible, breaking public API change.",
+              "Whenever you upgrade your local Python patch version."
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "SemVer reserves `MAJOR` bumps for breaking changes so consumers can safely pin compatible version ranges."
+          }
+        ],
+        "project": {
+          "title": "Production-Grade Async Job Processor Service",
+          "brief": "Bring every skill from the course together by building a layered, fully tested async job processor with typed 12-factor config, bounded concurrency, timeouts, idempotent job submission, structured JSON logging, and a health-check registry.",
+          "steps": [
+            "Define immutable `Job` and `JobResult` dataclasses with `JobStatus` Enum and typed `AppConfig.from_env()`.",
+            "Implement an idempotent `JobService` that deduplicates submissions by `idempotency_key`.",
+            "Build an `asyncio` worker runner using `asyncio.Semaphore` for backpressure and `asyncio.wait_for` for per-job timeouts.",
+            "Wire a `JsonFormatter` structured logger and a `HealthRegistry` exposing readiness status.",
+            "Write a `unittest` suite verifying idempotency, timeout handling, concurrency bounds, and health reporting."
+          ],
+          "deliverable": "A complete, runnable `job_processor.py` service and automated test suite ready for packaging with `pyproject.toml`.",
+          "criteria": [
+            "Clean layered separation between pure domain models, async orchestration, and adapters.",
+            "Bounded `asyncio` concurrency with explicit timeouts and zero blocking `time.sleep()` calls inside coroutines.",
+            "Idempotent submission prevents duplicate execution on retried job keys.",
+            "Passes all automated unit tests and emits valid JSON structured logs and readiness probe output."
+          ]
+        }
+      }
+    ]
+  }
+}

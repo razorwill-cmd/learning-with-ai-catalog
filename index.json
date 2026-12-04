@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-04T06:52:54.031246+00:00",
+  "totalCourses": 5,
+  "targetCourses": 500,
+  "categories": [
+    {
+      "name": "AI, Machine Learning & Data Science",
+      "count": 1
+    },
+    {
+      "name": "Cloud, DevOps & Self-Hosting",
+      "count": 1
+    },
+    {
+      "name": "Cybersecurity, Linux & Networking",
+      "count": 1
+    },
+    {
+      "name": "Personal Finance & Investing",
+      "count": 1
+    },
+    {
+      "name": "Software Engineering & Web Dev",
+      "count": 1
+    }
+  ],
+  "courses": [
+    {
+      "id": "applied-ai-and-llms",
+      "slug": "applied-ai-and-llms",
+      "title": "Applied AI Engineering: LLMs, RAG, Evals & Autonomous Agents",
+      "topic": "Applied AI, LLMs, RAG & Agents",
+      "category": "AI, Machine Learning & Data Science",
+      "level": "Intermediate",
+      "hours": 15,
+      "summary": "Understand how modern LLMs work under the hood and build production RAG pipelines, tool-using agents, evals, and local Ollama deployments.",
+      "tags": [
+        "ai",
+        "llm",
+        "rag",
+        "agents",
+        "prompt-engineering",
+        "embeddings"
+      ],
+      "featured": true,
+      "modulesCount": 6,
+      "lessonsCount": 24,
+      "quizCount": 30,
+      "projectsCount": 6,
+      "hasCode": true,
+      "hasDiagrams": true,
+      "modules": [
+        {
+          "title": "How LLMs & Transformers Work",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Prompt Engineering & Structured Outputs",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Embeddings & Semantic Search",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Production RAG Pipelines",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Tool Calling & Autonomous Agents",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Evals, Guardrails & Local Self-Hosting with Ollama",
+          "lessonsCount": 4
+        }
+      ],
+      "file": "courses/applied-ai-and-llms.course.json",
+      "updatedAt": "2026-12-04T00:40:00.000Z"
+    },
+    {
+      "id": "system-design-mastery",
+      "slug": "system-design-mastery",
+      "title": "System Design Mastery: Scalable Distributed Architecture",
+      "topic": "Distributed Systems & System Design",
+      "category": "Cloud, DevOps & Self-Hosting",
+      "level": "Intermediate to Advanced",
+      "hours": 15,
+      "summary": "Design resilient, high-throughput distributed systems: load balancing, caching, sharding, consensus, event-driven queues, observability, and end-to-end architecture interviews.",
+      "tags": [
+        "system-design",
+        "distributed-systems",
+        "architecture",
+        "databases",
+        "caching",
+        "scalability"
+      ],
+      "featured": true,
+      "modulesCount": 6,
+      "lessonsCount": 24,
+      "quizCount": 30,
+      "projectsCount": 6,
+      "hasCode": true,
+      "hasDiagrams": true,
+      "modules": [
+        {
+          "title": "Scalability Fundamentals & Back-of-the-Envelope Math",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Load Balancing, CDNs & Caching Strategies",
+          "lessonsCount": 4
+        },
+        {
+          "title": "SQL vs NoSQL, Replication & Sharding",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Queues, Event Streaming & Async Workflows",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Consistency, Consensus & Failure Recovery",
+          "lessonsCount": 4
+        },
+        {
+          "title": "End-to-End Case Studies — URL Shortener, Chat & News Feed",
+          "lessonsCount": 4
+        }
+      ],
+      "file": "courses/system-design-mastery.course.json",
+      "updatedAt": "2026-12-04T00:40:00.000Z"
+    },
+    {
+      "id": "linux-cybersecurity-foundations",
+      "slug": "linux-cybersecurity-foundations",
+      "title": "Linux, Networking & Defensive Cybersecurity Foundations",
+      "topic": "Linux Administration, Networking & Cybersecurity",
+      "category": "Cybersecurity, Linux & Networking",
+      "level": "Beginner to Intermediate",
+      "hours": 14,
+      "summary": "Master Linux internals, TCP/IP networking, SSH hardening, firewalls, web security (OWASP), and incident response from the ground up.",
+      "tags": [
+        "linux",
+        "cybersecurity",
+        "networking",
+        "ssh",
+        "firewalls",
+        "security"
+      ],
+      "featured": true,
+      "modulesCount": 6,
+      "lessonsCount": 24,
+      "quizCount": 30,
+      "projectsCount": 6,
+      "hasCode": true,
+      "hasDiagrams": true,
+      "modules": [
+        {
+          "title": "Linux Filesystem, Permissions & Processes",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Shell Scripting, Services & Logging",
+          "lessonsCount": 4
+        },
+        {
+          "title": "TCP/IP, DNS, HTTP & TLS Internals",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Server Hardening, SSH & Firewalls",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Web Application Security & OWASP Top 10",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Threat Modeling, Monitoring & Incident Response",
+          "lessonsCount": 4
+        }
+      ],
+      "file": "courses/linux-cybersecurity-foundations.course.json",
+      "updatedAt": "2026-12-04T00:40:00.000Z"
+    },
+    {
+      "id": "personal-finance-and-investing",
+      "slug": "personal-finance-and-investing",
+      "title": "Personal Finance & Long-Term Wealth Building",
+      "topic": "Personal Finance & Long-Term Investing",
+      "category": "Personal Finance & Investing",
+      "level": "Beginner to Intermediate",
+      "hours": 12,
+      "summary": "Build an evidence-based financial system: cash flow, emergency funds, index funds, stock valuation, asset allocation, tax-advantaged accounts, and behavioral discipline.",
+      "tags": [
+        "investing",
+        "stocks",
+        "index-funds",
+        "compounding",
+        "personal-finance",
+        "retirement"
+      ],
+      "featured": true,
+      "modulesCount": 6,
+      "lessonsCount": 24,
+      "quizCount": 30,
+      "projectsCount": 6,
+      "hasCode": true,
+      "hasDiagrams": true,
+      "modules": [
+        {
+          "title": "Cash Flow, Net Worth & Emergency Buffers",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Compounding, Inflation & Time Value of Money",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Stocks, Bonds & Low-Cost Index Funds",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Reading Financial Statements & Valuation Basics",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Asset Allocation, Tax-Advantaged Accounts & Rebalancing",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Behavioral Finance, Crashes & Decades-Long Discipline",
+          "lessonsCount": 4
+        }
+      ],
+      "file": "courses/personal-finance-and-investing.course.json",
+      "updatedAt": "2026-12-04T00:40:00.000Z"
+    },
+    {
+      "id": "python-engineering-mastery",
+      "slug": "python-engineering-mastery",
+      "title": "Python Engineering Mastery: From First Principles to Production",
+      "topic": "Python Engineering Mastery",
+      "category": "Software Engineering & Web Dev",
+      "level": "Beginner to Advanced",
+      "hours": 14,
+      "summary": "Master Python from first principles to clean, tested, production-grade software with runnable browser labs, visual architecture diagrams, quizzes, and hands-on module projects.",
+      "tags": [
+        "python",
+        "programming",
+        "algorithms",
+        "backend",
+        "testing"
+      ],
+      "featured": true,
+      "modulesCount": 6,
+      "lessonsCount": 24,
+      "quizCount": 30,
+      "projectsCount": 6,
+      "hasCode": true,
+      "hasDiagrams": true,
+      "modules": [
+        {
+          "title": "Python's Execution Model & Core Data Structures",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Functions, Closures, Decorators, and Functional Patterns",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Object-Oriented Design, Data Modeling, and Type Safety",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Error Handling, Testing, and Code Quality Engineering",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Algorithms, Complexity, and Performance Profiling",
+          "lessonsCount": 4
+        },
+        {
+          "title": "Concurrency, Asyncio, Packaging, and Production Architecture",
+          "lessonsCount": 4
+        }
+      ],
+      "file": "courses/python-engineering-mastery.course.json",
+      "updatedAt": "2026-12-04T00:40:00.000Z"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T06:52:54.031246+00:00",
+  "generatedAt": "2026-12-04T10:01:26.381065+00:00",
   "totalCourses": 5,
   "targetCourses": 500,
   "categories": [
@@ -245,7 +245,7 @@
       "topic": "Python Engineering Mastery",
       "category": "Software Engineering & Web Dev",
       "level": "Beginner to Advanced",
-      "hours": 14,
+      "hours": 24,
       "summary": "Master Python from first principles to clean, tested, production-grade software with runnable browser labs, visual architecture diagrams, quizzes, and hands-on module projects.",
       "tags": [
         "python",
